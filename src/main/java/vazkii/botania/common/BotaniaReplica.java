@@ -2,6 +2,9 @@ package vazkii.botania.common;
 
 import com.gtolib.api.registries.GTORegistration;
 
+import com.gregtechceu.gtceu.api.item.ComponentItem;
+import com.gregtechceu.gtceu.api.item.component.IItemComponent;
+
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -277,6 +280,29 @@ public final class BotaniaReplica {
     public ItemEntry<Item> unstackableItem(String id, String cn, String en, NonNullFunction<Item.Properties, ? extends Item> factory) {
         BotaniaLang.add("item." + registration.getModid() + "." + id, cn, en);
         Item item = factory.apply(new Item.Properties().stacksTo(1));
+        ITEMS.put(id, item);
+        return registration.item(id, p -> item)
+                .model(NonNullBiConsumer.noop())
+                .register();
+    }
+
+    /**
+     * 组件物品注册：物品只负责承载行为组件，行为在装配时挂上。
+     *
+     * <p>
+     * 组件必须在注册前挂好，注册后再追加不会出现在已创建的物品上。
+     * </p>
+     */
+    public ItemEntry<ComponentItem> componentItem(String id, String cn, String en, IItemComponent... components) {
+        return componentItem(id, cn, en, ComponentItem::create, components);
+    }
+
+    public ItemEntry<ComponentItem> componentItem(String id, String cn, String en,
+                                                  NonNullFunction<Item.Properties, ? extends ComponentItem> factory,
+                                                  IItemComponent... components) {
+        BotaniaLang.add("item." + registration.getModid() + "." + id, cn, en);
+        ComponentItem item = factory.apply(new Item.Properties());
+        item.attachComponents(components);
         ITEMS.put(id, item);
         return registration.item(id, p -> item)
                 .model(NonNullBiConsumer.noop())

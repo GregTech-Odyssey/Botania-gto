@@ -1,5 +1,7 @@
 package vazkii.botania.common.item.relic;
 
+import com.gregtechceu.gtceu.api.item.component.IInteractionItem;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -7,7 +9,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -24,12 +25,14 @@ import vazkii.botania.common.handler.BotaniaSounds;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 命运骰子：未集齐 6 件遗物时随机变成其中一件，集齐后掷出奖励战利品。 */
-public class DiceOfFateItem extends RelicItem {
-
-    public DiceOfFateItem(Properties properties) {
-        super(properties);
-    }
+/**
+ * 命运骰子行为：未集齐 6 件遗物时随机变成其中一件，集齐后掷出奖励战利品。
+ *
+ * <p>
+ * 配合 {@link SoulbindBehavior} 使用：骰子只绑定持有者，不惩罚其他玩家。
+ * </p>
+ */
+public final class DiceOfFateBehavior implements IInteractionItem {
 
     private static List<Item> relicItems() {
         return List.of(
@@ -42,17 +45,10 @@ public class DiceOfFateItem extends RelicItem {
     }
 
     @Override
-    public void inventoryTick(@NotNull ItemStack stack, @NotNull Level level, @NotNull Entity entity, int slot, boolean selected) {
-        if (!level.isClientSide && entity instanceof Player player && getSoulbindUUID(stack) == null) {
-            bindToUUID(stack, player.getUUID());
-        }
-    }
-
-    @NotNull
-    @Override
-    public InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(Item item, Level level, Player player,
+                                                           @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!isRightPlayer(stack, player)) {
+        if (!SoulbindBehavior.isRightPlayer(stack, player)) {
             return InteractionResultHolder.pass(stack);
         }
         if (level.isClientSide) {
@@ -75,7 +71,7 @@ public class DiceOfFateItem extends RelicItem {
             player.sendSystemMessage(Component.translatable("botaniamisc.diceRoll", relicIdx + 1)
                     .withStyle(ChatFormatting.DARK_GREEN));
             ItemStack toGive = new ItemStack(relics.get(relicIdx));
-            bindToUUID(toGive, player.getUUID());
+            SoulbindBehavior.bindToUUID(toGive, player.getUUID());
             return InteractionResultHolder.consume(toGive);
         }
 
@@ -104,10 +100,5 @@ public class DiceOfFateItem extends RelicItem {
             }
         }
         return false;
-    }
-
-    public static boolean isRightPlayer(ItemStack stack, Player player) {
-        var uuid = getSoulbindUUID(stack);
-        return uuid == null || uuid.equals(player.getUUID());
     }
 }

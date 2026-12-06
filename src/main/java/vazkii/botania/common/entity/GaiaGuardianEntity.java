@@ -48,7 +48,7 @@ import vazkii.botania.common.BotaniaReplica;
 import vazkii.botania.common.MythicBotanyItems;
 import vazkii.botania.common.MythicBotanyPlayerData;
 import vazkii.botania.common.handler.BotaniaSounds;
-import vazkii.botania.common.item.relic.RelicItem;
+import vazkii.botania.common.item.relic.SoulbindBehavior;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -474,7 +474,7 @@ public class GaiaGuardianEntity extends PathfinderMob {
             return;
         }
         ItemStack stack = new ItemStack(item);
-        RelicItem.bindToUUID(stack, player.getUUID());
+        SoulbindBehavior.bindToUUID(stack, player.getUUID());
         dropAt(player, stack);
     }
 

@@ -23,12 +23,12 @@ public class RelicShieldItem extends ShieldItem {
     @Override
     public void inventoryTick(@NotNull ItemStack stack, @NotNull Level level, @NotNull Entity entity, int slot, boolean selected) {
         if (!level.isClientSide && entity instanceof Player player) {
-            RelicItem.tickBinding(stack, player);
+            SoulbindBehavior.tickBinding(stack, player);
         }
     }
 
     @Override
     public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        RelicItem.addRelicTooltip(this, stack, level, tooltip);
+        SoulbindBehavior.addRelicTooltip(this, stack, level, tooltip);
     }
 }

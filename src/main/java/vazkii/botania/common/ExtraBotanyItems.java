@@ -3,6 +3,8 @@ package vazkii.botania.common;
 import com.gtocore.common.item.RewardBagItem;
 import com.gtocore.data.lootTables.RewardBagLoot;
 
+import com.gregtechceu.gtceu.api.item.ComponentItem;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
@@ -12,7 +14,8 @@ import com.gto.registrate.util.entry.ItemEntry;
 import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.item.BotaniaArmorMaterials;
 import vazkii.botania.common.item.BotaniaTiers;
-import vazkii.botania.common.item.relic.PandorasBoxItem;
+import vazkii.botania.common.item.relic.PandoraBoxBehavior;
+import vazkii.botania.common.item.relic.SoulbindBehavior;
 
 /**
  * 额外植物学物品复刻。按内容类型分组。
@@ -93,14 +96,18 @@ public final class ExtraBotanyItems {
     public static final ItemEntry<Item> NINE_AND_THREE_QUARTERS_REWARD_BAG = rewardBag("nine_and_three_quarters_reward_bag", "九又四分之三奖励袋", "Nine and Three-Quarters Reward Bag", RewardBagLoot.NINE_AND_THREE_QUARTERS_REWARD_BAG_LOOT);
 
     /** 原额外植物学「潘多拉魔盒」：盖亚守护者 III 的遗物，开出各档奖励袋与英雄勋章。 */
-    public static final ItemEntry<Item> PANDORAS_BOX = BotaniaReplica.EXTRABOTANY.item("pandoras_box", "潘多拉魔盒", "Pandora's Box",
-            p -> new PandorasBoxItem(p, RewardBagLoot.PANDORAS_BOX_LOOT));
+    public static final ItemEntry<ComponentItem> PANDORAS_BOX = BotaniaReplica.EXTRABOTANY.componentItem(
+            "pandoras_box", "潘多拉魔盒", "Pandora's Box",
+            p -> ComponentItem.create(p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)),
+            new PandoraBoxBehavior(RewardBagLoot.PANDORAS_BOX_LOOT, () -> ExtraBotanySounds.PANDORAS_BOX_OPEN.get()),
+            new SoulbindBehavior());
 
     /** 原额外植物学「Vier奖励袋」：开出原版材料与虚空万藏。 */
     public static final ItemEntry<Item> VIER_REWARD_BAG = rewardBag("vier_reward_bag", "Vier奖励袋", "Vier Reward Bag", RewardBagLoot.VIER_REWARD_BAG_LOOT);
 
     /** 原额外植物学「虚空万藏」：原版为功能物品，此处仅注册基础物品。 */
-    public static final ItemEntry<Item> VOID_ARCHIVES = BotaniaReplica.EXTRABOTANY.item("void_archives", "虚空万藏", "Void Archives", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> VOID_ARCHIVES = BotaniaReplica.EXTRABOTANY.componentItem(
+            "void_archives", "虚空万藏", "Void Archives", new SoulbindBehavior());
 
     /** 原额外植物学「Zwei奖励袋」：开出符文。 */
     public static final ItemEntry<Item> ZWEI_REWARD_BAG = rewardBag("zwei_reward_bag", "Zwei奖励袋", "Zwei Reward Bag", RewardBagLoot.ZWEI_REWARD_BAG_LOOT);

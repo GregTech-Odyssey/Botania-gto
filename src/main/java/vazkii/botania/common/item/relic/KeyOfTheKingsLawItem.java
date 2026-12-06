@@ -1,5 +1,7 @@
 package vazkii.botania.common.item.relic;
 
+import com.gregtechceu.gtceu.api.item.ComponentItem;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -17,8 +19,14 @@ import vazkii.botania.common.entity.BabylonWeaponEntity;
 
 /**
  * 王者之匙：持续使用会环绕玩家生成巴比伦武器，松手后武器齐射。
+ *
+ * <p>
+ * 蓄力相关的 {@code releaseUsing}/{@code onUseTick}/{@code getUseDuration} 不在
+ * {@code ComponentItem} 的分派范围内，因此在组件宿主上补充这几个钩子；灵魂绑定由
+ * {@link SoulbindBehavior} 组件负责。
+ * </p>
  */
-public class KeyOfTheKingsLawItem extends RelicItem {
+public class KeyOfTheKingsLawItem extends ComponentItem {
 
     private static final String TAG_WEAPONS_SPAWNED = "weaponsSpawned";
     private static final String TAG_CHARGING = "charging";
@@ -27,6 +35,7 @@ public class KeyOfTheKingsLawItem extends RelicItem {
 
     public KeyOfTheKingsLawItem(Properties properties) {
         super(properties);
+        attachComponents(new SoulbindBehavior());
     }
 
     @NotNull

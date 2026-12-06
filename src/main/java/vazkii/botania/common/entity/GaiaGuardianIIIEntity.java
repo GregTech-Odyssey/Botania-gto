@@ -17,7 +17,7 @@ import net.minecraftforge.common.util.FakePlayer;
 import org.jetbrains.annotations.NotNull;
 import vazkii.botania.common.ExtraBotanyItems;
 import vazkii.botania.common.handler.BotaniaSounds;
-import vazkii.botania.common.item.relic.PandorasBoxItem;
+import vazkii.botania.common.item.relic.SoulbindBehavior;
 
 import java.util.UUID;
 
@@ -213,7 +213,7 @@ public class GaiaGuardianIIIEntity extends GaiaGuardianEntity {
                 continue;
             }
             ItemStack box = new ItemStack(ExtraBotanyItems.PANDORAS_BOX.get());
-            PandorasBoxItem.bindToUUID(box, uuid);
+            SoulbindBehavior.bindToUUID(box, uuid);
             ItemEntity boxEntity = player.spawnAtLocation(box);
             if (boxEntity != null) {
                 boxEntity.setNoPickUpDelay();
