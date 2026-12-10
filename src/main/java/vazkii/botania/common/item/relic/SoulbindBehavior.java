@@ -1,7 +1,5 @@
 package vazkii.botania.common.item.relic;
 
-import com.gtocore.utils.PlayerNameUtils;
-
 import com.gregtechceu.gtceu.api.item.component.IAddInformation;
 import com.gregtechceu.gtceu.api.item.component.IItemComponent;
 import com.gregtechceu.gtceu.api.item.component.IItemLifeCycle;
@@ -17,6 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.common.UsernameCache;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -87,8 +86,7 @@ public final class SoulbindBehavior implements IItemComponent, IItemLifeCycle, I
         if (soulbind == null) {
             tooltip.add(Component.translatable("botaniamisc.relicUnbound"));
         } else {
-            tooltip.add(Component.translatable("botaniamisc.relicSoulbound",
-                    PlayerNameUtils.getLastKnownName(level, soulbind)));
+            tooltip.add(Component.translatable("botaniamisc.relicSoulbound", playerName(level, soulbind)));
         }
         if (item == null) {
             return;
@@ -96,6 +94,16 @@ public final class SoulbindBehavior implements IItemComponent, IItemLifeCycle, I
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         String key = "item." + id.getNamespace() + "." + id.getPath() + ".desc";
         tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
+    }
+
+    /** 优先取在线玩家名，其次用 Forge 的玩家名缓存。 */
+    private static String playerName(@Nullable Level level, UUID uuid) {
+        if (level != null) {
+            Player player = level.getPlayerByUUID(uuid);
+            if (player != null) return player.getName().getString();
+        }
+        String cached = UsernameCache.getLastKnownUsername(uuid);
+        return cached == null ? "Unknown" : cached;
     }
 
     public static void bindToUUID(ItemStack stack, UUID uuid) {

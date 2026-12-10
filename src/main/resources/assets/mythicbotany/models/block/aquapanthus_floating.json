@@ -4,6 +4,6 @@
     "parent": "mythicbotany:block/aquapanthus",
     "render_type": "minecraft:cutout_mipped"
   },
-  "loader": "gtocore:floating_flower",
+  "loader": "botania:floating_flower",
   "render_type": "minecraft:cutout_mipped"
 }

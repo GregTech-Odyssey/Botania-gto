@@ -3,5 +3,5 @@
   "flower": {
     "parent": "botania:block/bellethorn_chibi"
   },
-  "loader": "gtocore:floating_flower"
+  "loader": "botania:floating_flower"
 }

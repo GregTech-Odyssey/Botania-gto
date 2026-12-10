@@ -1,7 +1,5 @@
 package vazkii.botania.common;
 
-import com.gtolib.api.registries.GTORegistration;
-
 import com.gregtechceu.gtceu.api.item.ComponentItem;
 import com.gregtechceu.gtceu.api.item.component.IItemComponent;
 
@@ -39,15 +37,19 @@ import vazkii.botania.common.item.ReplicaArmorItem;
  */
 public final class BotaniaReplica {
 
-    public static final BotaniaReplica BOTANIA = new BotaniaReplica(BotaniaRegistration.BOTANIA);
-    public static final BotaniaReplica MYTHICBOTANY = new BotaniaReplica(GTORegistration.MYTHICBOTANY);
-    public static final BotaniaReplica EXTRABOTANY = new BotaniaReplica(GTORegistration.EXTRABOTANY);
+    public static final BotaniaRegistrate BOTANIA_REGISTRATE = BotaniaRegistrate.create("botania");
+    public static final BotaniaRegistrate MYTHICBOTANY_REGISTRATE = BotaniaRegistrate.create("mythicbotany");
+    public static final BotaniaRegistrate EXTRABOTANY_REGISTRATE = BotaniaRegistrate.create("extrabotany");
 
-    private final GTORegistration registration;
+    public static final BotaniaReplica BOTANIA = new BotaniaReplica(BOTANIA_REGISTRATE);
+    public static final BotaniaReplica MYTHICBOTANY = new BotaniaReplica(MYTHICBOTANY_REGISTRATE);
+    public static final BotaniaReplica EXTRABOTANY = new BotaniaReplica(EXTRABOTANY_REGISTRATE);
+
+    private final BotaniaRegistrate registration;
     private final Object2ObjectOpenHashMap<String, Block> BLOCKS = new Object2ObjectOpenHashMap<>();
     private final Object2ObjectOpenHashMap<String, Item> ITEMS = new Object2ObjectOpenHashMap<>();
 
-    private BotaniaReplica(GTORegistration registration) {
+    private BotaniaReplica(BotaniaRegistrate registration) {
         this.registration = registration;
     }
 

@@ -1,7 +1,5 @@
 package vazkii.botania.common;
 
-import com.gtolib.api.registries.GTORegistration;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -17,6 +15,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 
 import com.gto.registrate.util.entry.RegistryEntry;
 
+import vazkii.botania.client.BotaniaClientSetup;
 import vazkii.botania.client.fx.BotaniaParticles;
 import vazkii.botania.common.alfheim.Alfheim;
 import vazkii.botania.common.alfheim.AlfheimAccess;
@@ -41,7 +40,7 @@ import vazkii.botania.forge.integration.ae2.BotaniaAE2;
  */
 public final class BotaniaRegistration {
 
-    public static final GTORegistration BOTANIA = GTORegistration.BOTANIA;
+    public static final BotaniaRegistrate BOTANIA = BotaniaReplica.BOTANIA_REGISTRATE;
 
     public static final RegistryEntry<CreativeModeTab> TAB = BOTANIA
             .defaultCreativeTab("gto_botania", builder -> builder
@@ -52,11 +51,16 @@ public final class BotaniaRegistration {
 
     static {
         var tab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, new ResourceLocation("botania", "gto_botania"));
-        GTORegistration.MYTHICBOTANY.defaultCreativeTab(tab);
-        GTORegistration.EXTRABOTANY.defaultCreativeTab(tab);
+        BotaniaReplica.MYTHICBOTANY_REGISTRATE.defaultCreativeTab(tab);
+        BotaniaReplica.EXTRABOTANY_REGISTRATE.defaultCreativeTab(tab);
     }
 
     private BotaniaRegistration() {}
+
+    /** 客户端接线；只在客户端调用，服务端不会加载被引用的客户端类。 */
+    public static void registerClient(IEventBus bus) {
+        BotaniaClientSetup.init(bus);
+    }
 
     public static void register(IEventBus bus) {
         // 顺序：方块与物品声明 -> 方块实体 -> 生物实体 -> 注册器事件监听。
@@ -75,8 +79,8 @@ public final class BotaniaRegistration {
         RuneRitualRecipes.register(bus);
         BotaniaEntities.init();
         BOTANIA.registerEventListeners(bus);
-        GTORegistration.MYTHICBOTANY.registerEventListeners(bus);
-        GTORegistration.EXTRABOTANY.registerEventListeners(bus);
+        BotaniaReplica.MYTHICBOTANY_REGISTRATE.registerEventListeners(bus);
+        BotaniaReplica.EXTRABOTANY_REGISTRATE.registerEventListeners(bus);
         MinecraftForge.EVENT_BUS
                 .addListener((TickEvent.ServerTickEvent event) -> {
                     if (event.phase == TickEvent.Phase.END) {
@@ -93,6 +97,7 @@ public final class BotaniaRegistration {
                 });
         bus.addListener(MythicBotanyWorldgen::register);
         bus.addListener(BotaniaWorldgen::register);
+        bus.addListener(BotaniaDatagen::onGatherData);
         MinecraftForge.EVENT_BUS
                 .addListener((EntityItemPickupEvent event) -> {
                     if (FlowerPouchItem.onPickupItem(event.getItem(), event.getEntity())) {

@@ -3,5 +3,5 @@
   "flower": {
     "parent": "extrabotany:block/omniviolet"
   },
-  "loader": "gtocore:floating_flower"
+  "loader": "botania:floating_flower"
 }

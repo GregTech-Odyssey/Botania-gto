@@ -479,7 +479,7 @@
   "entity.botania.pixie": "Pixie",
   "entity.botania.flame_ring": "Flame Ring",
   "entity.botania.vine_ball": "Vine Ball",
-  "entity.botania.doppleganger": "Guardian of Gaia",
+  "entity.botania.doppleganger": "Gaia Guardian",
   "entity.botania.gaia_3rd": "Guardian of Gaia III",
   "entity.botania.magic_landmine": "Gaia Trap",
   "entity.botania.spark": "Spark",
@@ -3819,5 +3819,9 @@
   "botania.subtitle.virusInfect": "Virus infects",
   "botania.subtitle.worldSeedTeleport": "World Seed teleports",
 
-  "botania.subtitle.way": "O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA"
+  "botania.subtitle.way": "O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA",
+  "block.botania.fake_air": "Fake Air",
+  "block.botania.solid_vine": "Solid Vine",
+  "botaniamisc.gaiaRitualPylons": "Requires 4 Gaia Pylons around the ritual site",
+  "itemGroup.botania.gto": "Botania"
 }

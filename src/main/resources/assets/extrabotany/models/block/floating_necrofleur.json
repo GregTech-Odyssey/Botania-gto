@@ -3,5 +3,5 @@
   "flower": {
     "parent": "extrabotany:block/necrofleur"
   },
-  "loader": "gtocore:floating_flower"
+  "loader": "botania:floating_flower"
 }

@@ -3,5 +3,5 @@
   "flower": {
     "parent": "botania:block/orechid_ignem"
   },
-  "loader": "gtocore:floating_flower"
+  "loader": "botania:floating_flower"
 }

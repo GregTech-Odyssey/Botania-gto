@@ -3772,5 +3772,22 @@
   "botania.subtitle.virusInfect": "病毒感染",
   "botania.subtitle.worldSeedTeleport": "世界之種傳送",
 
-  "botania.subtitle.way": "O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA"
+  "botania.subtitle.way": "O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA O-oooooooooo AAAAE-A-A-I-A-U-JO-oooooooooooo AAE-O-A-A-U-U-A-E-eee-ee-eee AAAAE-A-E-I-E-A-JO-ooo-oo-oo-oo EEEEO-A-AAA-AAAA",
+  "block.botania.fake_air": "虛假空氣",
+  "block.botania.fluix_mana_pool": "福魯伊克斯瑪那池",
+  "block.botania.gaia_wall_head": "蓋亞守護者的頭",
+  "block.botania.large_mana_pool": "大型瑪那池",
+  "block.botania.solid_vine": "實心藤",
+  "botania.ae2.cell_stored": "已儲存：%s / %s 瑪那",
+  "botania.ae2.mana": "瑪那",
+  "botaniamisc.gaiaRitualPylons": "需要 4 個蓋亞水晶圍繞召喚點",
+  "item.botania.creative_mana_cell": "創造型ME瑪那儲存元件",
+  "item.botania.mana_cell_housing": "ME瑪那儲存元件外殼",
+  "item.botania.mana_p2p_tunnel": "瑪那P2P通道",
+  "item.botania.mana_storage_cell_16k": "16k ME瑪那儲存元件",
+  "item.botania.mana_storage_cell_1k": "1k ME瑪那儲存元件",
+  "item.botania.mana_storage_cell_256k": "256k ME瑪那儲存元件",
+  "item.botania.mana_storage_cell_4k": "4k ME瑪那儲存元件",
+  "item.botania.mana_storage_cell_64k": "64k ME瑪那儲存元件",
+  "itemGroup.botania.gto": "植物魔法"
 }

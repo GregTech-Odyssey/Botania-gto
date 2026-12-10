@@ -1,7 +1,5 @@
 package vazkii.botania.common.item.relic;
 
-import com.gtocore.common.item.RewardBagBehavior;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
@@ -12,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.NotNull;
+import vazkii.botania.common.item.RewardBagBehavior;
 
 import java.util.UUID;
 import java.util.function.Supplier;
