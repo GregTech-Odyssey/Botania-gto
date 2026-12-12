@@ -28,6 +28,7 @@ import vazkii.botania.common.item.FlowerPouchItem;
 import vazkii.botania.common.rune.RuneRitualRecipes;
 import vazkii.botania.common.worldgen.BotaniaWorldgen;
 import vazkii.botania.common.worldgen.MythicBotanyWorldgen;
+import vazkii.botania.forge.BotaniaForgeCapabilities;
 import vazkii.botania.forge.integration.ae2.BotaniaAE2;
 
 /**
@@ -71,6 +72,8 @@ public final class BotaniaRegistration {
         ExtraBotanyBlocks.init();
         ExtraBotanyItems.init();
         BotaniaParticles.register(bus);
+        // 魔力接收能力与 AE2 无关，必须先于任何魔力内容挂到总线上
+        BotaniaForgeCapabilities.register(bus);
         BotaniaAE2.init(bus);
         BotaniaSounds.register(bus);
         ExtraBotanySounds.register(bus);

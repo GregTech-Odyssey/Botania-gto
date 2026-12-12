@@ -98,11 +98,6 @@ public final class BotaniaReplica {
         return register(id, cn, en, new BlockReturnPortal(propsFor(id).noOcclusion()));
     }
 
-    /** 精灵门：按多方块结构激活。 */
-    public BlockEntry<Block> alfheimPortal(String id, String cn, String en) {
-        return register(id, cn, en, new AlfheimPortalBlock(propsFor(id).noOcclusion()));
-    }
-
     /** 魔力发射器：右键沿视线发射魔力弹。 */
     public BlockEntry<Block> spreader(String id, String cn, String en) {
         return register(id, cn, en, new Block(propsFor(id).noOcclusion()));

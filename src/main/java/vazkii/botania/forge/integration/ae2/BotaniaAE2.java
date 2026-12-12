@@ -21,7 +21,6 @@ public final class BotaniaAE2 {
     private BotaniaAE2() {}
 
     public static void init(IEventBus modBus) {
-        vazkii.botania.forge.BotaniaForgeCapabilities.register(modBus);
         modBus.addListener(BotaniaAE2::onRegister);
         modBus.addListener(BotaniaAE2::setup);
         // AE2 要求在预初始化阶段注册 part 模型，晚于 FMLCommonSetupEvent 会抛异常

@@ -24,11 +24,9 @@ public final class BotaniaBlockEntities {
 
     public static final BlockEntityEntry<ManaPools.Pool> MANA_POOL = BOTANIA.<ManaPools.Pool>blockEntity("mana_pool", ManaPools.Pool::new)
             .validBlocks(
-                    BotaniaBlocks.MANA_POOL,
                     BotaniaBlocks.CREATIVE_POOL,
                     BotaniaBlocks.DILUTED_POOL,
-                    BotaniaBlocks.FABULOUS_POOL,
-                    BotaniaBlocks.MANA_POOL)
+                    BotaniaBlocks.FABULOUS_POOL)
             .register();
 
     public static final BlockEntityEntry<ManaPools.Large> LARGE_MANA_POOL = BOTANIA.<ManaPools.Large>blockEntity("large_mana_pool", ManaPools.Large::new)
@@ -38,11 +36,6 @@ public final class BotaniaBlockEntities {
     public static final BlockEntityEntry<BotaniaBlockEntity> CORPOREA_INDEX = BOTANIA
             .<BotaniaBlockEntity>blockEntity("corporea_index", BotaniaBlockEntity::new)
             .validBlocks(BotaniaBlocks.CORPOREA_INDEX)
-            .register();
-
-    public static final BlockEntityEntry<AlfheimPortalBlockEntity> ALF_PORTAL = BOTANIA
-            .<AlfheimPortalBlockEntity>blockEntity("alf_portal", AlfheimPortalBlockEntity::new)
-            .validBlocks(BotaniaBlocks.ALFHEIM_PORTAL)
             .register();
 
     public static final BlockEntityEntry<TileReturnPortal> RETURN_PORTAL = BOTANIA

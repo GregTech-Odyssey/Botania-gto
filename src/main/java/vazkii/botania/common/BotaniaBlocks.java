@@ -1060,7 +1060,6 @@ public final class BotaniaBlocks {
     public static final BlockEntry<Block> POLLIDISIAC = BotaniaReplica.BOTANIA.flower("pollidisiac", "畜牧花", "Pollidisiac");
 
     /** 原植物魔法「白雏菊」（原版带方块实体），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> PURE_DAISY = BotaniaReplica.BOTANIA.flower("pure_daisy", "白雏菊", "Pure Daisy");
 
     /** 原植物魔法「噬草花」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> RAFFLOWSIA = BotaniaReplica.BOTANIA.flower("rafflowsia", "噬草花", "Rafflowsia");
@@ -1419,7 +1418,6 @@ public final class BotaniaBlocks {
     public static final BlockEntry<Block> MANA_FLUXFIELD = BotaniaReplica.BOTANIA.block("mana_fluxfield", "魔力转换器", "Mana Fluxfield");
 
     /** 原植物魔法「魔力池」（原版带方块实体），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> MANA_POOL = BotaniaReplica.BOTANIA.manaPool("mana_pool", "魔力池", "Mana Pool", ManaPools.PoolBlock.Variant.DEFAULT);
 
     /** 原植物魔法「魔法水晶」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> MANA_PYLON = BotaniaReplica.BOTANIA.pylon("mana_pylon", "魔法水晶", "Mana Pylon", PylonBlock.Variant.MANA);
@@ -1445,13 +1443,9 @@ public final class BotaniaBlocks {
     public static final BlockEntry<Block> ALCHEMY_CATALYST = BotaniaReplica.BOTANIA.block("alchemy_catalyst", "炼金催化器", "Alchemy Catalyst");
 
     /** 原植物魔法「精灵门核心」（原版带方块实体），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> ALFHEIM_PORTAL = BotaniaReplica.BOTANIA.alfheimPortal("alfheim_portal", "精灵门核心", "Elven Gateway Core");
 
     /** 原植物魔法「深板岩花药台」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> APOTHECARY_DEEPSLATE = BotaniaReplica.BOTANIA.apothecary("apothecary_deepslate", "深板岩花药台", "Deepslate Petal Apothecary");
-
-    /** 原植物魔法「花药台」（原版带方块实体），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> APOTHECARY_DEFAULT = BotaniaReplica.BOTANIA.apothecary("apothecary_default", "花药台", "Petal Apothecary");
 
     /** 原植物魔法「沙漠花药台」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> APOTHECARY_DESERT = BotaniaReplica.BOTANIA.apothecary("apothecary_desert", "沙漠花药台", "Solite Petal Apothecary");
@@ -1489,13 +1483,8 @@ public final class BotaniaBlocks {
     /** 原植物魔法「魔力附魔台」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> ENCHANTER = BotaniaReplica.BOTANIA.block("enchanter", "魔力附魔台", "Mana Enchanter");
 
-    /** 原植物魔法「符文祭坛」（原版带方块实体），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> RUNIC_ALTAR = BotaniaReplica.BOTANIA.runicAltar("runic_altar", "符文祭坛", "Runic Altar");
-
     /** 原植物魔法「泰拉凝聚板」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> SPARK_CHANGER = BotaniaReplica.BOTANIA.noOcclusion("spark_changer", "火花工匠台", "Spark Tinkerer");
-
-    public static final BlockEntry<Block> TERRA_PLATE = BotaniaReplica.BOTANIA.noOcclusion("terra_plate", "泰拉凝聚板", "Terrestrial Agglomeration Plate");
 
     /** 原植物魔法「奥秘平台」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> ABSTRUSE_PLATFORM = BotaniaReplica.BOTANIA.block("abstruse_platform", "奥秘平台", "Abstruse Platform");

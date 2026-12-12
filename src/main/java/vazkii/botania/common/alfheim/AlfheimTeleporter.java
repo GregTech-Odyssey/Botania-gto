@@ -43,7 +43,8 @@ public final class AlfheimTeleporter {
 
     public static void teleportToOverworld(ServerPlayer player, BlockPos sourcePos) {
         ServerLevel target = player.server.overworld();
-        BlockPos pos = findBlock(target, new HorizontalPos(sourcePos), BotaniaBlocks.ALFHEIM_PORTAL.get());
+        BlockPos pos = findBlock(target, new HorizontalPos(sourcePos),
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation("botania", "alfheim_portal")));
         if (pos != null) {
             pos = pos.above();
         } else {

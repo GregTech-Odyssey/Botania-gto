@@ -54,8 +54,11 @@ public final class AlfheimPortalHandler {
         if (level == null || player == null) {
             return;
         }
-        var state = level.getBlockState(player.blockPosition());
-        boolean inPortal = state.is(vazkii.botania.common.BotaniaBlocks.ALFHEIM_PORTAL.get()) && state.getValue(vazkii.botania.common.block.ReplicaVisualBlocks.PORTAL_STATE) != vazkii.botania.common.block.ReplicaVisualBlocks.PortalState.OFF;
+        var blockEntity = level.getBlockEntity(player.blockPosition());
+        if (!(blockEntity instanceof vazkii.botania.api.block.AlfheimPortalAccess)) {
+            blockEntity = level.getBlockEntity(player.blockPosition().below());
+        }
+        boolean inPortal = blockEntity instanceof vazkii.botania.api.block.AlfheimPortalAccess access && access.isPortalActive();
         clientInPortalTime = inPortal ? Math.min(120, clientInPortalTime + 1) : Math.max(0, clientInPortalTime - 2);
     }
 
