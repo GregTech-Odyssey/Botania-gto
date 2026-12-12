@@ -1,8 +1,5 @@
 package vazkii.botania.forge.integration.ae2;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
-
 import appeng.api.parts.IPartItem;
 import appeng.api.parts.IPartModel;
 import appeng.items.parts.PartModels;
@@ -10,11 +7,11 @@ import appeng.parts.p2p.CapabilityP2PTunnelPart;
 import appeng.parts.p2p.P2PModels;
 
 import vazkii.botania.api.BotaniaForgeCapabilities;
-import vazkii.botania.api.mana.ManaReceiver;
+import vazkii.botania.api.mana.ManaContainer;
 
 import java.util.List;
 
-public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart, ManaReceiver> {
+public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart, ManaContainer> {
 
     private static final P2PModels MODELS = new P2PModels(new net.minecraft.resources.ResourceLocation("botania", "part/mana_p2p_tunnel"));
 
@@ -24,7 +21,7 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
     }
 
     public ManaP2PTunnelPart(IPartItem<?> partItem) {
-        super(partItem, BotaniaForgeCapabilities.MANA_RECEIVER);
+        super(partItem, BotaniaForgeCapabilities.MANA_CONTAINER);
         inputHandler = new Input();
         outputHandler = new Output();
         emptyHandler = new Empty();
@@ -35,16 +32,11 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
         return MODELS.getModel(isPowered(), isActive());
     }
 
-    private abstract class Located implements ManaReceiver {
+    private abstract class TunnelContainer implements ManaContainer {
 
         @Override
-        public Level getManaReceiverLevel() {
-            return getLevel();
-        }
-
-        @Override
-        public BlockPos getManaReceiverPos() {
-            return getBlockEntity().getBlockPos();
+        public long getMaxMana() {
+            return 0;
         }
 
         @Override
@@ -53,7 +45,7 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
         }
     }
 
-    private class Input extends Located {
+    private class Input extends TunnelContainer {
 
         @Override
         public long getCurrentMana() {
@@ -83,7 +75,7 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
             for (var output : outputs) {
                 long share = remaining / left--;
                 try (var guard = output.getAdjacentCapability()) {
-                    remaining -= ManaAccess.insert(guard.get(), left == 0 ? remaining : share, simulate);
+                    remaining -= guard.get().addMana(left == 0 ? remaining : share, simulate);
                 }
                 if (remaining <= 0) {
                     break;
@@ -102,7 +94,14 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
         }
     }
 
-    private class Output extends Located {
+    private class Output extends TunnelContainer {
+
+        @Override
+        public long getMaxMana() {
+            try (var guard = getInputCapability()) {
+                return guard.get().getMaxMana();
+            }
+        }
 
         @Override
         public long getCurrentMana() {
@@ -130,7 +129,9 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
 
         private long move(long amount, boolean simulate, boolean insert) {
             try (var guard = getInputCapability()) {
-                long moved = insert ? ManaAccess.insert(guard.get(), amount, simulate) : ManaAccess.extract(guard.get(), amount, simulate);
+                var container = guard.get();
+                if (!insert && !container.canExtractMana()) return 0;
+                long moved = insert ? container.addMana(amount, simulate) : container.removeMana(amount, simulate);
                 if (moved > 0 && !simulate) {
                     deductTransportCost(moved, ManaKeyType.TYPE);
                 }
@@ -139,7 +140,7 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
         }
     }
 
-    private class Empty extends Located {
+    private class Empty extends TunnelContainer {
 
         @Override
         public long getCurrentMana() {

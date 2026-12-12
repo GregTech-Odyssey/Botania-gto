@@ -1,9 +1,6 @@
 package vazkii.botania.forge.integration.ae2;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import appeng.api.behaviors.GenericInternalInventory;
@@ -11,17 +8,14 @@ import appeng.api.config.Actionable;
 import appeng.capabilities.Capabilities;
 
 import org.jetbrains.annotations.Nullable;
-import vazkii.botania.api.mana.ManaPool;
-import vazkii.botania.api.mana.ManaReceiver;
+import vazkii.botania.api.mana.ManaContainer;
 
-import java.util.Optional;
-
-record GenericInventoryManaReceiver(GenericInternalInventory inventory, BlockEntity owner) implements ManaPool {
+record GenericInventoryManaContainer(GenericInternalInventory inventory) implements ManaContainer {
 
     @Nullable
-    static ManaReceiver find(BlockEntity be, @Nullable Direction side) {
+    static ManaContainer find(BlockEntity be, @Nullable Direction side) {
         var inventory = be.getCapability(Capabilities.GENERIC_INTERNAL_INV, side).orElse(null);
-        return inventory == null || !inventory.canInsert() || !inventory.isAllowed(ManaKey.KEY) ? null : new GenericInventoryManaReceiver(inventory, be);
+        return inventory == null || !inventory.canInsert() || !inventory.isAllowed(ManaKey.KEY) ? null : new GenericInventoryManaContainer(inventory);
     }
 
     private long insert(long amount, Actionable mode) {
@@ -46,16 +40,6 @@ record GenericInventoryManaReceiver(GenericInternalInventory inventory, BlockEnt
             }
         }
         return amount - remaining;
-    }
-
-    @Override
-    public Level getManaReceiverLevel() {
-        return owner.getLevel();
-    }
-
-    @Override
-    public BlockPos getManaReceiverPos() {
-        return owner.getBlockPos();
     }
 
     @Override
@@ -86,8 +70,8 @@ record GenericInventoryManaReceiver(GenericInternalInventory inventory, BlockEnt
     }
 
     @Override
-    public boolean isOutputtingPower() {
-        return false;
+    public boolean canAutoExtractMana() {
+        return inventory.canExtract();
     }
 
     @Override
@@ -105,14 +89,6 @@ record GenericInventoryManaReceiver(GenericInternalInventory inventory, BlockEnt
         }
         return total;
     }
-
-    @Override
-    public Optional<DyeColor> getColor() {
-        return Optional.empty();
-    }
-
-    @Override
-    public void setColor(Optional<DyeColor> color) {}
 
     @Override
     public boolean canReceiveManaFromBursts() {

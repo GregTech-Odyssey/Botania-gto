@@ -38,7 +38,7 @@ import com.gto.datasynclib.annotations.SyncToClient;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import vazkii.botania.api.mana.ManaPool;
+import vazkii.botania.api.mana.ManaContainer;
 import vazkii.botania.api.state.BotaniaStateProperties.OptionalDyeColor;
 import vazkii.botania.common.BotaniaReplica;
 import vazkii.botania.common.block.block_entity.BotaniaBlockEntities;
@@ -498,7 +498,7 @@ public final class ManaPools {
      * </p>
      */
     public static class Pool extends BotaniaBlockEntity
-                             implements ManaPool, ManaPoolSpec.Holder {
+                             implements ManaContainer, ManaPoolSpec.Holder {
 
         public static final long MAX_MANA = 1_000_000L;
 
@@ -577,8 +577,8 @@ public final class ManaPools {
         // ==================== 输出与传输 ====================
 
         @Override
-        public boolean isOutputtingPower() {
-            return false;
+        public boolean canAutoExtractMana() {
+            return true;
         }
 
         @Override
@@ -586,24 +586,12 @@ public final class ManaPools {
             return true;
         }
 
-        @Override
-        public Level getManaReceiverLevel() {
-            return level;
-        }
-
-        @Override
-        public BlockPos getManaReceiverPos() {
-            return worldPosition;
-        }
-
         // ==================== 颜色与钥匙 ====================
 
-        @Override
         public Optional<DyeColor> getColor() {
             return colorId < 0 ? Optional.empty() : Optional.of(DyeColor.byId(colorId));
         }
 
-        @Override
         public void setColor(Optional<DyeColor> color) {
             int id = color.map(DyeColor::getId).orElse(-1);
             if (id != colorId) {

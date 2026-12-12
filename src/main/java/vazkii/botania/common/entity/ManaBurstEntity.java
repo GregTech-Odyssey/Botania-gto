@@ -10,7 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-import vazkii.botania.api.mana.ManaReceiver;
+import vazkii.botania.api.mana.ManaContainer;
 
 /**
  * 魔力弹：沿直线飞行，命中魔力接收者时注入魔力，命中其它方块或超时后消失。
@@ -72,7 +72,7 @@ public class ManaBurstEntity extends Entity {
             var state = level().getBlockState(pos);
             if (!state.isAir() && !state.getCollisionShape(level(), pos).isEmpty()) {
                 var blockEntity = level().getBlockEntity(pos);
-                ManaReceiver receiver = blockEntity == null ? null : blockEntity.getCapability(vazkii.botania.api.BotaniaForgeCapabilities.MANA_RECEIVER, null).orElse(null);
+                ManaContainer receiver = blockEntity == null ? null : blockEntity.getCapability(vazkii.botania.api.BotaniaForgeCapabilities.MANA_CONTAINER, null).orElse(null);
                 if (receiver != null && receiver.canReceiveManaFromBursts()) {
                     long added = receiver.addMana(getMana(), false);
                     setMana(Math.max(0, getMana() - added));
