@@ -15,11 +15,7 @@ public interface ManaPool extends ManaReceiver {
     /**
      * @return Maximum amount of storable mana
      */
-    int getMaxMana();
-
-    default long getMaxManaLong() {
-        return getMaxMana();
-    }
+    long getMaxMana();
 
     /**
      * @return The color of this pool.

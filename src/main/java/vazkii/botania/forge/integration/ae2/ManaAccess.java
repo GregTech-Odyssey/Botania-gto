@@ -1,6 +1,5 @@
 package vazkii.botania.forge.integration.ae2;
 
-import vazkii.botania.api.mana.ManaCollector;
 import vazkii.botania.api.mana.ManaPool;
 import vazkii.botania.api.mana.ManaReceiver;
 
@@ -9,7 +8,7 @@ final class ManaAccess {
     private ManaAccess() {}
 
     static boolean canExtract(ManaReceiver receiver) {
-        return receiver instanceof ManaPool || receiver instanceof ManaCollector;
+        return receiver instanceof ManaPool || receiver.canExtractMana();
     }
 
     static long insert(ManaReceiver receiver, long amount, boolean simulate) {
@@ -21,6 +20,6 @@ final class ManaAccess {
     }
 
     static long stored(ManaReceiver receiver) {
-        return canExtract(receiver) ? Math.max(0, receiver.getCurrentManaLong()) : 0;
+        return canExtract(receiver) ? Math.max(0, receiver.getCurrentMana()) : 0;
     }
 }

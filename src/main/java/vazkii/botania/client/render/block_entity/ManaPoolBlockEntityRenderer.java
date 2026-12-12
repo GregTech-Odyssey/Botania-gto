@@ -88,8 +88,8 @@ public class ManaPoolBlockEntityRenderer<T extends ManaPools.Pool> implements Bl
             ms.popPose();
         }
 
-        long mana = pool.getCurrentManaLong();
-        long maxMana = pool.getMaxManaLong();
+        long mana = pool.getCurrentMana();
+        long maxMana = pool.getMaxMana();
         if (maxMana <= 0) {
             maxMana = ManaPools.Pool.MAX_MANA;
         }

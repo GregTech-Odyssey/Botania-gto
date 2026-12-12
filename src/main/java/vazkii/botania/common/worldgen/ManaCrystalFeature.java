@@ -28,7 +28,6 @@ public class ManaCrystalFeature extends Feature<NoneFeatureConfiguration> {
         // nbt.putInt("manaCap", 10000);
         // nbt.putInt("mana", 0);
         // pool.readPacketNBT(nbt);
-        // pool.receiveMana(10 + context.random().nextInt(490));
         // }
         // BlockState bifrost = BotaniaBlocks.bifrostPerm.defaultBlockState();
         // int mainHeight = 5 + context.random().nextInt(5);

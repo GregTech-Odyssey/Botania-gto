@@ -43,20 +43,12 @@ final class ManaContainerItemStrategy implements ContainerItemStrategy<ManaKey, 
         if (context.isNoExport()) {
             return 0;
         }
-        int taken = (int) Math.min(amount, Math.max(0, context.getMana()));
-        if (taken > 0 && mode == Actionable.MODULATE) {
-            context.addMana(-taken);
-        }
-        return taken;
+        return context.removeMana(amount, mode == Actionable.SIMULATE);
     }
 
     @Override
     public long insert(ManaItem context, ManaKey what, long amount, Actionable mode) {
-        int accepted = (int) Math.min(amount, Math.max(0, context.getMaxMana() - context.getMana()));
-        if (accepted > 0 && mode == Actionable.MODULATE) {
-            context.addMana(accepted);
-        }
-        return accepted;
+        return context.addMana(amount, mode == Actionable.SIMULATE);
     }
 
     @Override

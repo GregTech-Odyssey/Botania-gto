@@ -59,16 +59,12 @@ record GenericInventoryManaReceiver(GenericInternalInventory inventory, BlockEnt
     }
 
     @Override
-    public int getCurrentMana() {
-        return (int) Math.min(Integer.MAX_VALUE, getCurrentManaLong());
-    }
-
-    @Override
-    public long getCurrentManaLong() {
+    public long getCurrentMana() {
         long total = 0;
         for (int slot = 0, size = inventory.size(); slot < size; slot++) {
             if (inventory.getKey(slot) == ManaKey.KEY) {
                 total += inventory.getAmount(slot);
+                if (total < 0) return Long.MAX_VALUE;
             }
         }
         return total;
@@ -77,20 +73,6 @@ record GenericInventoryManaReceiver(GenericInternalInventory inventory, BlockEnt
     @Override
     public boolean isFull() {
         return insert(1, Actionable.SIMULATE) <= 0;
-    }
-
-    @Override
-    public void receiveMana(int mana) {
-        receiveManaLong(mana);
-    }
-
-    @Override
-    public void receiveManaLong(long mana) {
-        if (mana > 0) {
-            insert(mana, Actionable.MODULATE);
-        } else if (mana < 0) {
-            extract(-mana, Actionable.MODULATE);
-        }
     }
 
     @Override
@@ -109,12 +91,7 @@ record GenericInventoryManaReceiver(GenericInternalInventory inventory, BlockEnt
     }
 
     @Override
-    public int getMaxMana() {
-        return (int) Math.min(Integer.MAX_VALUE, getMaxManaLong());
-    }
-
-    @Override
-    public long getMaxManaLong() {
+    public long getMaxMana() {
         long total = 0;
         long perSlot = inventory.getMaxAmount(ManaKey.KEY);
         for (int slot = 0, size = inventory.size(); slot < size; slot++) {

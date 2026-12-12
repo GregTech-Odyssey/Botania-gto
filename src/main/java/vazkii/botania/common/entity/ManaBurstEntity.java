@@ -17,8 +17,8 @@ import vazkii.botania.api.mana.ManaReceiver;
  */
 public class ManaBurstEntity extends Entity {
 
-    private static final EntityDataAccessor<Integer> MANA = SynchedEntityData.defineId(ManaBurstEntity.class,
-            EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Long> MANA = SynchedEntityData.defineId(ManaBurstEntity.class,
+            EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(ManaBurstEntity.class,
             EntityDataSerializers.INT);
 
@@ -37,15 +37,15 @@ public class ManaBurstEntity extends Entity {
 
     @Override
     protected void defineSynchedData() {
-        entityData.define(MANA, 0);
+        entityData.define(MANA, 0L);
         entityData.define(COLOR, 0xFFFFFF);
     }
 
-    public int getMana() {
+    public long getMana() {
         return entityData.get(MANA);
     }
 
-    public void setMana(int mana) {
+    public void setMana(long mana) {
         entityData.set(MANA, mana);
     }
 
@@ -75,7 +75,7 @@ public class ManaBurstEntity extends Entity {
                 ManaReceiver receiver = blockEntity == null ? null : blockEntity.getCapability(vazkii.botania.api.BotaniaForgeCapabilities.MANA_RECEIVER, null).orElse(null);
                 if (receiver != null && receiver.canReceiveManaFromBursts()) {
                     long added = receiver.addMana(getMana(), false);
-                    setMana((int) Math.max(0, getMana() - added));
+                    setMana(Math.max(0, getMana() - added));
                     if (getMana() <= 0) {
                         discard();
                     }
@@ -89,14 +89,14 @@ public class ManaBurstEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        setMana(tag.getInt("mana"));
+        setMana(tag.getLong("mana"));
         setColor(tag.getInt("color"));
         ticksExisted = tag.getInt("ticksExisted");
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
-        tag.putInt("mana", getMana());
+        tag.putLong("mana", getMana());
         tag.putInt("color", getColor());
         tag.putInt("ticksExisted", ticksExisted);
     }

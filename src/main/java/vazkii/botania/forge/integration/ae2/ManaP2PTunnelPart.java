@@ -56,7 +56,7 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
     private class Input extends Located {
 
         @Override
-        public int getCurrentMana() {
+        public long getCurrentMana() {
             return 0;
         }
 
@@ -70,16 +70,6 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
                 }
             }
             return true;
-        }
-
-        @Override
-        public void receiveMana(int mana) {
-            receiveManaLong(mana);
-        }
-
-        @Override
-        public void receiveManaLong(long mana) {
-            addMana(mana, false);
         }
 
         @Override
@@ -115,16 +105,9 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
     private class Output extends Located {
 
         @Override
-        public int getCurrentMana() {
+        public long getCurrentMana() {
             try (var guard = getInputCapability()) {
                 return guard.get().getCurrentMana();
-            }
-        }
-
-        @Override
-        public long getCurrentManaLong() {
-            try (var guard = getInputCapability()) {
-                return guard.get().getCurrentManaLong();
             }
         }
 
@@ -132,20 +115,6 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
         public boolean isFull() {
             try (var guard = getInputCapability()) {
                 return guard.get().isFull();
-            }
-        }
-
-        @Override
-        public void receiveMana(int mana) {
-            receiveManaLong(mana);
-        }
-
-        @Override
-        public void receiveManaLong(long mana) {
-            if (mana > 0) {
-                addMana(mana, false);
-            } else if (mana < 0) {
-                removeMana(-mana, false);
             }
         }
 
@@ -173,7 +142,7 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
     private class Empty extends Located {
 
         @Override
-        public int getCurrentMana() {
+        public long getCurrentMana() {
             return 0;
         }
 
@@ -181,9 +150,6 @@ public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart
         public boolean isFull() {
             return true;
         }
-
-        @Override
-        public void receiveMana(int mana) {}
 
         @Override
         public long addMana(long amount, boolean simulate) {

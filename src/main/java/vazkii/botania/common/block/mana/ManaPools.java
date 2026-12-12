@@ -500,7 +500,7 @@ public final class ManaPools {
     public static class Pool extends BotaniaBlockEntity
                              implements ManaPool, ManaPoolSpec.Holder {
 
-        public static final int MAX_MANA = 1000000;
+        public static final long MAX_MANA = 1_000_000L;
 
         private final ManaPoolSpec spec;
         /** 是否允许存储魔力；Botania 魔力池仅保留外观，GT 秘金池等子类开启。 */
@@ -529,22 +529,12 @@ public final class ManaPools {
         // ==================== 储量 ====================
 
         @Override
-        public int getCurrentMana() {
-            return (int) Math.min(Integer.MAX_VALUE, getCurrentManaLong());
-        }
-
-        @Override
-        public long getCurrentManaLong() {
+        public long getCurrentMana() {
             return storageEnabled ? mana : 0;
         }
 
         @Override
-        public int getMaxMana() {
-            return (int) Math.min(Integer.MAX_VALUE, spec.capacity());
-        }
-
-        @Override
-        public long getMaxManaLong() {
+        public long getMaxMana() {
             return spec.capacity();
         }
 
@@ -555,32 +545,16 @@ public final class ManaPools {
 
         @Override
         public boolean isFull() {
-            return !storageEnabled || (!isVoidBelow() && mana >= getMaxManaLong());
-        }
-
-        @Override
-        public void receiveMana(int mana) {
-            receiveManaLong(mana);
-        }
-
-        @Override
-        public void receiveManaLong(long delta) {
-            if (!storageEnabled) return;
-            if (delta > 0) {
-                long room = isVoidBelow() ? Long.MAX_VALUE : Math.max(0, getMaxManaLong() - mana);
-                delta = Math.min(delta, room);
-            }
-            if (delta == 0) return;
-            setMana(Math.max(0, mana + delta));
+            return !storageEnabled || (!isVoidBelow() && mana >= getMaxMana());
         }
 
         @Override
         public long addMana(long amount, boolean simulate) {
             if (!storageEnabled || amount <= 0) return 0;
-            long room = isVoidBelow() ? amount : Math.max(0, getMaxManaLong() - mana);
+            long room = isVoidBelow() ? amount : Math.max(0, getMaxMana() - mana);
             long change = Math.min(amount, room);
             if (change > 0 && !simulate) {
-                setMana(mana + change);
+                setMana(mana + Math.min(change, Math.max(0, getMaxMana() - mana)));
             }
             return change;
         }
@@ -638,18 +612,14 @@ public final class ManaPools {
             }
         }
 
-        public int getAvailableSpaceForMana() {
-            return (int) Math.min(Integer.MAX_VALUE, getAvailableSpaceForManaLong());
-        }
-
-        public long getAvailableSpaceForManaLong() {
+        public long getAvailableSpaceForMana() {
             if (isVoidBelow()) return Long.MAX_VALUE;
-            return Math.max(0, getMaxManaLong() - mana);
+            return Math.max(0, getMaxMana() - mana);
         }
 
         // ==================== 比较器 ====================
 
-        public static int calculateComparatorLevel(int mana, int max) {
+        public static int calculateComparatorLevel(long mana, long max) {
             int val = (int) ((double) mana / (double) max * 15.0);
             if (mana > 0) {
                 val = Math.max(val, 1);
@@ -806,23 +776,13 @@ public final class ManaPools {
         }
 
         @Override
-        public long getCurrentManaLong() {
+        public long getCurrentMana() {
             return storageEnabled ? LargeNetwork.stored(network()) : 0;
         }
 
         @Override
-        public int getCurrentMana() {
-            return (int) Math.min(Integer.MAX_VALUE, getCurrentManaLong());
-        }
-
-        @Override
-        public long getMaxManaLong() {
+        public long getMaxMana() {
             return LargeNetwork.capacity(network());
-        }
-
-        @Override
-        public int getMaxMana() {
-            return (int) Math.min(Integer.MAX_VALUE, getMaxManaLong());
         }
 
         @Override
@@ -831,64 +791,35 @@ public final class ManaPools {
         }
 
         @Override
-        public long getAvailableSpaceForManaLong() {
+        public long getAvailableSpaceForMana() {
             return storageEnabled ? LargeNetwork.room(network()) : 0;
         }
 
         @Override
-        public int getAvailableSpaceForMana() {
-            return (int) Math.min(Integer.MAX_VALUE, getAvailableSpaceForManaLong());
-        }
-
-        @Override
-        public void receiveMana(int mana) {
-            receiveManaLong(mana);
-        }
-
-        @Override
-        public void receiveManaLong(long delta) {
-            if (!storageEnabled || delta == 0) {
-                return;
-            }
-            List<Large> units = network();
-            if (delta > 0) {
-                long remaining = Math.min(delta, LargeNetwork.room(units));
-                for (int i = 0; i < units.size() && remaining > 0; i++) {
-                    Large unit = units.get(i);
-                    long add = Math.min(remaining, unit.unitRoom());
-                    unit.unitAdd(add);
-                    remaining -= add;
-                }
-            } else {
-                long remaining = -delta;
-                for (int i = 0; i < units.size() && remaining > 0; i++) {
-                    remaining -= units.get(i).unitRemove(remaining);
-                }
-            }
-        }
-
-        @Override
         public long addMana(long amount, boolean simulate) {
-            if (!storageEnabled || amount <= 0) {
-                return 0;
+            if (!storageEnabled || amount <= 0) return 0;
+            List<Large> units = network();
+            if (simulate) return Math.min(amount, LargeNetwork.room(units));
+            long remaining = amount;
+            for (int i = 0; i < units.size() && remaining > 0; i++) {
+                Large unit = units.get(i);
+                long add = Math.min(remaining, unit.unitRoom());
+                unit.unitAdd(add);
+                remaining -= add;
             }
-            long change = Math.min(amount, getAvailableSpaceForManaLong());
-            if (change > 0 && !simulate) {
-                receiveManaLong(change);
-            }
-            return change;
+            return amount - remaining;
         }
 
         @Override
         public long removeMana(long amount, boolean simulate) {
-            if (!storageEnabled || amount <= 0) {
-                return 0;
+            if (!storageEnabled || amount <= 0) return 0;
+            if (simulate) return Math.min(amount, getCurrentMana());
+            List<Large> units = network();
+            long remaining = amount;
+            for (int i = 0; i < units.size() && remaining > 0; i++) {
+                remaining -= units.get(i).unitRemove(remaining);
             }
-            long change = Math.min(amount, getCurrentManaLong());
-            if (change > 0 && !simulate) {
-                receiveManaLong(-change);
-            }
-            return change;
+            return amount - remaining;
         }
     }
 
