@@ -8,12 +8,13 @@ import net.minecraft.resources.ResourceLocation;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import org.jetbrains.annotations.NotNull;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.entity.PinkWitherEntity;
 
 /** 粉色凋灵：复用原版凋灵渲染器，只替换贴图。 */
 public class PinkWitherRenderer extends EntityRenderer<PinkWitherEntity> {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation("botania", "textures/model/wither_pink.png");
+    private static final ResourceLocation TEXTURE = RLUtils.bot("textures/model/wither_pink.png");
 
     private final WitherBossRenderer delegate;
 

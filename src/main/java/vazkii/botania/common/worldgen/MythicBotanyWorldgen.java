@@ -9,6 +9,8 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraftforge.registries.RegisterEvent;
 
+import vazkii.botania.api.RLUtils;
+
 /**
  * 神话植物学 Alfheim 世界生成类型的复刻注册。
  *
@@ -45,6 +47,6 @@ public final class MythicBotanyWorldgen {
     }
 
     private static ResourceLocation id(String path) {
-        return new ResourceLocation("mythicbotany", path);
+        return RLUtils.mybot(path);
     }
 }

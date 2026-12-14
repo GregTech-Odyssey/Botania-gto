@@ -1,10 +1,10 @@
 package vazkii.botania.common.rune;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.api.recipe.SpecialRuneOutput;
 import vazkii.botania.common.MythicBotanyBlocks;
 
@@ -18,7 +18,7 @@ public class MjoellnirRuneOutput extends SpecialRuneOutput {
     public static final MjoellnirRuneOutput INSTANCE = new MjoellnirRuneOutput();
 
     private MjoellnirRuneOutput() {
-        super(new ResourceLocation("mythicbotany", "mjoellnir"));
+        super(RLUtils.mybot("mjoellnir"));
     }
 
     @Override

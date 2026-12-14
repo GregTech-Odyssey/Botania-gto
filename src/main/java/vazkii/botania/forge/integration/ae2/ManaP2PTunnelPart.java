@@ -7,13 +7,14 @@ import appeng.parts.p2p.CapabilityP2PTunnelPart;
 import appeng.parts.p2p.P2PModels;
 
 import vazkii.botania.api.BotaniaForgeCapabilities;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.api.mana.ManaContainer;
 
 import java.util.List;
 
 public class ManaP2PTunnelPart extends CapabilityP2PTunnelPart<ManaP2PTunnelPart, ManaContainer> {
 
-    private static final P2PModels MODELS = new P2PModels(new net.minecraft.resources.ResourceLocation("botania", "part/mana_p2p_tunnel"));
+    private static final P2PModels MODELS = new P2PModels(RLUtils.bot("part/mana_p2p_tunnel"));
 
     @PartModels
     public static List<IPartModel> getModels() {

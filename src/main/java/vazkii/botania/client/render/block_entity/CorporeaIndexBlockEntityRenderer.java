@@ -5,7 +5,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -13,6 +12,7 @@ import com.mojang.math.Axis;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.client.model.BotaniaModelLayers;
 import vazkii.botania.common.block.block_entity.BotaniaBlockEntity;
@@ -21,7 +21,7 @@ import vazkii.botania.common.block.block_entity.BotaniaBlockEntity;
 public class CorporeaIndexBlockEntityRenderer implements BlockEntityRenderer<BotaniaBlockEntity> {
 
     private static final RenderType LAYER = RenderType.entityCutoutNoCull(
-            new ResourceLocation("botania", "textures/model/corporea_index.png"));
+            RLUtils.bot("textures/model/corporea_index.png"));
     private static final float ANGLE = (float) Math.sin(Math.toRadians(45));
 
     private final ModelPart ring;

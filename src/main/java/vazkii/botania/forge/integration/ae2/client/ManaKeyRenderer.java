@@ -13,12 +13,13 @@ import net.minecraft.world.level.Level;
 import appeng.api.client.AEKeyRenderHandler;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.forge.integration.ae2.ManaKey;
 
 final class ManaKeyRenderer implements AEKeyRenderHandler<ManaKey> {
 
     private static TextureAtlasSprite sprite() {
-        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(new net.minecraft.resources.ResourceLocation("botania", "block/mana_ae_icon"));
+        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(RLUtils.bot("block/mana_ae_icon"));
     }
 
     @Override

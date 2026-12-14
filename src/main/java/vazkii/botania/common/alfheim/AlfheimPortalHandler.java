@@ -10,6 +10,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import vazkii.botania.api.RLUtils;
+
 /** 精灵门停留计时：在门内停留满 120 tick 后放行。 */
 public final class AlfheimPortalHandler {
 
@@ -82,7 +84,7 @@ public final class AlfheimPortalHandler {
         float alpha = net.minecraft.util.Mth.clamp((clientInPortalTime + mc.getFrameTime()) / 120F, 0.05F, 0.8F);
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1, 1, 1, alpha);
         var sprite = mc.getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
-                .apply(new net.minecraft.resources.ResourceLocation("botania", "block/alfheim_portal_swirl"));
+                .apply(RLUtils.bot("block/alfheim_portal_swirl"));
         gui.blit(0, 0, 0, 48, 48, sprite);
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1, 1, 1, 1);
         com.mojang.blaze3d.systems.RenderSystem.disableBlend();
@@ -91,8 +93,8 @@ public final class AlfheimPortalHandler {
 
     /** 每 tick 结束时清理已离开门的玩家状态。 */
     public static void endTick() {
-        IN_PORTAL.clear();
         TIMES_IN_PORTAL.keySet().removeIf(player -> !IN_PORTAL.contains(player));
         PORTAL_BLOCKED.removeIf(player -> !player.isOnPortalCooldown() && !IN_PORTAL.contains(player));
+        IN_PORTAL.clear();
     }
 }

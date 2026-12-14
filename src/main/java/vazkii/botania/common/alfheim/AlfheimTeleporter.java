@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 
 import org.jetbrains.annotations.Nullable;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.BotaniaBlocks;
 import vazkii.botania.common.MythicBotanyBlocks;
 import vazkii.botania.common.worldgen.HorizontalPos;
@@ -44,7 +45,7 @@ public final class AlfheimTeleporter {
     public static void teleportToOverworld(ServerPlayer player, BlockPos sourcePos) {
         ServerLevel target = player.server.overworld();
         BlockPos pos = findBlock(target, new HorizontalPos(sourcePos),
-                net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation("botania", "alfheim_portal")));
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(RLUtils.bot("alfheim_portal")));
         if (pos != null) {
             pos = pos.above();
         } else {

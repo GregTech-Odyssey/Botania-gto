@@ -23,6 +23,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 
 import org.jetbrains.annotations.NotNull;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.menu.FlowerPouchContainer;
 
 /**
@@ -48,7 +49,7 @@ public class FlowerPouchItem extends Item {
     public static Item getFlowerForSlot(int slot) {
         DyeColor color = DyeColor.byId(Math.floorMod(slot, DYE_COUNT));
         String suffix = slot < DYE_COUNT ? "_mystical_flower" : "_double_flower";
-        return BuiltInRegistries.ITEM.get(new ResourceLocation("botania", color.getName() + suffix));
+        return BuiltInRegistries.ITEM.get(RLUtils.bot(color.getName() + suffix));
     }
 
     /** 神秘花或高神秘花在袋内的槽位，其他物品返回 -1。 */

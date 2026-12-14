@@ -28,6 +28,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
+import vazkii.botania.api.RLUtils;
+
 /**
  * 悬浮花模型。
  *
@@ -38,7 +40,7 @@ import java.util.function.Function;
  */
 public class FloatingFlowerGeometry implements IUnbakedGeometry<FloatingFlowerGeometry> {
 
-    private static final ResourceLocation ISLAND = new ResourceLocation("botania", "block/islands/island_grass");
+    private static final ResourceLocation ISLAND = RLUtils.bot("block/islands/island_grass");
     private static final Transformation FLOWER_TRANSFORM = new Transformation(
             new Vector3f(0F, 0.2F, 0F), null, new Vector3f(0.5F, 0.5F, 0.5F), null);
 

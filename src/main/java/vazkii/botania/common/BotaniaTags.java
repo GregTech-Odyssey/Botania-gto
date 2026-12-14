@@ -1,7 +1,6 @@
 package vazkii.botania.common;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.EntityType;
@@ -10,6 +9,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPattern;
+
+import vazkii.botania.api.RLUtils;
 
 public class BotaniaTags {
 
@@ -148,7 +149,7 @@ public class BotaniaTags {
         }
 
         private static TagKey<Item> tag(String name) {
-            return TagKey.create(Registries.ITEM, new ResourceLocation("botania", name));
+            return TagKey.create(Registries.ITEM, RLUtils.bot(name));
         }
     }
 
@@ -299,7 +300,7 @@ public class BotaniaTags {
         public static final TagKey<Block> UNSUPPORTED_PLATFORM_DISGUISE = tag("unsupported_platform_disguise");
 
         private static TagKey<Block> tag(String name) {
-            return TagKey.create(Registries.BLOCK, new ResourceLocation("botania", name));
+            return TagKey.create(Registries.BLOCK, RLUtils.bot(name));
         }
     }
 
@@ -331,7 +332,7 @@ public class BotaniaTags {
         public static final TagKey<EntityType<?>> KEY_IMMUNE = tag("key_immune");
 
         private static TagKey<EntityType<?>> tag(String name) {
-            return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("botania", name));
+            return TagKey.create(Registries.ENTITY_TYPE, RLUtils.bot(name));
         }
     }
 
@@ -369,7 +370,7 @@ public class BotaniaTags {
         public static final TagKey<Biome> MYSTICAL_MUSHROOM_BLOCKLIST = tag("mystical_mushroom_blocklist");
 
         private static TagKey<Biome> tag(String name) {
-            return TagKey.create(Registries.BIOME, new ResourceLocation("botania", name));
+            return TagKey.create(Registries.BIOME, RLUtils.bot(name));
         }
     }
 
@@ -386,7 +387,7 @@ public class BotaniaTags {
         public static final TagKey<BannerPattern> PATTERN_ITEM_SPARK_ISOLATED = tag("pattern_item/spark_isolated");
 
         private static TagKey<BannerPattern> tag(String name) {
-            return TagKey.create(Registries.BANNER_PATTERN, new ResourceLocation("botania", name));
+            return TagKey.create(Registries.BANNER_PATTERN, RLUtils.bot(name));
         }
     }
 
@@ -395,7 +396,7 @@ public class BotaniaTags {
         public static final TagKey<DamageType> RING_OF_ODIN_IMMUNE = tag("ring_of_odin_immune");
 
         private static TagKey<DamageType> tag(String name) {
-            return TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("botania", name));
+            return TagKey.create(Registries.DAMAGE_TYPE, RLUtils.bot(name));
         }
     }
 }

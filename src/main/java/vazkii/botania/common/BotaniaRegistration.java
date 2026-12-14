@@ -4,7 +4,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -15,6 +14,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 
 import com.gto.registrate.util.entry.RegistryEntry;
 
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.client.BotaniaClientSetup;
 import vazkii.botania.client.fx.BotaniaParticles;
 import vazkii.botania.common.alfheim.Alfheim;
@@ -46,12 +46,12 @@ public final class BotaniaRegistration {
     public static final RegistryEntry<CreativeModeTab> TAB = BOTANIA
             .defaultCreativeTab("gto_botania", builder -> builder
                     .title(Component.translatable("itemGroup.botania.gto"))
-                    .icon(() -> new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("botania", "mana_pool"))))
+                    .icon(() -> new ItemStack(BuiltInRegistries.ITEM.get(RLUtils.bot("mana_pool"))))
                     .build())
             .register();
 
     static {
-        var tab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, new ResourceLocation("botania", "gto_botania"));
+        var tab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, RLUtils.bot("gto_botania"));
         BotaniaReplica.MYTHICBOTANY_REGISTRATE.defaultCreativeTab(tab);
         BotaniaReplica.EXTRABOTANY_REGISTRATE.defaultCreativeTab(tab);
     }

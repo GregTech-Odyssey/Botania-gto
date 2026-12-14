@@ -11,6 +11,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.api.mana.ManaContainer;
 
 /**
@@ -19,7 +20,7 @@ import vazkii.botania.api.mana.ManaContainer;
  */
 public final class BotaniaForgeCapabilities {
 
-    private static final ResourceLocation MANA_CONTAINER_ID = new ResourceLocation("botania", "mana_receiver");
+    private static final ResourceLocation MANA_CONTAINER_ID = RLUtils.bot("mana_receiver");
 
     private BotaniaForgeCapabilities() {}
 

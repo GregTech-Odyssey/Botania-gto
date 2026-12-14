@@ -2,7 +2,6 @@ package vazkii.botania.forge.integration.ae2;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.registries.RegisterEvent;
@@ -12,11 +11,13 @@ import appeng.api.client.StorageCellModels;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.storage.StorageCells;
 
+import vazkii.botania.api.RLUtils;
+
 /** AE2 联动：魔力键类型与魔力磁盘。 */
 public final class BotaniaAE2 {
 
     public static final ResourceKey<Registry<AEKeyType<?>>> KEY_TYPES = ResourceKey
-            .createRegistryKey(new ResourceLocation("ae2", "keytypes"));
+            .createRegistryKey(RLUtils.ae("keytypes"));
 
     private BotaniaAE2() {}
 
@@ -45,22 +46,22 @@ public final class BotaniaAE2 {
             GenericSlotCapacities.register(ManaKeyType.TYPE, 1_000_000L);
             StorageCellModels.registerModel(
                     vazkii.botania.common.BotaniaItems.MANA_STORAGE_CELL_1K.get(),
-                    new ResourceLocation("botania", "block/drive/mana_cell_1k"));
+                    RLUtils.bot("block/drive/mana_cell_1k"));
             StorageCellModels.registerModel(
                     vazkii.botania.common.BotaniaItems.MANA_STORAGE_CELL_4K.get(),
-                    new ResourceLocation("botania", "block/drive/mana_cell_4k"));
+                    RLUtils.bot("block/drive/mana_cell_4k"));
             StorageCellModels.registerModel(
                     vazkii.botania.common.BotaniaItems.MANA_STORAGE_CELL_16K.get(),
-                    new ResourceLocation("botania", "block/drive/mana_cell_16k"));
+                    RLUtils.bot("block/drive/mana_cell_16k"));
             StorageCellModels.registerModel(
                     vazkii.botania.common.BotaniaItems.MANA_STORAGE_CELL_64K.get(),
-                    new ResourceLocation("botania", "block/drive/mana_cell_64k"));
+                    RLUtils.bot("block/drive/mana_cell_64k"));
             StorageCellModels.registerModel(
                     vazkii.botania.common.BotaniaItems.MANA_STORAGE_CELL_256K.get(),
-                    new ResourceLocation("botania", "block/drive/mana_cell_256k"));
+                    RLUtils.bot("block/drive/mana_cell_256k"));
             StorageCellModels.registerModel(
                     vazkii.botania.common.BotaniaItems.CREATIVE_MANA_CELL.get(),
-                    new ResourceLocation("botania", "block/drive/creative_mana_cell"));
+                    RLUtils.bot("block/drive/creative_mana_cell"));
         });
     }
 }

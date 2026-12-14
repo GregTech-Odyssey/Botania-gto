@@ -4,6 +4,7 @@ import net.minecraft.world.level.block.Block;
 
 import com.gto.registrate.util.entry.BlockEntry;
 
+import vazkii.botania.common.block.FelPumpkinBlock;
 import vazkii.botania.common.block.PylonBlock;
 import vazkii.botania.common.block.mana.ManaPools;
 
@@ -1519,8 +1520,7 @@ public final class BotaniaBlocks {
     /** 原植物魔法「狂野之鼓」（原版有特殊行为），此处仅注册基础方块。 */
     public static final BlockEntry<Block> DRUM_WILD = BotaniaReplica.BOTANIA.noOcclusion("drum_wild", "狂野之鼓", "Drum of the Wild");
 
-    /** 原植物魔法「恶魔南瓜头」（原版有特殊行为），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> FEL_PUMPKIN = BotaniaReplica.BOTANIA.facing("fel_pumpkin", "恶魔南瓜头", "Fel Pumpkin");
+    public static final BlockEntry<FelPumpkinBlock> FEL_PUMPKIN = BotaniaReplica.BOTANIA.block("fel_pumpkin", "恶魔南瓜头", "Fel Pumpkin", new FelPumpkinBlock());
 
     /** 原植物魔法「远古之眼」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> FOREST_EYE = BotaniaReplica.BOTANIA.noOcclusion("forest_eye", "远古之眼", "Eye of the Ancients");

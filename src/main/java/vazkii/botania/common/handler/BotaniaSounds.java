@@ -1,11 +1,12 @@
 package vazkii.botania.common.handler;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
+import vazkii.botania.api.RLUtils;
 
 /** 植物魔法复刻的音效事件。 */
 public final class BotaniaSounds {
@@ -20,7 +21,7 @@ public final class BotaniaSounds {
     }
 
     private static RegistryObject<SoundEvent> make(String id) {
-        return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation("botania", id)));
+        return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(RLUtils.bot(id)));
     }
 
     public static final RegistryObject<SoundEvent> altarCraft = make("altar_craft");

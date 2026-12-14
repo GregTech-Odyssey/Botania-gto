@@ -21,6 +21,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.api.mana.PoolOverlayProvider;
 import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.common.block.mana.ManaPools;
@@ -38,7 +39,7 @@ public class ManaPoolBlockEntityRenderer<T extends ManaPools.Pool> implements Bl
     public ManaPoolBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
         this.blockRenderDispatcher = ctx.getBlockRenderDispatcher();
         this.waterSprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(new ResourceLocation("botania", "block/mana_water"));
+                .apply(RLUtils.bot("block/mana_water"));
     }
 
     @Override

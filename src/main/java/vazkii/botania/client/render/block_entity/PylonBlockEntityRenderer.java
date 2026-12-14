@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.client.BotaniaShaders;
 import vazkii.botania.client.model.*;
 import vazkii.botania.common.block.PylonBlock;
@@ -22,9 +23,9 @@ import java.util.Random;
  */
 public class PylonBlockEntityRenderer implements BlockEntityRenderer<PylonBlockEntity> {
 
-    private static final ResourceLocation MANA_TEXTURE = new ResourceLocation("botania", "textures/model/pylon_mana.png");
-    private static final ResourceLocation NATURA_TEXTURE = new ResourceLocation("botania", "textures/model/pylon_natura.png");
-    private static final ResourceLocation GAIA_TEXTURE = new ResourceLocation("botania", "textures/model/pylon_gaia.png");
+    private static final ResourceLocation MANA_TEXTURE = RLUtils.bot("textures/model/pylon_mana.png");
+    private static final ResourceLocation NATURA_TEXTURE = RLUtils.bot("textures/model/pylon_natura.png");
+    private static final ResourceLocation GAIA_TEXTURE = RLUtils.bot("textures/model/pylon_gaia.png");
 
     /** 物品渲染时由物品侧设置。 */
     public static PylonBlock.Variant forceVariant = PylonBlock.Variant.MANA;

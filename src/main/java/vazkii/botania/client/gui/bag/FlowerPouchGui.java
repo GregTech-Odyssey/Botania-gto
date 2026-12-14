@@ -8,13 +8,14 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.item.FlowerPouchItem;
 import vazkii.botania.common.menu.FlowerPouchContainer;
 
 /** 采花袋界面，空格子显示该槽位对应的花的淡影，数量为 1 时也显示数字。 */
 public class FlowerPouchGui extends AbstractContainerScreen<FlowerPouchContainer> {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation("botania", "textures/gui/flower_bag.png");
+    private static final ResourceLocation TEXTURE = RLUtils.bot("textures/gui/flower_bag.png");
 
     public FlowerPouchGui(FlowerPouchContainer menu, Inventory inventory, Component title) {
         super(menu, inventory, title);

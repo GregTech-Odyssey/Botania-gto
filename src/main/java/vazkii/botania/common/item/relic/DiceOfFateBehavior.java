@@ -19,6 +19,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import org.jetbrains.annotations.NotNull;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.BotaniaItems;
 import vazkii.botania.common.handler.BotaniaSounds;
 
@@ -76,7 +77,7 @@ public final class DiceOfFateBehavior implements IInteractionItem {
         }
 
         int roll = level.random.nextInt(6) + 1;
-        ResourceLocation tableId = new ResourceLocation("botania", "dice/roll_" + roll);
+        ResourceLocation tableId = RLUtils.bot("dice/roll_" + roll);
         LootTable table = level.getServer().getLootData().getLootTable(tableId);
         LootParams params = new LootParams.Builder((ServerLevel) level)
                 .withParameter(LootContextParams.THIS_ENTITY, player)

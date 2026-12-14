@@ -18,6 +18,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.rune.RuneRitualRecipes;
 
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ import java.util.Map;
  */
 public class RuneRitualRecipe implements Recipe<Container> {
 
-    public static final ResourceLocation TYPE_ID = new ResourceLocation("mythicbotany", "rune_ritual");
+    public static final ResourceLocation TYPE_ID = RLUtils.mybot("rune_ritual");
 
     private static final Map<ResourceLocation, SpecialRuneInput> SPECIAL_INPUTS = new HashMap<>();
     private static final Map<ResourceLocation, SpecialRuneOutput> SPECIAL_OUTPUTS = new HashMap<>();

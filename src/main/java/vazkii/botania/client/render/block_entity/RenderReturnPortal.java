@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,6 +14,7 @@ import com.mojang.math.Axis;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.block.block_entity.TileReturnPortal;
 
 /**
@@ -26,7 +26,7 @@ public class RenderReturnPortal implements BlockEntityRenderer<TileReturnPortal>
 
     public RenderReturnPortal(BlockEntityRendererProvider.Context context) {
         this.sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(new ResourceLocation("botania", "block/alfheim_portal_swirl"));
+                .apply(RLUtils.bot("block/alfheim_portal_swirl"));
     }
 
     @Override

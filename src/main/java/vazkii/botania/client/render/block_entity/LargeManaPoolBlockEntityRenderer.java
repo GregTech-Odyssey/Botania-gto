@@ -15,6 +15,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.suried.gtorenders.geometry.SpriteQuads;
 import org.jetbrains.annotations.NotNull;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.api.mana.PoolOverlayProvider;
 import vazkii.botania.common.block.mana.ManaPools;
 
@@ -27,7 +28,7 @@ public class LargeManaPoolBlockEntityRenderer<T extends ManaPools.Large> impleme
 
     public LargeManaPoolBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
         this.waterSprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(new net.minecraft.resources.ResourceLocation("botania", "block/mana_water"));
+                .apply(RLUtils.bot("block/mana_water"));
     }
 
     @Override
