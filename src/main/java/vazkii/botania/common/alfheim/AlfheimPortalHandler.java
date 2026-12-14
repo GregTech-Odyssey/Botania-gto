@@ -91,8 +91,8 @@ public final class AlfheimPortalHandler {
 
     /** 每 tick 结束时清理已离开门的玩家状态。 */
     public static void endTick() {
-        IN_PORTAL.clear();
         TIMES_IN_PORTAL.keySet().removeIf(player -> !IN_PORTAL.contains(player));
         PORTAL_BLOCKED.removeIf(player -> !player.isOnPortalCooldown() && !IN_PORTAL.contains(player));
+        IN_PORTAL.clear();
     }
 }
