@@ -4,28 +4,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.util.LazyOptional;
 
-import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
-import it.unimi.dsi.fastutil.objects.ReferenceSet;
+import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
-import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
 import vazkii.botania.common.BotaniaItems;
 import vazkii.botania.common.ExtraBotanyItems;
 import vazkii.botania.common.MythicBotanyBlocks;
 import vazkii.botania.common.MythicBotanyPlayerData;
 
 import java.util.List;
-import java.util.Set;
 
-/**
- * 亚尔夫海姆的准入条件：饮下诗之蜜酒获得诗之知识，并集齐十二遗物。
- *
- * <p>
- * 遗物按背包、副手与饰品栏判定；集齐后写入玩家数据，之后不再携带也仍然保留。
- * </p>
- */
+/** 穿门需要诗之知识和十二遗物，维度内仅在缺少标记时核验遗物。 */
 public final class AlfheimAccess {
 
     /** 十二遗物，按界面展示顺序排列。 */
@@ -43,49 +32,63 @@ public final class AlfheimAccess {
             ExtraBotanyItems.ACHILLES_SHIELD.get(),
             ExtraBotanyItems.VOID_ARCHIVES.get());
 
-    private static final Set<Item> REQUIRED_ITEM_SET = Set.copyOf(REQUIRED_ITEMS);
+    private static final int ALL_RELICS = (1 << REQUIRED_ITEMS.size()) - 1;
+    private static final Reference2IntOpenHashMap<Item> RELIC_BITS = new Reference2IntOpenHashMap<>(REQUIRED_ITEMS.size());
+
+    static {
+        for (int i = 0; i < REQUIRED_ITEMS.size(); i++) {
+            RELIC_BITS.put(REQUIRED_ITEMS.get(i), 1 << i);
+        }
+    }
 
     private AlfheimAccess() {}
 
-    /** 服务端判定：创造与旁观直接放行，否则须有诗之知识且遗物齐备。 */
+    static boolean isExempt(ServerPlayer player) {
+        return player.isCreative() || player.isSpectator();
+    }
+
     public static boolean canEnter(ServerPlayer player) {
-        if (player.isCreative() || player.isSpectator()) {
-            return true;
-        }
-        if (!MythicBotanyPlayerData.hasKvasirKnowledge(player)) {
-            return false;
-        }
-        if (MythicBotanyPlayerData.hasEnteredAlfheim(player)) {
-            return true;
-        }
-        if (itemObtained(player).size() < REQUIRED_ITEM_SET.size()) {
-            return false;
-        }
+        return isExempt(player) || (MythicBotanyPlayerData.hasKvasirKnowledge(player) && hasAllRelics(relicMask(player)));
+    }
+
+    /** 未标记的玩家集齐十二遗物后补记，后续检查不再扫描物品栏。 */
+    public static boolean canStay(ServerPlayer player) {
+        if (MythicBotanyPlayerData.hasEnteredAlfheim(player) || isExempt(player)) return true;
+        if (!hasAllRelics(relicMask(player))) return false;
         MythicBotanyPlayerData.markEnteredAlfheim(player);
         return true;
     }
 
-    /** 玩家当前携带的遗物，含背包、副手与饰品栏。 */
-    public static Set<Item> itemObtained(Player player) {
-        ReferenceSet<Item> items = new ReferenceOpenHashSet<>(45);
-        for (ItemStack stack : player.getInventory().items) {
-            if (!stack.isEmpty()) {
-                items.add(stack.getItem());
-            }
+    public static boolean hasAllRelics(int mask) {
+        return mask == ALL_RELICS;
+    }
+
+    public static boolean hasRelic(int mask, Item item) {
+        return (mask & RELIC_BITS.getInt(item)) != 0;
+    }
+
+    /** 每种遗物占一位，重复携带不计数。背包与副手已集齐时跳过饰品栏。 */
+    public static int relicMask(Player player) {
+        int mask = relicBit(player.getOffhandItem());
+        var items = player.getInventory().items;
+        for (int i = 0; i < items.size(); i++) {
+            mask |= relicBit(items.get(i));
+            if (mask == ALL_RELICS) return mask;
         }
-        items.add(player.getOffhandItem().getItem());
-        LazyOptional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
-        if (curios.isPresent()) {
-            for (ICurioStacksHandler handler : curios.resolve().get().getCurios().values()) {
-                for (int slot = 0; slot < handler.getSlots(); slot++) {
-                    ItemStack stack = handler.getStacks().getStackInSlot(slot);
-                    if (!stack.isEmpty()) {
-                        items.add(stack.getItem());
-                    }
+        var curios = CuriosApi.getCuriosInventory(player).orElse(null);
+        if (curios != null) {
+            for (var handler : curios.getCurios().values()) {
+                var stacks = handler.getStacks();
+                for (int slot = 0; slot < stacks.getSlots(); slot++) {
+                    mask |= relicBit(stacks.getStackInSlot(slot));
+                    if (mask == ALL_RELICS) return mask;
                 }
             }
         }
-        items.retainAll(REQUIRED_ITEM_SET);
-        return items;
+        return mask;
+    }
+
+    private static int relicBit(ItemStack stack) {
+        return stack.isEmpty() ? 0 : RELIC_BITS.getInt(stack.getItem());
     }
 }

@@ -11,6 +11,7 @@ import vazkii.botania.client.model.FloatingFlowerGeometry;
 import vazkii.botania.client.model.PylonModelLayers;
 import vazkii.botania.client.model.armor.ArmorModelLayers;
 import vazkii.botania.client.render.block_entity.*;
+import vazkii.botania.client.render.world.AlfheimSkyRenderer;
 import vazkii.botania.common.alfheim.AlfheimPortalHandler;
 import vazkii.botania.common.block.block_entity.BotaniaBlockEntities;
 
@@ -24,6 +25,7 @@ public final class BotaniaClientSetup {
     public static void init(IEventBus bus) {
         vazkii.botania.forge.integration.ae2.client.BotaniaAE2Client.init(bus);
         bus.addListener(BotaniaClientSetup::registerRenderers);
+        bus.addListener(AlfheimSkyRenderer::register);
         bus.addListener(BotaniaClientSetup::registerLayerDefinitions);
         bus.addListener(BotaniaClientSetup::registerGeometryLoaders);
         bus.addListener(BotaniaColorHandlers::registerBlockColors);
@@ -43,9 +45,9 @@ public final class BotaniaClientSetup {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(BotaniaBlockEntities.PYLON.get(), PylonBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(BotaniaBlockEntities.RETURN_PORTAL.get(), RenderReturnPortal::new);
+        event.registerBlockEntityRenderer(BotaniaBlockEntities.ABANDONED_APOTHECARY.get(), context -> new AbandonedApothecaryRenderer());
         event.registerBlockEntityRenderer(BotaniaBlockEntities.MANA_POOL.get(), ManaPoolBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(BotaniaBlockEntities.CORPOREA_INDEX.get(), CorporeaIndexBlockEntityRenderer::new);
-        event.registerBlockEntityRenderer(BotaniaBlockEntities.LARGE_MANA_POOL.get(), LargeManaPoolBlockEntityRenderer::new);
     }
 
     private static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -70,13 +72,6 @@ public final class BotaniaClientSetup {
                 });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (RenderGuiEvent.Post guiEvent) -> AlfheimPortalHandler.renderOverlay(guiEvent.getGuiGraphics()));
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-                (net.minecraftforge.event.TickEvent.ClientTickEvent tickEvent) -> {
-                    if (tickEvent.phase == net.minecraftforge.event.TickEvent.Phase.END) {
-                        var mc = net.minecraft.client.Minecraft.getInstance();
-                        AlfheimPortalHandler.clientTick(mc.level, mc.player);
-                    }
-                });
     }
 
     private static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {

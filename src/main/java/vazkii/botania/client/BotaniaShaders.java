@@ -9,12 +9,11 @@ import net.minecraftforge.client.event.RegisterShadersEvent;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import org.jetbrains.annotations.Nullable;
+import vazkii.botania.api.RLUtils;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.util.function.Function;
-
-import vazkii.botania.api.RLUtils;
 
 /**
  * 水晶辉光着色器与渲染类型。

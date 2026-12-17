@@ -1406,8 +1406,6 @@ public final class BotaniaBlocks {
     /** 原植物魔法「盖亚魔力发射器」（原版带方块实体），此处仅注册基础方块。 */
     public static final BlockEntry<Block> GAIA_SPREADER = BotaniaReplica.BOTANIA.spreader("gaia_spreader", "盖亚魔力发射器", "Gaia Mana Spreader");
 
-    /** 原植物魔法「大型魔力池」（原版带方块实体），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> LARGE_MANA_POOL = BotaniaReplica.BOTANIA.largePool("large_mana_pool", "大型魔力池", "Large Mana Pool");
 
     /** 原植物魔法「魔力检测器」（原版有特殊行为），此处仅注册基础方块。 */
     public static final BlockEntry<Block> MANA_DETECTOR = BotaniaReplica.BOTANIA.powered("mana_detector", "魔力检测器", "Mana Detector");

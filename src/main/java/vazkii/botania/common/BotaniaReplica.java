@@ -226,22 +226,6 @@ public final class BotaniaReplica {
                 (block, properties) -> new CorporeaIndexItem((CorporeaIndexBlock) block, properties));
     }
 
-    /** 大型魔力池，状态为四向与对角连接；物品一次放置 3×3，只有核心掉落物品。 */
-    public BlockEntry<Block> largePool(String id, String cn, String en) {
-        BotaniaLang.add("block." + registration.getModid() + "." + id, cn, en);
-        Block block = new ManaPools.LargeBlock(propsFor(id).noOcclusion());
-        BLOCKS.put(id, block);
-        return registration.block(id, p -> block)
-                .initialProperties(() -> Blocks.STONE)
-                .properties(p -> p.strength(2.0F, 10.0F))
-                .blockstate(NonNullBiConsumer.noop())
-                .defaultLoot()
-                .item(vazkii.botania.common.item.block.LargeManaPoolItem::new)
-                .model(NonNullBiConsumer.noop())
-                .build()
-                .register();
-    }
-
     /** 幽灵铁轨，状态 {@code shape}。 */
     public BlockEntry<Block> railShape(String id, String cn, String en) {
         return register(id, cn, en, new ReplicaVisualBlocks.RailShaped(propsFor(id).noCollission()));

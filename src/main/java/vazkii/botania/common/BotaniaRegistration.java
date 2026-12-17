@@ -92,9 +92,9 @@ public final class BotaniaRegistration {
                 });
         MinecraftForge.EVENT_BUS
                 .addListener((TickEvent.PlayerTickEvent event) -> {
-                    if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer serverPlayer && serverPlayer.tickCount % 20 == 0) {
+                    if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayer serverPlayer && serverPlayer.tickCount % 100 == 0) {
                         if (!Alfheim.isAlfheim(serverPlayer.level()) || !serverPlayer.isAlive()) return;
-                        if (AlfheimAccess.canEnter(serverPlayer)) return;
+                        if (AlfheimAccess.canStay(serverPlayer)) return;
                         serverPlayer.kill();
                     }
                 });

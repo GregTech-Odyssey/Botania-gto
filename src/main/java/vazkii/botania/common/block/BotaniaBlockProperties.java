@@ -272,7 +272,6 @@ public final class BotaniaBlockProperties {
             case "botania:jiyuulia_chibi" -> p.strength(0.0F, 0.0F).sound(SoundType.GRASS).mapColor(MapColor.PLANT).noCollission().offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY);
             case "botania:kekimurus" -> p.strength(0.0F, 0.0F).sound(SoundType.GRASS).mapColor(MapColor.PLANT).noCollission().offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY);
             case "botania:labellia" -> p.strength(0.0F, 0.0F).sound(SoundType.GRASS).mapColor(MapColor.PLANT).noCollission().offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY);
-            case "botania:large_mana_pool" -> p.strength(2.0F, 10.0F).sound(SoundType.STONE).mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().pushReaction(PushReaction.BLOCK).instrument(NoteBlockInstrument.BASEDRUM);
             case "botania:lavender_quartz" -> p.strength(0.0F, 0.0F).sound(SoundType.STONE).mapColor(MapColor.COLOR_PINK);
             case "botania:lavender_quartz_pillar" -> p.strength(0.0F, 0.0F).sound(SoundType.STONE).mapColor(MapColor.COLOR_PINK);
             case "botania:lavender_quartz_slab" -> p.strength(0.0F, 0.0F).sound(SoundType.STONE).mapColor(MapColor.COLOR_PINK);

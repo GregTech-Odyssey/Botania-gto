@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.BotaniaBlocks;
 import vazkii.botania.common.MythicBotanyBlocks;
+import vazkii.botania.common.MythicBotanyPlayerData;
 import vazkii.botania.common.worldgen.HorizontalPos;
 
 /** 亚尔夫海姆与主世界之间的传送。 */
@@ -38,6 +39,8 @@ public final class AlfheimTeleporter {
             target.setBlock(pos, MythicBotanyBlocks.MB_RETURN_PORTAL.get().defaultBlockState(), 3);
         }
         player.teleportTo(target, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYRot(), player.getXRot());
+        if (player.level() != target) return false;
+        if (!AlfheimAccess.isExempt(player)) MythicBotanyPlayerData.markEnteredAlfheim(player);
         player.setPortalCooldown();
         return true;
     }

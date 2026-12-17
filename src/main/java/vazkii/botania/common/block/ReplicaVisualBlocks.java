@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 import java.util.Locale;
@@ -21,7 +22,7 @@ import java.util.Locale;
  *
  * <p>
  * 状态属性与状态切换仿照原模组对应方块：朝向方块按点击方向放置并支持旋转、镜像；
- * 大型魔力池按相邻池体更新连接；侦测方块输出红石信号。只复刻状态，不移植原模组的功能逻辑。
+ * 侦测方块输出红石信号。只复刻状态，不移植原模组的功能逻辑。
  * </p>
  */
 public final class ReplicaVisualBlocks {
@@ -95,7 +96,7 @@ public final class ReplicaVisualBlocks {
 
         @Override
         public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-            return true;
+            return state.getValue(HALF) == DoubleBlockHalf.UPPER ? super.canSurvive(state, level, pos) : BotaniaFlowerBlock.hasDirtBelow(level, pos);
         }
     }
 

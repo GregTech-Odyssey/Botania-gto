@@ -7,9 +7,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import java.util.List;
-
 import vazkii.botania.api.RLUtils;
+
+import java.util.List;
 
 /**
  * 头颅地雷：盖亚守护者 III 的三种变体，蓝雷高伤、红雷更痛、绿雷缴械。

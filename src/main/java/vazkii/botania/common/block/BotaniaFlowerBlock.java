@@ -2,6 +2,7 @@ package vazkii.botania.common.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
@@ -35,6 +36,15 @@ public class BotaniaFlowerBlock extends BushBlock implements BonemealableBlock {
     public BotaniaFlowerBlock(DyeColor color, BlockBehaviour.Properties properties) {
         super(properties);
         this.color = color;
+    }
+
+    static boolean hasDirtBelow(LevelReader level, BlockPos pos) {
+        return level.getBlockState(pos.below()).is(BlockTags.DIRT);
+    }
+
+    @Override
+    public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+        return hasDirtBelow(level, pos);
     }
 
     @NotNull

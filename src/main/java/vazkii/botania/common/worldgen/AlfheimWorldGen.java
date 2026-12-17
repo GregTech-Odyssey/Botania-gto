@@ -31,6 +31,6 @@ public final class AlfheimWorldGen {
 
     public static boolean passthrough(BlockState state) {
         return (state.canBeReplaced() && state.getBlock() != Blocks.WATER && state.getBlock() != Blocks.LAVA && !(state.getBlock() instanceof LiquidBlock)) ||
-                state.is(BlockTags.LEAVES) || state.getBlock() == MythicBotanyBlocks.getBlock("dreamwood_leaves") || state.getBlock() == BotaniaBlocks.LIVINGROCK.get();
+                state.is(BlockTags.LEAVES) || state.is(MythicBotanyBlocks.MB_DREAMWOOD_LEAVES.get()) || state.is(BotaniaBlocks.DREAMWOOD.get());
     }
 }

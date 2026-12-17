@@ -1,0 +1,15 @@
+{
+  "textures": {
+    "fluid": "minecraft:block/lava_still"
+  },
+  "elements": [
+    {
+      "from": [3, 14.99, 3],
+      "to": [13, 15.01, 13],
+      "faces": {
+        "up": { "texture": "#fluid" },
+        "down": { "texture": "#fluid" }
+      }
+    }
+  ]
+}
