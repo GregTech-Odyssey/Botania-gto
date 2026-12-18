@@ -71,9 +71,6 @@ public final class BotaniaSounds {
     public static final RegistryObject<SoundEvent> laputaStart = make("laputa_start");
     public static final RegistryObject<SoundEvent> lexiconOpen = make("lexicon_open");
     public static final RegistryObject<SoundEvent> lexiconPage = make("lexicon_page");
-    public static final RegistryObject<SoundEvent> manaBlaster = make("mana_blaster");
-    public static final RegistryObject<SoundEvent> manaBlasterCycle = make("mana_blaster_cycle");
-    public static final RegistryObject<SoundEvent> manaBlasterMisfire = make("mana_blaster_misfire");
     public static final RegistryObject<SoundEvent> missile = make("missile");
     public static final RegistryObject<SoundEvent> missileFunny = make("missile_funny");
     public static final RegistryObject<SoundEvent> pinkinator = make("pinkinator");

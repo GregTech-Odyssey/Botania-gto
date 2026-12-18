@@ -13,7 +13,7 @@ import vazkii.botania.common.MythicBotanyBlocks;
 import vazkii.botania.common.MythicBotanyPlayerData;
 import vazkii.botania.common.worldgen.HorizontalPos;
 
-/** 亚尔夫海姆与主世界之间的传送。 */
+/** 精灵门从其他维度进入亚尔夫海姆，返回门通往主世界。 */
 public final class AlfheimTeleporter {
 
     private AlfheimTeleporter() {}
