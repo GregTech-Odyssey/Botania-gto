@@ -2,8 +2,9 @@ package vazkii.botania.client.model.armor;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+
+import vazkii.botania.api.RLUtils;
 
 /** 盔甲模型层。内层为护腿，外层为其余部位。 */
 public final class ArmorModelLayers {
@@ -20,7 +21,7 @@ public final class ArmorModelLayers {
     private ArmorModelLayers() {}
 
     private static ModelLayerLocation make(String name) {
-        return new ModelLayerLocation(new ResourceLocation("botania", name), "main");
+        return new ModelLayerLocation(RLUtils.bot(name), "main");
     }
 
     public static void register(EntityRenderersEvent.RegisterLayerDefinitions event) {

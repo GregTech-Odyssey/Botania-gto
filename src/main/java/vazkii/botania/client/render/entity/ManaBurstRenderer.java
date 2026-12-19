@@ -11,6 +11,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import org.jetbrains.annotations.NotNull;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.entity.ManaBurstEntity;
 
 /**
@@ -25,7 +26,7 @@ public class ManaBurstRenderer extends EntityRenderer<ManaBurstEntity> {
     @NotNull
     @Override
     public ResourceLocation getTextureLocation(@NotNull ManaBurstEntity entity) {
-        return new ResourceLocation("botania", "textures/misc/white.png");
+        return RLUtils.bot("textures/misc/white.png");
     }
 
     @Override

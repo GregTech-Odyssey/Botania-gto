@@ -19,7 +19,7 @@ import appeng.api.storage.MEStorage;
 import appeng.api.storage.StorageHelper;
 
 import org.jetbrains.annotations.Nullable;
-import vazkii.botania.api.mana.ManaReceiver;
+import vazkii.botania.api.mana.ManaContainer;
 
 import java.util.Arrays;
 import java.util.function.Supplier;
@@ -31,12 +31,12 @@ final class ManaStorageStrategies {
     private ManaStorageStrategies() {}
 
     static ExternalStorageStrategy external(ServerLevel level, BlockPos pos, Direction side) {
-        var lookup = new ManaReceiverLookup(level, pos, side);
+        var lookup = new ManaContainerLookup(level, pos, side);
         var busPos = pos.relative(side);
         var busSide = side.getOpposite();
         return (extractableOnly, callback) -> {
             var receiver = lookup.find();
-            return receiver == null ? null : new ReceiverStorage(receiver, callback, () -> busGrid(level, busPos, busSide));
+            return receiver == null ? null : new ReceiverStorage(receiver, lookup, callback, () -> busGrid(level, busPos, busSide));
         };
     }
 
@@ -48,11 +48,11 @@ final class ManaStorageStrategies {
     }
 
     static StackImportStrategy importer(ServerLevel level, BlockPos pos, Direction side) {
-        return new Importer(new ManaReceiverLookup(level, pos, side));
+        return new Importer(new ManaContainerLookup(level, pos, side));
     }
 
     static StackExportStrategy exporter(ServerLevel level, BlockPos pos, Direction side) {
-        return new Exporter(new ManaReceiverLookup(level, pos, side));
+        return new Exporter(new ManaContainerLookup(level, pos, side));
     }
 
     private static void count(StackTransferContext context, long amount, boolean imported) {
@@ -65,7 +65,7 @@ final class ManaStorageStrategies {
         }
     }
 
-    private record ReceiverStorage(ManaReceiver receiver, Runnable callback, Supplier<IGrid> busGrid) implements MEStorage {
+    private record ReceiverStorage(ManaContainer receiver, ManaContainerLookup lookup, Runnable callback, Supplier<IGrid> busGrid) implements MEStorage {
 
         private boolean ownNetwork() {
             return false;
@@ -86,7 +86,7 @@ final class ManaStorageStrategies {
             if (what != ManaKey.KEY || ownNetwork()) {
                 return 0;
             }
-            long inserted = ManaAccess.insert(receiver, amount, mode == Actionable.SIMULATE);
+            long inserted = receiver.addMana(amount, mode == Actionable.SIMULATE);
             if (inserted > 0 && mode == Actionable.MODULATE) {
                 callback.run();
             }
@@ -95,10 +95,10 @@ final class ManaStorageStrategies {
 
         @Override
         public long extract(AEKey what, long amount, Actionable mode, IActionSource source) {
-            if (what != ManaKey.KEY || ownNetwork()) {
+            if (what != ManaKey.KEY || ownNetwork() || !receiver.canExtractMana()) {
                 return 0;
             }
-            long extracted = ManaAccess.extract(receiver, amount, mode == Actionable.SIMULATE);
+            long extracted = receiver.removeMana(amount, mode == Actionable.SIMULATE);
             if (extracted > 0 && mode == Actionable.MODULATE) {
                 callback.run();
             }
@@ -107,10 +107,10 @@ final class ManaStorageStrategies {
 
         @Override
         public void getAvailableStacks(KeyCounter out) {
-            if (ownNetwork()) {
+            if (ownNetwork() || !receiver.canExtractMana()) {
                 return;
             }
-            long stored = ManaAccess.stored(receiver);
+            long stored = receiver.getCurrentMana();
             if (stored > 0) {
                 out.add(ManaKey.KEY, stored);
             }
@@ -118,13 +118,11 @@ final class ManaStorageStrategies {
 
         @Override
         public Component getDescription() {
-            var level = receiver.getManaReceiverLevel();
-            var pos = receiver.getManaReceiverPos();
-            return level != null && pos != null ? level.getBlockState(pos).getBlock().getName() : Component.translatable(ManaKeyType.NAME_KEY);
+            return lookup.description();
         }
     }
 
-    private record Importer(ManaReceiverLookup lookup) implements StackImportStrategy {
+    private record Importer(ManaContainerLookup lookup) implements StackImportStrategy {
 
         @Override
         public boolean transfer(StackTransferContext context) {
@@ -132,12 +130,12 @@ final class ManaStorageStrategies {
                 return false;
             }
             var receiver = lookup.find();
-            if (receiver == null) {
+            if (receiver == null || !receiver.canExtractMana()) {
                 return false;
             }
             int perOperation = ManaKeyType.TYPE.getAmountPerOperation();
             long budget = (long) context.getOperationsRemaining() * perOperation;
-            long available = ManaAccess.extract(receiver, budget, true);
+            long available = receiver.removeMana(budget, true);
             if (available <= 0) {
                 return false;
             }
@@ -147,13 +145,13 @@ final class ManaStorageStrategies {
             if (fits <= 0) {
                 return false;
             }
-            long taken = ManaAccess.extract(receiver, fits, false);
+            long taken = receiver.removeMana(fits, false);
             if (taken <= 0) {
                 return false;
             }
             long inserted = StorageHelper.poweredInsert(context.getEnergySource(), inventory, ManaKey.KEY, taken, source);
             if (inserted < taken) {
-                ManaAccess.insert(receiver, taken - inserted, false);
+                receiver.addMana(taken - inserted, false);
             }
             if (inserted > 0) {
                 count(context, inserted, true);
@@ -163,7 +161,7 @@ final class ManaStorageStrategies {
         }
     }
 
-    private record Exporter(ManaReceiverLookup lookup) implements StackExportStrategy {
+    private record Exporter(ManaContainerLookup lookup) implements StackExportStrategy {
 
         @Override
         public long transfer(StackTransferContext context, AEKey what, long maxAmount) {
@@ -174,7 +172,7 @@ final class ManaStorageStrategies {
             if (receiver == null) {
                 return 0;
             }
-            long space = ManaAccess.insert(receiver, maxAmount, true);
+            long space = receiver.addMana(maxAmount, true);
             if (space <= 0) {
                 return 0;
             }
@@ -184,7 +182,7 @@ final class ManaStorageStrategies {
             if (extracted <= 0) {
                 return 0;
             }
-            long inserted = ManaAccess.insert(receiver, extracted, false);
+            long inserted = receiver.addMana(extracted, false);
             if (inserted < extracted) {
                 inventory.insert(ManaKey.KEY, extracted - inserted, Actionable.MODULATE, source);
             }
@@ -198,7 +196,7 @@ final class ManaStorageStrategies {
                 return 0;
             }
             var receiver = lookup.find();
-            return receiver == null ? 0 : ManaAccess.insert(receiver, maxAmount, mode == Actionable.SIMULATE);
+            return receiver == null ? 0 : receiver.addMana(maxAmount, mode == Actionable.SIMULATE);
         }
     }
 }

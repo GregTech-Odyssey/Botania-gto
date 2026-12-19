@@ -17,12 +17,17 @@ archivesBaseName = "${mod_name}"
 repositories {
     mavenCentral()
 
+    // ModDevGradle 的 NeoForm 运行时依赖（minecraft-dependencies 等）
+    maven { url = 'https://neoforged.forgecdn.net/releases' }
+    maven { url = 'https://neoforged.forgecdn.net/mojang-meta' }
+
     maven {
         name = 'GTOdyssey'
         url = 'https://gtodyssey.com/maven/releases'
         content {
             includeGroup 'com.gto'
             includeGroup 'appeng'
+            includeGroup 'com.gregtechceu'
         }
     }
 
@@ -149,19 +154,11 @@ legacyForge {
     }
 }
 
-// Botania 是独立模组，单独构建时需要主仓 GTOLib / GTOCore 的 dev 轨编译产物
-def gtoCompileJars = [
-        file('../build/gtolib/gtolib-protected.jar'),
-        file('../build/gtolib/gtocore-named-library.jar'),
-]
-if (!gtoCompileJars.every { it.isFile() }) {
-    throw new GradleException("缺少 GTOLib/GTOCore 编译产物，先在主仓运行 buildGtolibProtected（产物在 build/gtolib）")
-}
-
 dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
-    modCompileOnly files(gtoCompileJars)
+    // 复刻内容使用 GregTech Modern 的物品组件与注册器
+    modCompileOnly("com.gregtechceu.gtceu:gtceu-1.20.1-forge-1.20.1:${gtceu_version}") { transitive = false }
 
     modImplementation("vazkii.patchouli:Patchouli:${minecraft_version}-84-FORGE")
     modImplementation("com.gto:datasynclib-forge-1.20.1:${datasynclib_version}")

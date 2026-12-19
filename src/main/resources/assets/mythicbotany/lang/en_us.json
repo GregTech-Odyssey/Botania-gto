@@ -11,7 +11,6 @@
   "item.mythicbotany.helheim_rune": "Rune of Helheim",
   "item.mythicbotany.alfsteel_ingot": "Alfsteel Ingot",
   "item.mythicbotany.alfsteel_nugget": "Alfsteel Nugget",
-  "item.mythicbotany.inactive_alsteel_template": "Outlandish Smithing Template",
   "item.mythicbotany.alfsteel_sword": "Alf Blade",
   "item.mythicbotany.alfsteel_pick": "Alf Shatterer",
   "item.mythicbotany.alfsteel_axe": "Alf Truncator",
@@ -128,5 +127,6 @@
   "advancements.mythicbotany.mythicbotany.mending_repair.title": "Mana makes experience",
   "advancements.mythicbotany.mythicbotany.mending_repair.description": "Repair some mending tools on an Alfsteel Pylon.",
   "message.mythicbotany.ritual_no_mana": "The ritual is paused: the central rune holder needs mana.",
-  "message.mythicbotany.rune_holder_mana": "Mana: %s / %s"
+  "message.mythicbotany.rune_holder_mana": "Mana: %s / %s",
+  "item.mythicbotany.alfsteel_template": "Alfsteel Upgrade Smithing Template"
 }

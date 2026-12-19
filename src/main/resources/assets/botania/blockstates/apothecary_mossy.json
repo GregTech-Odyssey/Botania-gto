@@ -1,7 +1,13 @@
 {
-  "variants": {
-    "": {
-      "model": "botania:block/apothecary_mossy"
+  "multipart": [
+    { "apply": { "model": "botania:block/apothecary_mossy" } },
+    {
+      "when": { "fluid": "water" },
+      "apply": { "model": "botania:block/shapes/petal_apothecary_water" }
+    },
+    {
+      "when": { "fluid": "lava" },
+      "apply": { "model": "botania:block/shapes/petal_apothecary_lava" }
     }
-  }
+  ]
 }

@@ -1,5 +1,7 @@
 package vazkii.botania.common;
 
+import com.gregtechceu.gtceu.api.item.ComponentItem;
+
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 
@@ -8,6 +10,8 @@ import com.gto.registrate.util.entry.ItemEntry;
 import vazkii.botania.common.item.BotaniaArmorMaterials;
 import vazkii.botania.common.item.BotaniaTiers;
 import vazkii.botania.common.item.LexicaBotaniaItem;
+import vazkii.botania.common.item.relic.DiceOfFateBehavior;
+import vazkii.botania.common.item.relic.SoulbindBehavior;
 
 /**
  * 植物魔法物品复刻。按内容类型分组。
@@ -169,8 +173,7 @@ public final class BotaniaItems {
 
     public static final ItemEntry<Item> TEMPERANCE_STONE = BotaniaReplica.BOTANIA.item("temperance_stone", "节制之石", "Stone of Temperance");
 
-    public static final ItemEntry<Item> VINE_BALL = BotaniaReplica.BOTANIA.item("vine_ball", "藤蔓球", "Vine Ball",
-            vazkii.botania.common.item.VineBallItem::new);
+    public static final ItemEntry<Item> VINE_BALL = BotaniaReplica.BOTANIA.item("vine_ball", "藤蔓球", "Vine Ball", Item::new);
 
     public static final ItemEntry<Item> WATER_BOWL = BotaniaReplica.BOTANIA.item("water_bowl", "一碗水", "Bowl of Water");
 
@@ -382,11 +385,9 @@ public final class BotaniaItems {
 
     public static final ItemEntry<Item> CRYSTAL_BOW = BotaniaReplica.BOTANIA.bow("crystal_bow", "水晶弓", "Crystal Bow");
 
-    public static final ItemEntry<Item> THORN_CHAKRAM = BotaniaReplica.BOTANIA.item("thorn_chakram", "荆棘飞轮", "Thorn Chakram",
-            vazkii.botania.common.item.ThornChakramItem::new);
+    public static final ItemEntry<Item> THORN_CHAKRAM = BotaniaReplica.BOTANIA.item("thorn_chakram", "荆棘飞轮", "Thorn Chakram", Item::new);
 
-    public static final ItemEntry<Item> FLARE_CHAKRAM = BotaniaReplica.BOTANIA.item("flare_chakram", "闪耀飞轮", "Flare Chakram",
-            vazkii.botania.common.item.ThornChakramItem::new);
+    public static final ItemEntry<Item> FLARE_CHAKRAM = BotaniaReplica.BOTANIA.item("flare_chakram", "闪耀飞轮", "Flare Chakram", Item::new);
 
     public static final ItemEntry<Item> SLINGSHOT = BotaniaReplica.BOTANIA.item("slingshot", "活木弹弓", "Livingwood Slingshot");
 
@@ -518,7 +519,7 @@ public final class BotaniaItems {
 
     public static final ItemEntry<Item> LAVA_PENDANT = BotaniaReplica.BOTANIA.item("lava_pendant", "火石项链", "Pyroclast Pendant");
 
-    public static final ItemEntry<Item> LOKI_RING = BotaniaReplica.BOTANIA.item("loki_ring", "洛基之戒", "Ring of Loki", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> LOKI_RING = BotaniaReplica.BOTANIA.componentItem("loki_ring", "洛基之戒", "Ring of Loki", new SoulbindBehavior());
 
     public static final ItemEntry<Item> MAGNET_RING = BotaniaReplica.BOTANIA.item("magnet_ring", "磁化指环", "Ring of Magnetization");
 
@@ -528,7 +529,7 @@ public final class BotaniaItems {
 
     public static final ItemEntry<Item> MONOCLE = BotaniaReplica.BOTANIA.item("monocle", "窥魔之镜", "Manaseer Monocle");
 
-    public static final ItemEntry<Item> ODIN_RING = BotaniaReplica.BOTANIA.item("odin_ring", "奥丁之戒", "Ring of Odin", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> ODIN_RING = BotaniaReplica.BOTANIA.componentItem("odin_ring", "奥丁之戒", "Ring of Odin", new SoulbindBehavior());
 
     public static final ItemEntry<Item> PIXIE_RING = BotaniaReplica.BOTANIA.item("pixie_ring", "精灵指环", "Great Fairy Ring");
 
@@ -544,7 +545,7 @@ public final class BotaniaItems {
 
     public static final ItemEntry<Item> SWAP_RING = BotaniaReplica.BOTANIA.item("swap_ring", "修正指环", "Ring of Correction");
 
-    public static final ItemEntry<Item> THOR_RING = BotaniaReplica.BOTANIA.item("thor_ring", "托尔之戒", "Ring of Thor", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> THOR_RING = BotaniaReplica.BOTANIA.componentItem("thor_ring", "托尔之戒", "Ring of Thor", new SoulbindBehavior());
 
     public static final ItemEntry<Item> TRAVEL_BELT = BotaniaReplica.BOTANIA.item("travel_belt", "旅居者腰带", "Sojourner's Sash");
 
@@ -570,7 +571,7 @@ public final class BotaniaItems {
 
     public static final ItemEntry<Item> VIAL = BotaniaReplica.BOTANIA.item("vial", "魔法玻璃小瓶", "Managlass Vial");
 
-    public static final ItemEntry<Item> INFINITE_FRUIT = BotaniaReplica.BOTANIA.item("infinite_fruit", "禁忌之果", "The Fruit of Grisaia", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> INFINITE_FRUIT = BotaniaReplica.BOTANIA.componentItem("infinite_fruit", "禁忌之果", "The Fruit of Grisaia", new SoulbindBehavior());
 
     public static final ItemEntry<Item> ENDER_AIR_BOTTLE = BotaniaReplica.BOTANIA.item("ender_air_bottle", "瓶装末地空气", "Ender Air Bottle",
             vazkii.botania.common.item.material.EnderAirItem::new);
@@ -621,14 +622,14 @@ public final class BotaniaItems {
 
     public static final ItemEntry<Item> BLACKER_LOTUS = BotaniaReplica.BOTANIA.item("blacker_lotus", "暗黑莲花", "Blacker Lotus");
 
-    public static final ItemEntry<Item> DICE = BotaniaReplica.BOTANIA.item("dice", "命运骰子", "Dice of Fate", vazkii.botania.common.item.relic.DiceOfFateItem::new);
+    public static final ItemEntry<ComponentItem> DICE = BotaniaReplica.BOTANIA.componentItem("dice", "命运骰子", "Dice of Fate", new DiceOfFateBehavior(), new SoulbindBehavior(false));
 
-    public static final ItemEntry<Item> FLUGEL_EYE = BotaniaReplica.BOTANIA.item("flugel_eye", "天翼族之眼", "Eye of the Flügel", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> FLUGEL_EYE = BotaniaReplica.BOTANIA.componentItem("flugel_eye", "天翼族之眼", "Eye of the Flügel", new SoulbindBehavior());
 
     public static final ItemEntry<Item> KING_KEY = BotaniaReplica.BOTANIA.item("king_key", "王之宝钥", "Key of the King's Law",
             vazkii.botania.common.item.relic.KeyOfTheKingsLawItem::new);
 
-    public static final ItemEntry<Item> PINKINATOR = BotaniaReplica.BOTANIA.item("pinkinator", "粉色手炮", "The Pinkinator", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> PINKINATOR = BotaniaReplica.BOTANIA.componentItem("pinkinator", "粉色手炮", "The Pinkinator", new SoulbindBehavior());
 
     public static final ItemEntry<Item> RECORD_GAIA_1 = BotaniaReplica.BOTANIA.item("record_gaia_1", "破损的唱片", "Scathed Music Disc");
 

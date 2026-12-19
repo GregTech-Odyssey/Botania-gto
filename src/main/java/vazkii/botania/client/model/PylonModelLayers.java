@@ -2,8 +2,9 @@ package vazkii.botania.client.model;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+
+import vazkii.botania.api.RLUtils;
 
 /** 水晶模型层与烘焙定义。 */
 public final class PylonModelLayers {
@@ -16,7 +17,7 @@ public final class PylonModelLayers {
     private PylonModelLayers() {}
 
     private static ModelLayerLocation make(String name) {
-        return new ModelLayerLocation(new ResourceLocation("botania", name), "main");
+        return new ModelLayerLocation(RLUtils.bot(name), "main");
     }
 
     public static void register(EntityRenderersEvent.RegisterLayerDefinitions event) {

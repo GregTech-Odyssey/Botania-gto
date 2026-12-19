@@ -23,6 +23,7 @@ import com.mojang.math.Transformation;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
+import vazkii.botania.api.RLUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +39,7 @@ import java.util.function.Function;
  */
 public class FloatingFlowerGeometry implements IUnbakedGeometry<FloatingFlowerGeometry> {
 
-    private static final ResourceLocation ISLAND = new ResourceLocation("botania", "block/islands/island_grass");
+    private static final ResourceLocation ISLAND = RLUtils.bot("block/islands/island_grass");
     private static final Transformation FLOWER_TRANSFORM = new Transformation(
             new Vector3f(0F, 0.2F, 0F), null, new Vector3f(0.5F, 0.5F, 0.5F), null);
 

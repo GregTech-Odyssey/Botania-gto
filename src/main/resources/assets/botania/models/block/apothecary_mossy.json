@@ -1,5 +1,5 @@
 {
-  "parent": "botania:block/shapes/petal_apothecary",
+  "parent": "botania:block/shapes/petal_apothecary_empty",
   "textures": {
     "bottom": "botania:block/apothecary_mossy_bottom",
     "side": "botania:block/apothecary_mossy_side",

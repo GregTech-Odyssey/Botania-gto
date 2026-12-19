@@ -9,6 +9,7 @@ import net.minecraftforge.client.event.RegisterShadersEvent;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import org.jetbrains.annotations.Nullable;
+import vazkii.botania.api.RLUtils;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -24,10 +25,10 @@ import java.util.function.Function;
  */
 public final class BotaniaShaders {
 
-    private static final ResourceLocation MANA_TEXTURE = new ResourceLocation("botania", "textures/model/pylon_mana.png");
-    private static final ResourceLocation NATURA_TEXTURE = new ResourceLocation("botania", "textures/model/pylon_natura.png");
-    private static final ResourceLocation GAIA_TEXTURE = new ResourceLocation("botania", "textures/model/pylon_gaia.png");
-    private static final ResourceLocation ALFSTEEL_TEXTURE = new ResourceLocation("mythicbotany", "textures/model/pylon_alfsteel.png");
+    private static final ResourceLocation MANA_TEXTURE = RLUtils.bot("textures/model/pylon_mana.png");
+    private static final ResourceLocation NATURA_TEXTURE = RLUtils.bot("textures/model/pylon_natura.png");
+    private static final ResourceLocation GAIA_TEXTURE = RLUtils.bot("textures/model/pylon_gaia.png");
+    private static final ResourceLocation ALFSTEEL_TEXTURE = RLUtils.mybot("textures/model/pylon_alfsteel.png");
 
     @Nullable
     private static ShaderInstance pylon;
@@ -41,11 +42,11 @@ public final class BotaniaShaders {
     public static void register(RegisterShadersEvent event) {
         try {
             event.registerShader(
-                    new ShaderInstance(event.getResourceProvider(), new ResourceLocation("botania", "pylon"),
+                    new ShaderInstance(event.getResourceProvider(), RLUtils.bot("pylon"),
                             DefaultVertexFormat.NEW_ENTITY),
                     shader -> pylon = shader);
             event.registerShader(
-                    new ShaderInstance(event.getResourceProvider(), new ResourceLocation("botania", "doppleganger"),
+                    new ShaderInstance(event.getResourceProvider(), RLUtils.bot("doppleganger"),
                             DefaultVertexFormat.NEW_ENTITY),
                     shader -> doppleganger = shader);
         } catch (IOException e) {

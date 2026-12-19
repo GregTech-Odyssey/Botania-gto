@@ -8,6 +8,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
+import vazkii.botania.api.RLUtils;
+
 public class ExtraBotanyTags {
 
     public static class Items {
@@ -36,7 +38,7 @@ public class ExtraBotanyTags {
         public static final TagKey<Item> SHIELDS = tag("shields");
 
         private static TagKey<Item> tag(String name) {
-            return TagKey.create(Registries.ITEM, new ResourceLocation("extrabotany", name));
+            return TagKey.create(Registries.ITEM, RLUtils.exbot(name));
         }
 
         private static TagKey<Item> tag(String namespace, String name) {
@@ -57,7 +59,7 @@ public class ExtraBotanyTags {
         public static final TagKey<Block> MANA_SPREADERS = tag("botania", "mana_spreaders");
 
         private static TagKey<Block> tag(String name) {
-            return TagKey.create(Registries.BLOCK, new ResourceLocation("extrabotany", name));
+            return TagKey.create(Registries.BLOCK, RLUtils.exbot(name));
         }
 
         private static TagKey<Block> tag(String namespace, String name) {
@@ -72,7 +74,7 @@ public class ExtraBotanyTags {
         public static final TagKey<DamageType> SHADOW_WARRIOR_PROTECTION = tag("shadow_warrior_protection");
 
         private static TagKey<DamageType> tag(String name) {
-            return TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("extrabotany", name));
+            return TagKey.create(Registries.DAMAGE_TYPE, RLUtils.exbot(name));
         }
     }
 
@@ -81,7 +83,7 @@ public class ExtraBotanyTags {
         public static final TagKey<EntityType<?>> GOBLINS = tag("goblins");
 
         private static TagKey<EntityType<?>> tag(String name) {
-            return TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("extrabotany", name));
+            return TagKey.create(Registries.ENTITY_TYPE, RLUtils.exbot(name));
         }
     }
 }

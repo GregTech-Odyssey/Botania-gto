@@ -11,13 +11,13 @@ import net.minecraft.resources.ResourceLocation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import org.jetbrains.annotations.NotNull;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.entity.SkullMissileEntity;
 
 /** 头颅导弹渲染：骷髅头模型。 */
 public class SkullMissileRenderer extends EntityRenderer<SkullMissileEntity> {
 
-    private static final ResourceLocation SKULL = new ResourceLocation("extrabotany",
-            "textures/entity/skull_missile/skull_missile.png");
+    private static final ResourceLocation SKULL = RLUtils.exbot("textures/entity/skull_missile/skull_missile.png");
     private final SkullModel model;
 
     public SkullMissileRenderer(EntityRendererProvider.Context context) {

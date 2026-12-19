@@ -1,7 +1,6 @@
 package vazkii.botania.common;
 
-import com.gtocore.common.item.RewardBagItem;
-import com.gtocore.data.lootTables.RewardBagLoot;
+import com.gregtechceu.gtceu.api.item.ComponentItem;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
@@ -12,7 +11,10 @@ import com.gto.registrate.util.entry.ItemEntry;
 import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.item.BotaniaArmorMaterials;
 import vazkii.botania.common.item.BotaniaTiers;
-import vazkii.botania.common.item.relic.PandorasBoxItem;
+import vazkii.botania.common.item.ExtraBotanyLoot;
+import vazkii.botania.common.item.RewardBagItem;
+import vazkii.botania.common.item.relic.PandoraBoxBehavior;
+import vazkii.botania.common.item.relic.SoulbindBehavior;
 
 /**
  * 额外植物学物品复刻。按内容类型分组。
@@ -84,26 +86,30 @@ public final class ExtraBotanyItems {
     public static final ItemEntry<Item> DAS_RHEINGOLD = BotaniaReplica.EXTRABOTANY.item("das_rheingold", "莱茵河的黄金", "Das Rheingold");
 
     /** 原额外植物学「Drei奖励袋」：开出植物魔法材料。 */
-    public static final ItemEntry<Item> DREI_REWARD_BAG = rewardBag("drei_reward_bag", "Drei奖励袋", "Drei Reward Bag", RewardBagLoot.DREI_REWARD_BAG_LOOT);
+    public static final ItemEntry<Item> DREI_REWARD_BAG = rewardBag("drei_reward_bag", "Drei奖励袋", "Drei Reward Bag", ExtraBotanyLoot.DREI_REWARD_BAG);
 
     /** 原额外植物学「Eins奖励袋」：开出随机一种颜色的 6 个花瓣。 */
-    public static final ItemEntry<Item> EINS_REWARD_BAG = rewardBag("eins_reward_bag", "Eins奖励袋", "Eins Reward Bag", RewardBagLoot.EINS_REWARD_BAG_LOOT);
+    public static final ItemEntry<Item> EINS_REWARD_BAG = rewardBag("eins_reward_bag", "Eins奖励袋", "Eins Reward Bag", ExtraBotanyLoot.EINS_REWARD_BAG);
 
     /** 原额外植物学「九又四分之三奖励袋」：开出各档奖励袋与盖亚素材。 */
-    public static final ItemEntry<Item> NINE_AND_THREE_QUARTERS_REWARD_BAG = rewardBag("nine_and_three_quarters_reward_bag", "九又四分之三奖励袋", "Nine and Three-Quarters Reward Bag", RewardBagLoot.NINE_AND_THREE_QUARTERS_REWARD_BAG_LOOT);
+    public static final ItemEntry<Item> NINE_AND_THREE_QUARTERS_REWARD_BAG = rewardBag("nine_and_three_quarters_reward_bag", "九又四分之三奖励袋", "Nine and Three-Quarters Reward Bag", ExtraBotanyLoot.NINE_AND_THREE_QUARTERS_REWARD_BAG);
 
     /** 原额外植物学「潘多拉魔盒」：盖亚守护者 III 的遗物，开出各档奖励袋与英雄勋章。 */
-    public static final ItemEntry<Item> PANDORAS_BOX = BotaniaReplica.EXTRABOTANY.item("pandoras_box", "潘多拉魔盒", "Pandora's Box",
-            p -> new PandorasBoxItem(p, RewardBagLoot.PANDORAS_BOX_LOOT));
+    public static final ItemEntry<ComponentItem> PANDORAS_BOX = BotaniaReplica.EXTRABOTANY.componentItem(
+            "pandoras_box", "潘多拉魔盒", "Pandora's Box",
+            p -> ComponentItem.create(p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)),
+            new PandoraBoxBehavior(ExtraBotanyLoot.PANDORAS_BOX, () -> ExtraBotanySounds.PANDORAS_BOX_OPEN.get()),
+            new SoulbindBehavior());
 
     /** 原额外植物学「Vier奖励袋」：开出原版材料与虚空万藏。 */
-    public static final ItemEntry<Item> VIER_REWARD_BAG = rewardBag("vier_reward_bag", "Vier奖励袋", "Vier Reward Bag", RewardBagLoot.VIER_REWARD_BAG_LOOT);
+    public static final ItemEntry<Item> VIER_REWARD_BAG = rewardBag("vier_reward_bag", "Vier奖励袋", "Vier Reward Bag", ExtraBotanyLoot.VIER_REWARD_BAG);
 
     /** 原额外植物学「虚空万藏」：原版为功能物品，此处仅注册基础物品。 */
-    public static final ItemEntry<Item> VOID_ARCHIVES = BotaniaReplica.EXTRABOTANY.item("void_archives", "虚空万藏", "Void Archives", vazkii.botania.common.item.relic.RelicItem::new);
+    public static final ItemEntry<ComponentItem> VOID_ARCHIVES = BotaniaReplica.EXTRABOTANY.componentItem(
+            "void_archives", "虚空万藏", "Void Archives", new SoulbindBehavior());
 
     /** 原额外植物学「Zwei奖励袋」：开出符文。 */
-    public static final ItemEntry<Item> ZWEI_REWARD_BAG = rewardBag("zwei_reward_bag", "Zwei奖励袋", "Zwei Reward Bag", RewardBagLoot.ZWEI_REWARD_BAG_LOOT);
+    public static final ItemEntry<Item> ZWEI_REWARD_BAG = rewardBag("zwei_reward_bag", "Zwei奖励袋", "Zwei Reward Bag", ExtraBotanyLoot.ZWEI_REWARD_BAG);
 
     /** 原额外植物学「挑战券」：原版为功能物品，此处仅注册基础物品。 */
     public static final ItemEntry<Item> CHALLENGE_TICKET = BotaniaReplica.EXTRABOTANY.item("challenge_ticket", "挑战券", "Challenge Ticket");

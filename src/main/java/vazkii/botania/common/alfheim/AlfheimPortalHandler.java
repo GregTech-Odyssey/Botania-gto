@@ -5,6 +5,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
+import vazkii.botania.api.RLUtils;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -26,8 +28,10 @@ public final class AlfheimPortalHandler {
         if (level.isClientSide || !(player instanceof ServerPlayer serverPlayer)) {
             return false;
         }
-        IN_PORTAL.add(serverPlayer);
+        // 两个门洞重叠时，同一玩家每个服务端 tick 最多累计一次。
+        if (!player.isAlive() || !IN_PORTAL.add(serverPlayer)) return false;
         if (PORTAL_BLOCKED.contains(serverPlayer) || player.isOnPortalCooldown()) {
+            TIMES_IN_PORTAL.remove(serverPlayer);
             return false;
         }
         int timeInPortal = TIMES_IN_PORTAL.merge(serverPlayer, 1, Integer::sum);
@@ -49,14 +53,9 @@ public final class AlfheimPortalHandler {
 
     public static int clientInPortalTime;
 
-    /** 客户端每 tick 根据玩家所在方块更新门内计时。 */
-    public static void clientTick(net.minecraft.client.multiplayer.ClientLevel level, net.minecraft.world.entity.player.Player player) {
-        if (level == null || player == null) {
-            return;
-        }
-        var state = level.getBlockState(player.blockPosition());
-        boolean inPortal = state.is(vazkii.botania.common.BotaniaBlocks.ALFHEIM_PORTAL.get()) && state.getValue(vazkii.botania.common.block.ReplicaVisualBlocks.PORTAL_STATE) != vazkii.botania.common.block.ReplicaVisualBlocks.PortalState.OFF;
-        clientInPortalTime = inPortal ? Math.min(120, clientInPortalTime + 1) : Math.max(0, clientInPortalTime - 2);
+    /** 客户端按整个门洞的碰撞结果更新旋涡透明度。 */
+    public static void clientTick(boolean inPortal) {
+        clientInPortalTime = inPortal ? Math.min(PORTAL_TIME, clientInPortalTime + 1) : Math.max(0, clientInPortalTime - 2);
     }
 
     /** 客户端绘制全屏旋涡，透明度随计时上升。 */
@@ -76,10 +75,10 @@ public final class AlfheimPortalHandler {
         gui.pose().scale(scale, scale, 1);
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
-        float alpha = net.minecraft.util.Mth.clamp((clientInPortalTime + mc.getFrameTime()) / 120F, 0.05F, 0.8F);
+        float alpha = net.minecraft.util.Mth.clamp((clientInPortalTime + mc.getFrameTime()) / PORTAL_TIME, 0.05F, 0.8F);
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1, 1, 1, alpha);
         var sprite = mc.getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
-                .apply(new net.minecraft.resources.ResourceLocation("botania", "block/alfheim_portal_swirl"));
+                .apply(RLUtils.bot("block/alfheim_portal_swirl"));
         gui.blit(0, 0, 0, 48, 48, sprite);
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1, 1, 1, 1);
         com.mojang.blaze3d.systems.RenderSystem.disableBlend();
@@ -88,8 +87,8 @@ public final class AlfheimPortalHandler {
 
     /** 每 tick 结束时清理已离开门的玩家状态。 */
     public static void endTick() {
-        IN_PORTAL.clear();
         TIMES_IN_PORTAL.keySet().removeIf(player -> !IN_PORTAL.contains(player));
-        PORTAL_BLOCKED.removeIf(player -> !player.isOnPortalCooldown() && !IN_PORTAL.contains(player));
+        PORTAL_BLOCKED.removeIf(player -> player.isRemoved() || (!player.isOnPortalCooldown() && !IN_PORTAL.contains(player)));
+        IN_PORTAL.clear();
     }
 }

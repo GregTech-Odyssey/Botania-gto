@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -27,7 +28,7 @@ import java.util.Optional;
  * 花肥。
  *
  * <p>
- * 点在泥土标签方块上，在周围随机长出神秘花、高神秘花或微光蘑菇。
+ * 在泥土类方块上催生神秘花或微光蘑菇，在石头上只催生微光蘑菇。
  * </p>
  */
 public class FloralFertilizerItem extends Item {
@@ -44,14 +45,17 @@ public class FloralFertilizerItem extends Item {
     public InteractionResult useOn(UseOnContext ctx) {
         Level level = ctx.getLevel();
         BlockPos pos = ctx.getClickedPos();
-        if (!level.getBlockState(pos).is(BlockTags.DIRT)) {
+        BlockState target = level.getBlockState(pos);
+        boolean stone = target.is(Blocks.STONE);
+        if (!stone && !target.is(BlockTags.DIRT)) {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
             Optional<HolderSet.Named<Block>> flowersTag = BuiltInRegistries.BLOCK.getTag(BotaniaTags.Blocks.MYSTICAL_FLOWERS);
             Optional<HolderSet.Named<Block>> mushroomsTag = BuiltInRegistries.BLOCK.getTag(BotaniaTags.Blocks.SHIMMERING_MUSHROOMS);
-            boolean flowersAvailable = flowersTag.map(holders -> holders.size() > 0).orElse(false);
+            boolean flowersAvailable = !stone && flowersTag.map(holders -> holders.size() > 0).orElse(false);
             boolean mushroomsAvailable = mushroomsTag.map(holders -> holders.size() > 0).orElse(false);
+            if (stone && !mushroomsAvailable) return InteractionResult.PASS;
 
             List<BlockPos> validCoords = new ArrayList<>();
             for (BlockPos candidate : BlockPos.betweenClosed(
@@ -61,18 +65,19 @@ public class FloralFertilizerItem extends Item {
                     continue;
                 }
                 BlockState below = level.getBlockState(candidate.below());
-                if (flowersAvailable && canPlaceFlower(below, level) || mushroomsAvailable && canPlaceMushroom(below)) {
+                if (flowersAvailable && canPlaceFlower(below, level) || mushroomsAvailable && canPlaceMushroom(below, stone)) {
                     validCoords.add(candidate.immutable());
                 }
             }
 
+            if (stone && validCoords.isEmpty()) return InteractionResult.PASS;
             int count = level.random.nextIntBetweenInclusive(5, 7);
             while (count > 0 && !validCoords.isEmpty()) {
                 count--;
                 BlockPos coords = validCoords.remove(level.random.nextInt(validCoords.size()));
                 BlockState below = level.getBlockState(coords.below());
                 boolean tryFlower = flowersAvailable && canPlaceFlower(below, level);
-                boolean tryMushroom = mushroomsAvailable && canPlaceMushroom(below);
+                boolean tryMushroom = mushroomsAvailable && canPlaceMushroom(below, stone);
                 if (tryMushroom && (!tryFlower || level.random.nextInt(3) == 0)) {
                     mushroomsTag.get().getRandomElement(level.random)
                             .map(Holder::value)
@@ -108,8 +113,8 @@ public class FloralFertilizerItem extends Item {
         level.setBlockAndUpdate(pos, flower.defaultBlockState());
     }
 
-    private static boolean canPlaceMushroom(BlockState below) {
-        return below.is(BlockTags.MUSHROOM_GROW_BLOCK);
+    private static boolean canPlaceMushroom(BlockState below, boolean stone) {
+        return stone ? below.is(Blocks.STONE) : below.is(BlockTags.MUSHROOM_GROW_BLOCK);
     }
 
     private static boolean canPlaceFlower(BlockState below, Level level) {

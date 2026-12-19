@@ -7,11 +7,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 
 import org.jetbrains.annotations.Nullable;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.BotaniaBlocks;
 import vazkii.botania.common.MythicBotanyBlocks;
+import vazkii.botania.common.MythicBotanyPlayerData;
 import vazkii.botania.common.worldgen.HorizontalPos;
 
-/** 亚尔夫海姆与主世界之间的传送。 */
+/** 精灵门从其他维度进入亚尔夫海姆，返回门通往主世界。 */
 public final class AlfheimTeleporter {
 
     private AlfheimTeleporter() {}
@@ -37,13 +39,16 @@ public final class AlfheimTeleporter {
             target.setBlock(pos, MythicBotanyBlocks.MB_RETURN_PORTAL.get().defaultBlockState(), 3);
         }
         player.teleportTo(target, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYRot(), player.getXRot());
+        if (player.level() != target) return false;
+        if (!AlfheimAccess.isExempt(player)) MythicBotanyPlayerData.markEnteredAlfheim(player);
         player.setPortalCooldown();
         return true;
     }
 
     public static void teleportToOverworld(ServerPlayer player, BlockPos sourcePos) {
         ServerLevel target = player.server.overworld();
-        BlockPos pos = findBlock(target, new HorizontalPos(sourcePos), BotaniaBlocks.ALFHEIM_PORTAL.get());
+        BlockPos pos = findBlock(target, new HorizontalPos(sourcePos),
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(RLUtils.bot("alfheim_portal")));
         if (pos != null) {
             pos = pos.above();
         } else {

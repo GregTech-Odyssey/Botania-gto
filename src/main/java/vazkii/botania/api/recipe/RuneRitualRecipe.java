@@ -18,6 +18,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.common.rune.RuneRitualRecipes;
 
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ import java.util.Map;
  */
 public class RuneRitualRecipe implements Recipe<Container> {
 
-    public static final ResourceLocation TYPE_ID = new ResourceLocation("mythicbotany", "rune_ritual");
+    public static final ResourceLocation TYPE_ID = RLUtils.mybot("rune_ritual");
 
     private static final Map<ResourceLocation, SpecialRuneInput> SPECIAL_INPUTS = new HashMap<>();
     private static final Map<ResourceLocation, SpecialRuneOutput> SPECIAL_OUTPUTS = new HashMap<>();
@@ -66,7 +67,7 @@ public class RuneRitualRecipe implements Recipe<Container> {
     private final String group;
     private final Ingredient centerRune;
     private final List<RunePosition> runes;
-    private final int mana;
+    private final long mana;
     private final int ticks;
     private final List<Ingredient> inputs;
     private final List<ItemStack> outputs;
@@ -76,7 +77,7 @@ public class RuneRitualRecipe implements Recipe<Container> {
     private final SpecialRuneOutput specialOutput;
 
     public RuneRitualRecipe(ResourceLocation id, String group, Ingredient centerRune, List<RunePosition> runes,
-                            int mana, int ticks, List<Ingredient> inputs, List<ItemStack> outputs,
+                            long mana, int ticks, List<Ingredient> inputs, List<ItemStack> outputs,
                             @Nullable SpecialRuneInput specialInput, @Nullable SpecialRuneOutput specialOutput) {
         this.id = id;
         this.group = group;
@@ -143,7 +144,7 @@ public class RuneRitualRecipe implements Recipe<Container> {
         return runes;
     }
 
-    public int getMana() {
+    public long getMana() {
         return mana;
     }
 
@@ -152,8 +153,8 @@ public class RuneRitualRecipe implements Recipe<Container> {
     }
 
     /** 每 tick 的魔力消耗量，按总耗魔均摊到整个仪式时长。 */
-    public int getManaPerTick() {
-        return mana <= 0 ? 0 : Math.max(1, (int) ((mana + (long) ticks - 1) / ticks));
+    public long getManaPerTick() {
+        return mana <= 0 ? 0 : 1 + (mana - 1) / ticks;
     }
 
     public List<Ingredient> getInputs() {
@@ -250,7 +251,7 @@ public class RuneRitualRecipe implements Recipe<Container> {
                 runes.add(new RunePosition(rune, x, z, consume));
             }
 
-            int mana = GsonHelper.getAsInt(json, "mana", 0);
+            long mana = GsonHelper.getAsLong(json, "mana", 0L);
             int ticks = GsonHelper.getAsInt(json, "ticks", 200);
 
             List<Ingredient> inputs = new ArrayList<>();
@@ -299,7 +300,7 @@ public class RuneRitualRecipe implements Recipe<Container> {
                 runes.add(new RunePosition(rune, x, z, consume));
             }
 
-            int mana = buffer.readVarInt();
+            long mana = buffer.readVarLong();
             int ticks = buffer.readVarInt();
 
             size = buffer.readVarInt();
@@ -343,7 +344,7 @@ public class RuneRitualRecipe implements Recipe<Container> {
                 buffer.writeBoolean(rune.isConsumed());
             }
 
-            buffer.writeVarInt(recipe.mana);
+            buffer.writeVarLong(recipe.mana);
             buffer.writeVarInt(recipe.ticks);
 
             buffer.writeVarInt(recipe.inputs.size());

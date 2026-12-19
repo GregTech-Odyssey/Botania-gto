@@ -110,5 +110,12 @@
   "advancements.mythicbotany.mythicbotany.mending_repair.title": "魔力值让你的经验丰富",
   "advancements.mythicbotany.mythicbotany.mending_repair.description": "修理精灵水晶上的一些要修理的工具",
   "message.mythicbotany.ritual_no_mana": "仪式暂停：大师符文支托缺少魔力。",
-  "message.mythicbotany.rune_holder_mana": "魔力：%s / %s"
+  "message.mythicbotany.rune_holder_mana": "魔力：%s / %s",
+  "block.mythicbotany.feysythia": "Feysythia",
+  "block.mythicbotany.feysythia_floating": "Floating Feysythia",
+  "block.mythicbotany.petrunia": "Petrunia",
+  "block.mythicbotany.petrunia_floating": "Floating Petrunia",
+  "block.mythicbotany.raw_elementium_block": "Block of Raw Elementium",
+  "item.mythicbotany.alfsteel_template": "精灵钢升级模板",
+  "item.mythicbotany.raw_elementium": "粗精灵钢"
 }

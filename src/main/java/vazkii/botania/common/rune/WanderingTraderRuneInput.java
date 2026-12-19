@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.crafting.StrictNBTIngredient;
 
 import com.mojang.datafixers.util.Either;
+import vazkii.botania.api.RLUtils;
 import vazkii.botania.api.recipe.RuneRitualRecipe;
 import vazkii.botania.api.recipe.SpecialRuneInput;
 
@@ -32,7 +32,7 @@ public class WanderingTraderRuneInput extends SpecialRuneInput {
     public static final WanderingTraderRuneInput INSTANCE = new WanderingTraderRuneInput();
 
     private WanderingTraderRuneInput() {
-        super(new ResourceLocation("mythicbotany", "wandering_trader"));
+        super(RLUtils.mybot("wandering_trader"));
     }
 
     @Override

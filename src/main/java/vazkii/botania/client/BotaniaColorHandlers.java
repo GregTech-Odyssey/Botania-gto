@@ -1,18 +1,21 @@
 package vazkii.botania.client;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 
+import vazkii.botania.client.core.handler.ClientTickHandler;
+import vazkii.botania.common.BotaniaItems;
 import vazkii.botania.common.BotaniaReplica;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * 花瓣方块与对应物品的着色。
+ * 花瓣方块及物品着色，以及盖亚材料的动态着色。
  *
  * <p>
  * 原模组的花瓣方块共用一张灰度贴图，颜色由方块染色器按变体给出；对应物品沿用同一颜色。
@@ -57,6 +60,10 @@ public final class BotaniaColorHandlers {
     }
 
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        // 原版每 tick 色相前进 2 度，两种材料共用 180 tick 的循环。
+        event.register((stack, tint) -> tint == 0 ? Mth.hsvToRgb(ClientTickHandler.ticksInGame % 180 / 180F, 0.25F, 1F) : -1,
+                BotaniaItems.LIFE_ESSENCE.get(), BotaniaItems.GAIA_INGOT.get());
+
         Map<Block, Integer> map = colors();
         event.register((stack, tint) -> tint == 0 ? colorOf(stack) : -1,
                 map.keySet().toArray(new Block[0]));

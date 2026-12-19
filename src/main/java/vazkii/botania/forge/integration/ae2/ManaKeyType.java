@@ -7,9 +7,11 @@ import net.minecraft.resources.ResourceLocation;
 
 import appeng.api.stacks.AEKeyType;
 
+import vazkii.botania.api.RLUtils;
+
 public final class ManaKeyType extends AEKeyType<ManaKey> {
 
-    public static final ResourceLocation ID = new net.minecraft.resources.ResourceLocation("botania", "mana");
+    public static final ResourceLocation ID = RLUtils.bot("mana");
     public static final ResourceLocation LEGACY_ID = new ResourceLocation("appbot", "mana");
     public static final String NAME_KEY = "botania.ae2.mana";
     public static final int AMOUNT_PER_BYTE = 500;

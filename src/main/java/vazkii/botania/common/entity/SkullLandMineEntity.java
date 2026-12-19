@@ -7,6 +7,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import vazkii.botania.api.RLUtils;
+
 import java.util.List;
 
 /**
@@ -15,8 +17,7 @@ import java.util.List;
 public abstract class SkullLandMineEntity extends MagicLandmineEntity {
 
     public static final float LANDMINE_WIDTH = 5F;
-    private static final ResourceLocation DEFAULT_SKULL = new ResourceLocation("extrabotany",
-            "textures/entity/skull_missile/skull_missile.png");
+    private static final ResourceLocation DEFAULT_SKULL = RLUtils.exbot("textures/entity/skull_missile/skull_missile.png");
 
     public SkullLandMineEntity(EntityType<? extends SkullLandMineEntity> type, Level level) {
         super(type, level);
@@ -42,8 +43,7 @@ public abstract class SkullLandMineEntity extends MagicLandmineEntity {
 
     public static class Default extends SkullLandMineEntity {
 
-        private static final ResourceLocation SKULL = new ResourceLocation("extrabotany",
-                "textures/entity/skull_landmine/blue.png");
+        private static final ResourceLocation SKULL = RLUtils.exbot("textures/entity/skull_landmine/blue.png");
 
         public Default(EntityType<? extends Default> type, Level level) {
             super(type, level);
@@ -74,8 +74,7 @@ public abstract class SkullLandMineEntity extends MagicLandmineEntity {
 
     public static class Danger extends SkullLandMineEntity {
 
-        private static final ResourceLocation SKULL = new ResourceLocation("extrabotany",
-                "textures/entity/skull_landmine/red.png");
+        private static final ResourceLocation SKULL = RLUtils.exbot("textures/entity/skull_landmine/red.png");
 
         public Danger(EntityType<? extends Danger> type, Level level) {
             super(type, level);
@@ -111,8 +110,7 @@ public abstract class SkullLandMineEntity extends MagicLandmineEntity {
 
     public static class Disarm extends SkullLandMineEntity {
 
-        private static final ResourceLocation SKULL = new ResourceLocation("extrabotany",
-                "textures/entity/skull_landmine/green.png");
+        private static final ResourceLocation SKULL = RLUtils.exbot("textures/entity/skull_landmine/green.png");
 
         public Disarm(EntityType<? extends Disarm> type, Level level) {
             super(type, level);

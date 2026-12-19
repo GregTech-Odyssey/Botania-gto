@@ -1,11 +1,15 @@
 package vazkii.botania.common;
 
-import com.gtocore.data.lang.LangHandler;
-
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectSet;
 
 /**
- * 复刻内容在注册时登记的中英文名，由 GTOCore 的语言生成器统一写出。
+ * 复刻内容在注册时登记的中英文名。
+ *
+ * <p>
+ * 实际文案以 {@code assets/<命名空间>/lang} 下的手写语言文件为准；这里的登记只用于数据生成时核对
+ * 有没有漏写（见 {@link BotaniaDatagen}），不参与写出。
+ * </p>
  */
 public final class BotaniaLang {
 
@@ -13,7 +17,7 @@ public final class BotaniaLang {
 
     static {
         add("botania.ae2.mana", "Mana", "Mana");
-        add("botania.ae2.cell_stored", "Stored: %s / %s Mana", "已存：%s / %s 魔力");
+        add("botania.ae2.cell_stored", "已存：%s / %s 魔力", "Stored: %s / %s Mana");
         add("item.botania.mana_cell_housing", "ME Mana Cell Housing", "ME 魔力元件外壳");
         add("item.botania.mana_storage_cell_1k", "1k ME Mana Storage Cell", "1k ME 魔力存储元件");
         add("item.botania.mana_storage_cell_4k", "4k ME Mana Storage Cell", "4k ME 魔力存储元件");
@@ -32,7 +36,7 @@ public final class BotaniaLang {
         LANG.put(key, new String[] { cn, en });
     }
 
-    public static void init() {
-        LANG.forEach((key, value) -> LangHandler.addCNEN(key, value[0], value[1]));
+    public static ObjectSet<String> keys() {
+        return LANG.keySet();
     }
 }

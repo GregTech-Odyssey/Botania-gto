@@ -11,52 +11,48 @@ import appeng.api.config.Actionable;
 import appeng.api.stacks.GenericStack;
 
 import org.jetbrains.annotations.Nullable;
-import vazkii.botania.api.mana.ManaItem;
+import vazkii.botania.api.BotaniaForgeCapabilities;
+import vazkii.botania.api.mana.ManaContainer;
 
-final class ManaContainerItemStrategy implements ContainerItemStrategy<ManaKey, ManaItem> {
+final class ManaContainerItemStrategy implements ContainerItemStrategy<ManaKey, ManaContainer> {
 
     @Nullable
     @Override
     public GenericStack getContainedStack(ItemStack stack) {
-        if (stack.isEmpty() || !(stack.getItem() instanceof ManaItem manaItem) || manaItem.getMana() <= 0) {
-            return null;
-        }
-        return new GenericStack(ManaKey.KEY, manaItem.getMana());
+        var container = find(stack);
+        if (container == null) return null;
+        long mana = container.getCurrentMana();
+        return mana > 0 ? new GenericStack(ManaKey.KEY, mana) : null;
+    }
+
+    @Nullable
+    private static ManaContainer find(ItemStack stack) {
+        return stack.isEmpty() || stack.getCount() != 1 ? null : stack.getCapability(BotaniaForgeCapabilities.MANA_CONTAINER).orElse(null);
     }
 
     @Nullable
     @Override
-    public ManaItem findCarriedContext(Player player, AbstractContainerMenu menu) {
-        var carried = menu.getCarried();
-        return carried.isEmpty() || carried.getCount() != 1 ? null : (carried.getItem() instanceof ManaItem item ? item : null);
+    public ManaContainer findCarriedContext(Player player, AbstractContainerMenu menu) {
+        return find(menu.getCarried());
     }
 
     @Nullable
     @Override
-    public ManaItem findPlayerSlotContext(Player player, int slot) {
-        var stack = player.getInventory().getItem(slot);
-        return stack.isEmpty() || stack.getCount() != 1 ? null : (stack.getItem() instanceof ManaItem item ? item : null);
+    public ManaContainer findPlayerSlotContext(Player player, int slot) {
+        return find(player.getInventory().getItem(slot));
     }
 
     @Override
-    public long extract(ManaItem context, ManaKey what, long amount, Actionable mode) {
-        if (context.isNoExport()) {
+    public long extract(ManaContainer context, ManaKey what, long amount, Actionable mode) {
+        if (!context.canExtractMana()) {
             return 0;
         }
-        int taken = (int) Math.min(amount, Math.max(0, context.getMana()));
-        if (taken > 0 && mode == Actionable.MODULATE) {
-            context.addMana(-taken);
-        }
-        return taken;
+        return context.removeMana(amount, mode == Actionable.SIMULATE);
     }
 
     @Override
-    public long insert(ManaItem context, ManaKey what, long amount, Actionable mode) {
-        int accepted = (int) Math.min(amount, Math.max(0, context.getMaxMana() - context.getMana()));
-        if (accepted > 0 && mode == Actionable.MODULATE) {
-            context.addMana(accepted);
-        }
-        return accepted;
+    public long insert(ManaContainer context, ManaKey what, long amount, Actionable mode) {
+        return context.addMana(amount, mode == Actionable.SIMULATE);
     }
 
     @Override
@@ -71,7 +67,9 @@ final class ManaContainerItemStrategy implements ContainerItemStrategy<ManaKey, 
 
     @Nullable
     @Override
-    public GenericStack getExtractableContent(ManaItem context) {
-        return context.isNoExport() || context.getMana() <= 0 ? null : new GenericStack(ManaKey.KEY, context.getMana());
+    public GenericStack getExtractableContent(ManaContainer context) {
+        if (!context.canExtractMana()) return null;
+        long mana = context.getCurrentMana();
+        return mana > 0 ? new GenericStack(ManaKey.KEY, mana) : null;
     }
 }

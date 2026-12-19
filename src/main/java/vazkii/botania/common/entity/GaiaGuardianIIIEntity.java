@@ -2,7 +2,6 @@ package vazkii.botania.common.entity;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -14,10 +13,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.FakePlayer;
 
-import org.jetbrains.annotations.NotNull;
 import vazkii.botania.common.ExtraBotanyItems;
 import vazkii.botania.common.handler.BotaniaSounds;
-import vazkii.botania.common.item.relic.PandorasBoxItem;
+import vazkii.botania.common.item.relic.SoulbindBehavior;
 
 import java.util.UUID;
 
@@ -202,18 +200,14 @@ public class GaiaGuardianIIIEntity extends GaiaGuardianEntity {
     }
 
     @Override
-    public void die(@NotNull DamageSource source) {
-        super.die(source);
-        if (level().isClientSide) {
-            return;
-        }
+    protected void dropDeathLoot() {
         // 与原额外植物学一致：每位参与战斗的玩家各得一个潘多拉魔盒，并有 20% 概率获得破损的唱片
         for (UUID uuid : getPlayersWhoAttacked()) {
             if (!(level().getPlayerByUUID(uuid) instanceof ServerPlayer player) || player instanceof FakePlayer) {
                 continue;
             }
             ItemStack box = new ItemStack(ExtraBotanyItems.PANDORAS_BOX.get());
-            PandorasBoxItem.bindToUUID(box, uuid);
+            SoulbindBehavior.bindToUUID(box, uuid);
             ItemEntity boxEntity = player.spawnAtLocation(box);
             if (boxEntity != null) {
                 boxEntity.setNoPickUpDelay();
@@ -225,10 +219,5 @@ public class GaiaGuardianIIIEntity extends GaiaGuardianEntity {
                 }
             }
         }
-    }
-
-    @Override
-    protected void dropDeathLoot() {
-        // 原额外植物学 III 只掉落潘多拉魔盒与唱片，不掉落盖亚之魂
     }
 }

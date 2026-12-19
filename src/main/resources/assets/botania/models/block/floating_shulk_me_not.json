@@ -3,5 +3,5 @@
   "flower": {
     "parent": "botania:block/shulk_me_not"
   },
-  "loader": "gtocore:floating_flower"
+  "loader": "botania:floating_flower"
 }

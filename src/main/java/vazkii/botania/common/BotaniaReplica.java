@@ -1,6 +1,7 @@
 package vazkii.botania.common;
 
-import com.gtolib.api.registries.GTORegistration;
+import com.gregtechceu.gtceu.api.item.ComponentItem;
+import com.gregtechceu.gtceu.api.item.component.IItemComponent;
 
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
@@ -36,15 +37,19 @@ import vazkii.botania.common.item.ReplicaArmorItem;
  */
 public final class BotaniaReplica {
 
-    public static final BotaniaReplica BOTANIA = new BotaniaReplica(BotaniaRegistration.BOTANIA);
-    public static final BotaniaReplica MYTHICBOTANY = new BotaniaReplica(GTORegistration.MYTHICBOTANY);
-    public static final BotaniaReplica EXTRABOTANY = new BotaniaReplica(GTORegistration.EXTRABOTANY);
+    public static final BotaniaRegistrate BOTANIA_REGISTRATE = BotaniaRegistrate.create("botania");
+    public static final BotaniaRegistrate MYTHICBOTANY_REGISTRATE = BotaniaRegistrate.create("mythicbotany");
+    public static final BotaniaRegistrate EXTRABOTANY_REGISTRATE = BotaniaRegistrate.create("extrabotany");
 
-    private final GTORegistration registration;
+    public static final BotaniaReplica BOTANIA = new BotaniaReplica(BOTANIA_REGISTRATE);
+    public static final BotaniaReplica MYTHICBOTANY = new BotaniaReplica(MYTHICBOTANY_REGISTRATE);
+    public static final BotaniaReplica EXTRABOTANY = new BotaniaReplica(EXTRABOTANY_REGISTRATE);
+
+    private final BotaniaRegistrate registration;
     private final Object2ObjectOpenHashMap<String, Block> BLOCKS = new Object2ObjectOpenHashMap<>();
     private final Object2ObjectOpenHashMap<String, Item> ITEMS = new Object2ObjectOpenHashMap<>();
 
-    private BotaniaReplica(GTORegistration registration) {
+    private BotaniaReplica(BotaniaRegistrate registration) {
         this.registration = registration;
     }
 
@@ -93,14 +98,9 @@ public final class BotaniaReplica {
         return register(id, cn, en, new BlockReturnPortal(propsFor(id).noOcclusion()));
     }
 
-    /** 精灵门：按多方块结构激活。 */
-    public BlockEntry<Block> alfheimPortal(String id, String cn, String en) {
-        return register(id, cn, en, new AlfheimPortalBlock(propsFor(id).noOcclusion()));
-    }
-
     /** 魔力发射器：右键沿视线发射魔力弹。 */
     public BlockEntry<Block> spreader(String id, String cn, String en) {
-        return register(id, cn, en, new ManaSpreaderBlock(propsFor(id).noOcclusion()));
+        return register(id, cn, en, new Block(propsFor(id).noOcclusion()));
     }
 
     /** 符文祭坛：投入材料后吸收魔力产出符文。 */
@@ -226,22 +226,6 @@ public final class BotaniaReplica {
                 (block, properties) -> new CorporeaIndexItem((CorporeaIndexBlock) block, properties));
     }
 
-    /** 大型魔力池，状态为四向与对角连接；物品一次放置 3×3，只有核心掉落物品。 */
-    public BlockEntry<Block> largePool(String id, String cn, String en) {
-        BotaniaLang.add("block." + registration.getModid() + "." + id, cn, en);
-        Block block = new ManaPools.LargeBlock(propsFor(id).noOcclusion());
-        BLOCKS.put(id, block);
-        return registration.block(id, p -> block)
-                .initialProperties(() -> Blocks.STONE)
-                .properties(p -> p.strength(2.0F, 10.0F))
-                .blockstate(NonNullBiConsumer.noop())
-                .defaultLoot()
-                .item(vazkii.botania.common.item.block.LargeManaPoolItem::new)
-                .model(NonNullBiConsumer.noop())
-                .build()
-                .register();
-    }
-
     /** 幽灵铁轨，状态 {@code shape}。 */
     public BlockEntry<Block> railShape(String id, String cn, String en) {
         return register(id, cn, en, new ReplicaVisualBlocks.RailShaped(propsFor(id).noCollission()));
@@ -277,6 +261,29 @@ public final class BotaniaReplica {
     public ItemEntry<Item> unstackableItem(String id, String cn, String en, NonNullFunction<Item.Properties, ? extends Item> factory) {
         BotaniaLang.add("item." + registration.getModid() + "." + id, cn, en);
         Item item = factory.apply(new Item.Properties().stacksTo(1));
+        ITEMS.put(id, item);
+        return registration.item(id, p -> item)
+                .model(NonNullBiConsumer.noop())
+                .register();
+    }
+
+    /**
+     * 组件物品注册：物品只负责承载行为组件，行为在装配时挂上。
+     *
+     * <p>
+     * 组件必须在注册前挂好，注册后再追加不会出现在已创建的物品上。
+     * </p>
+     */
+    public ItemEntry<ComponentItem> componentItem(String id, String cn, String en, IItemComponent... components) {
+        return componentItem(id, cn, en, ComponentItem::create, components);
+    }
+
+    public ItemEntry<ComponentItem> componentItem(String id, String cn, String en,
+                                                  NonNullFunction<Item.Properties, ? extends ComponentItem> factory,
+                                                  IItemComponent... components) {
+        BotaniaLang.add("item." + registration.getModid() + "." + id, cn, en);
+        ComponentItem item = factory.apply(new Item.Properties());
+        item.attachComponents(components);
         ITEMS.put(id, item);
         return registration.item(id, p -> item)
                 .model(NonNullBiConsumer.noop())

@@ -73,3 +73,11 @@ configBackground="botania:textures/block/livingrock_bricks.png" # background for
     modId="vminus"
     mandatory=false
     versionRange="(,3.2.0)"
+
+# 复刻内容使用 GregTech Modern 的物品组件与注册器，必须先加载。
+[[dependencies.botania]]
+    modId="gtceu"
+    mandatory=true
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

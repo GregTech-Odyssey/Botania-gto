@@ -5,14 +5,15 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+
+import vazkii.botania.api.RLUtils;
 
 /** 复刻内容用到的模型层。 */
 public final class BotaniaModelLayers {
 
     public static final ModelLayerLocation CORPOREA_INDEX = new ModelLayerLocation(
-            new ResourceLocation("botania", "corporea_index"), "main");
+            RLUtils.bot("corporea_index"), "main");
 
     private BotaniaModelLayers() {}
 

@@ -30,7 +30,6 @@ public final class ExtraBotanyBlocks {
     // ==================== 石材与构件 ====================
 
     /** 原额外植物学「活石祭坛」（原版为功能方块或带方块实体），此处仅注册基础方块。 */
-    public static final BlockEntry<Block> PEDESTAL_LIVINGROCK = BotaniaReplica.EXTRABOTANY.block("pedestal_livingrock", "活石祭坛", "Livingrock Pedestal");
 
     // ==================== 石英 ====================
 

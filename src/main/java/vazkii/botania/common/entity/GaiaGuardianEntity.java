@@ -48,7 +48,7 @@ import vazkii.botania.common.BotaniaReplica;
 import vazkii.botania.common.MythicBotanyItems;
 import vazkii.botania.common.MythicBotanyPlayerData;
 import vazkii.botania.common.handler.BotaniaSounds;
-import vazkii.botania.common.item.relic.RelicItem;
+import vazkii.botania.common.item.relic.SoulbindBehavior;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -344,17 +344,19 @@ public class GaiaGuardianEntity extends PathfinderMob {
 
     @Override
     public void die(@NotNull DamageSource source) {
+        if (dead) return;
         super.die(source);
+        // Forge 允许取消死亡，仅在本次调用确认死亡后结算奖励。
+        if (!dead || level().isClientSide) return;
+
         if (source.getEntity() instanceof Player player) {
             trueKiller = player;
         }
-        if (!level().isClientSide) {
-            level().playSound(null, blockPosition(), BotaniaSounds.gaiaDeath.get(),
-                    SoundSource.HOSTILE, 1F, 1F);
-            dropDeathLoot();
-            dropFimbultyrTablet(source);
-            bossInfo.removeAllPlayers();
-        }
+        level().playSound(null, blockPosition(), BotaniaSounds.gaiaDeath.get(),
+                SoundSource.HOSTILE, 1F, 1F);
+        dropDeathLoot();
+        dropFimbultyrTablet(source);
+        bossInfo.removeAllPlayers();
     }
 
     /** 困难模式（盖亚 II）被喝过智慧泉水的玩家击杀时，额外掉落菲姆布尔的符文牌。 */
@@ -474,7 +476,7 @@ public class GaiaGuardianEntity extends PathfinderMob {
             return;
         }
         ItemStack stack = new ItemStack(item);
-        RelicItem.bindToUUID(stack, player.getUUID());
+        SoulbindBehavior.bindToUUID(stack, player.getUUID());
         dropAt(player, stack);
     }
 
@@ -506,6 +508,8 @@ public class GaiaGuardianEntity extends PathfinderMob {
     @Override
     public void aiStep() {
         super.aiStep();
+        // 死亡动画期间仍会执行 aiStep，不能再进入低血量阶段或无敌回血。
+        if (!isAlive()) return;
         int invul = getInvulTime();
         if (level().isClientSide) {
             if (invul > 0) {

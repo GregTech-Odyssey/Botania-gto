@@ -12,7 +12,7 @@ import static vazkii.botania.common.BotaniaRegistration.BOTANIA;
  * 复刻内容的方块实体注册表。
  *
  * <p>
- * 所有魔力池变体共用一个方块实体类型，容量差异由各自方块的 {@code ManaPoolSpec} 决定；
+ * 创造、稀释和炫彩池共用独立的方块实体类型，普通池的 {@code botania:mana_pool} 留给 GT 机器；
  * 三种水晶共用一套方块实体与渲染器。
  * </p>
  */
@@ -22,31 +22,24 @@ public final class BotaniaBlockEntities {
 
     public static void init() {}
 
-    public static final BlockEntityEntry<ManaPools.Pool> MANA_POOL = BOTANIA.<ManaPools.Pool>blockEntity("mana_pool", ManaPools.Pool::new)
-            .validBlocks(
-                    BotaniaBlocks.MANA_POOL,
-                    BotaniaBlocks.CREATIVE_POOL,
-                    BotaniaBlocks.DILUTED_POOL,
-                    BotaniaBlocks.FABULOUS_POOL,
-                    BotaniaBlocks.MANA_POOL)
+    public static final BlockEntityEntry<AbandonedApothecaryBlockEntity> ABANDONED_APOTHECARY = BOTANIA
+            .<AbandonedApothecaryBlockEntity>blockEntity("abandoned_apothecary", AbandonedApothecaryBlockEntity::new)
+            .validBlocks(BotaniaBlocks.APOTHECARY_FOREST, BotaniaBlocks.APOTHECARY_PLAINS, BotaniaBlocks.APOTHECARY_MOUNTAIN,
+                    BotaniaBlocks.APOTHECARY_FUNGAL, BotaniaBlocks.APOTHECARY_SWAMP, BotaniaBlocks.APOTHECARY_DESERT,
+                    BotaniaBlocks.APOTHECARY_TAIGA, BotaniaBlocks.APOTHECARY_MESA, BotaniaBlocks.APOTHECARY_MOSSY,
+                    BotaniaBlocks.APOTHECARY_LIVINGROCK, BotaniaBlocks.APOTHECARY_DEEPSLATE)
             .register();
 
-    public static final BlockEntityEntry<ManaPools.Large> LARGE_MANA_POOL = BOTANIA.<ManaPools.Large>blockEntity("large_mana_pool", ManaPools.Large::new)
-            .validBlocks(BotaniaBlocks.LARGE_MANA_POOL)
+    public static final BlockEntityEntry<ManaPools.Pool> MANA_POOL = BOTANIA.<ManaPools.Pool>blockEntity("mana_pool_variants", ManaPools.Pool::new)
+            .validBlocks(
+                    BotaniaBlocks.CREATIVE_POOL,
+                    BotaniaBlocks.DILUTED_POOL,
+                    BotaniaBlocks.FABULOUS_POOL)
             .register();
 
     public static final BlockEntityEntry<BotaniaBlockEntity> CORPOREA_INDEX = BOTANIA
             .<BotaniaBlockEntity>blockEntity("corporea_index", BotaniaBlockEntity::new)
             .validBlocks(BotaniaBlocks.CORPOREA_INDEX)
-            .register();
-
-    public static final BlockEntityEntry<vazkii.botania.common.block.block_entity.mana.ManaSpreaderBlockEntity> MANA_SPREADER = BOTANIA.<vazkii.botania.common.block.block_entity.mana.ManaSpreaderBlockEntity>blockEntity("mana_spreader", vazkii.botania.common.block.block_entity.mana.ManaSpreaderBlockEntity::new)
-            .validBlocks(BotaniaBlocks.MANA_SPREADER, BotaniaBlocks.REDSTONE_SPREADER, BotaniaBlocks.ELVEN_SPREADER, BotaniaBlocks.GAIA_SPREADER)
-            .register();
-
-    public static final BlockEntityEntry<AlfheimPortalBlockEntity> ALF_PORTAL = BOTANIA
-            .<AlfheimPortalBlockEntity>blockEntity("alf_portal", AlfheimPortalBlockEntity::new)
-            .validBlocks(BotaniaBlocks.ALFHEIM_PORTAL)
             .register();
 
     public static final BlockEntityEntry<TileReturnPortal> RETURN_PORTAL = BOTANIA

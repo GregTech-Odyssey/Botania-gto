@@ -1,11 +1,12 @@
 package vazkii.botania.common.handler;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
+import vazkii.botania.api.RLUtils;
 
 /** 额外植物学复刻的音效事件。 */
 public final class ExtraBotanySounds {
@@ -20,7 +21,7 @@ public final class ExtraBotanySounds {
     }
 
     private static RegistryObject<SoundEvent> make(String id) {
-        return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation("extrabotany", id)));
+        return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(RLUtils.exbot(id)));
     }
 
     public static final RegistryObject<SoundEvent> CAMERA_USE = make("item.camera.use");

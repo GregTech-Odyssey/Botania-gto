@@ -1,11 +1,12 @@
 package vazkii.botania.common.handler;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+
+import vazkii.botania.api.RLUtils;
 
 /** 植物魔法复刻的音效事件。 */
 public final class BotaniaSounds {
@@ -20,7 +21,7 @@ public final class BotaniaSounds {
     }
 
     private static RegistryObject<SoundEvent> make(String id) {
-        return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation("botania", id)));
+        return SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(RLUtils.bot(id)));
     }
 
     public static final RegistryObject<SoundEvent> altarCraft = make("altar_craft");
@@ -70,9 +71,6 @@ public final class BotaniaSounds {
     public static final RegistryObject<SoundEvent> laputaStart = make("laputa_start");
     public static final RegistryObject<SoundEvent> lexiconOpen = make("lexicon_open");
     public static final RegistryObject<SoundEvent> lexiconPage = make("lexicon_page");
-    public static final RegistryObject<SoundEvent> manaBlaster = make("mana_blaster");
-    public static final RegistryObject<SoundEvent> manaBlasterCycle = make("mana_blaster_cycle");
-    public static final RegistryObject<SoundEvent> manaBlasterMisfire = make("mana_blaster_misfire");
     public static final RegistryObject<SoundEvent> missile = make("missile");
     public static final RegistryObject<SoundEvent> missileFunny = make("missile_funny");
     public static final RegistryObject<SoundEvent> pinkinator = make("pinkinator");
