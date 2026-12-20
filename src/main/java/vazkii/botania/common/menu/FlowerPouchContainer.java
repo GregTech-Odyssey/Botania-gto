@@ -1,6 +1,7 @@
 package vazkii.botania.common.menu;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -32,13 +33,7 @@ public class FlowerPouchContainer extends AbstractContainerMenu {
         for (int row = 0; row < 4; row++) {
             for (int col = 0; col < 8; col++) {
                 int slot = col + row * 8;
-                addSlot(new Slot(flowerBagInv, slot, 17 + col * 18, 26 + row * 18) {
-
-                    @Override
-                    public boolean mayPlace(@NotNull ItemStack stack) {
-                        return stack.is(FlowerPouchItem.getFlowerForSlot(slot));
-                    }
-                });
+                addSlot(new FlowerBagSlot(flowerBagInv, slot, 17 + col * 18, 26 + row * 18));
             }
         }
 
@@ -50,21 +45,42 @@ public class FlowerPouchContainer extends AbstractContainerMenu {
 
         for (int i = 0; i < 9; i++) {
             if (playerInventory.getItem(i) == bag) {
-                addSlot(new Slot(playerInventory, i, 8 + i * 18, 178) {
-
-                    @Override
-                    public boolean mayPickup(@NotNull Player player) {
-                        return false;
-                    }
-
-                    @Override
-                    public boolean mayPlace(@NotNull ItemStack stack) {
-                        return false;
-                    }
-                });
+                addSlot(new LockedSlot(playerInventory, i, 8 + i * 18, 178));
             } else {
                 addSlot(new Slot(playerInventory, i, 8 + i * 18, 178));
             }
+        }
+    }
+
+    private static final class FlowerBagSlot extends Slot {
+
+        private final int bagSlot;
+
+        FlowerBagSlot(Container container, int slot, int x, int y) {
+            super(container, slot, x, y);
+            this.bagSlot = slot;
+        }
+
+        @Override
+        public boolean mayPlace(@NotNull ItemStack stack) {
+            return stack.is(FlowerPouchItem.getFlowerForSlot(bagSlot));
+        }
+    }
+
+    private static final class LockedSlot extends Slot {
+
+        LockedSlot(Container container, int slot, int x, int y) {
+            super(container, slot, x, y);
+        }
+
+        @Override
+        public boolean mayPickup(@NotNull Player player) {
+            return false;
+        }
+
+        @Override
+        public boolean mayPlace(@NotNull ItemStack stack) {
+            return false;
         }
     }
 
