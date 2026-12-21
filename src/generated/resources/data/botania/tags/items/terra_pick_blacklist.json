@@ -1,0 +1,14 @@
+{
+  "values": [
+    "botania:aura_ring",
+    "botania:aura_ring_greater",
+    "botania:terrasteel_helmet",
+    "botania:spark",
+    "extrabotany:nature_orb",
+    "extrabotany:pleiades_combat_maid_suit",
+    "extrabotany:sanguine_pleiades_combat_maid_suit",
+    "mythicbotany:aura_ring_greatest",
+    "mythicbotany:alfsteel_helmet"
+  ],
+  "replace": false
+}

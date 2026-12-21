@@ -1,5 +1,6 @@
 {
   "values": [
     "botania:infrangible_platform"
-  ]
+  ],
+  "replace": false
 }

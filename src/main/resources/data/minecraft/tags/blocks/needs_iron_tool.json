@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "extrabotany:aerialite_block",
+    "mythicbotany:alfsteel_block",
+    "mythicbotany:elementium_ore",
+    "mythicbotany:gold_ore",
+    "mythicbotany:raw_elementium_block"
+  ]
+}

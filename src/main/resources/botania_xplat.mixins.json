@@ -64,9 +64,20 @@
     "TextureSlotAccessor",
     "ThrowableProjectileMixin",
     "VibrationSystemListenerMixin",
-    "WitherEntityAccessor"
+    "WitherEntityAccessor",
+    "extrabotany.CustomClimbingItemMixin",
+    "extrabotany.DenyJumpMixin",
+    "extrabotany.ElementiumHammerFilter",
+    "extrabotany.ItemCooldownsMixin",
+    "extrabotany.ItemCustomEnchantableEnchantTableSupporter",
+    "extrabotany.ItemCustomEnchantableSupporter",
+    "extrabotany.TradeOrchidEditSpecialPrice",
+    "extrabotany.accessor.LightningBoltAccessor",
+    "mythicbotany.ServerLevelChunkGenMixin"
   ],
   "client": [
+    "extrabotany.client.PatchouliTemplateXModMixin",
+    "extrabotany.client.PatchouliTemplateXModMixinBuilder",
     "client.AbstractContainerScreenAccessor",
     "client.BlockRenderDispatcherMixin",
     "client.ClientLevelDataMixin",

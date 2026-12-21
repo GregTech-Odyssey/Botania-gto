@@ -1,6 +1,8 @@
 {
   "values": [
     "botania:livingwood_bow",
-    "botania:crystal_bow"
-  ]
+    "botania:crystal_bow",
+    "extrabotany:failnaught"
+  ],
+  "replace": false
 }

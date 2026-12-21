@@ -12,7 +12,11 @@
       "item": "botania:manaweave_cloth"
     }
   },
-  "pattern": ["ASA", "SPS", "ASA"],
+  "pattern": [
+    "ASA",
+    "SPS",
+    "ASA"
+  ],
   "result": {
     "item": "extrabotany:das_rheingold"
   },

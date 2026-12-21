@@ -21,6 +21,11 @@
     "#forge:storage_blocks/terrasteel",
     "#forge:storage_blocks/mana_diamond",
     "#forge:storage_blocks/dragonstone",
-    "#forge:storage_blocks/blaze_mesh"
-  ]
+    "#forge:storage_blocks/blaze_mesh",
+    "#forge:storage_blocks/orichalcos",
+    "#forge:storage_blocks/photonium",
+    "#forge:storage_blocks/shadowium",
+    "#forge:storage_blocks/aerialite"
+  ],
+  "replace": false
 }

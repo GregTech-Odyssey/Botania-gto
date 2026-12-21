@@ -6,7 +6,11 @@
       "item": "extrabotany:photonium_ingot"
     }
   },
-  "pattern": ["S S", "SSS", "SSS"],
+  "pattern": [
+    "S S",
+    "SSS",
+    "SSS"
+  ],
   "result": {
     "item": "extrabotany:goblin_slayer_chestplate"
   },

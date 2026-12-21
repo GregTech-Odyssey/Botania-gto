@@ -2,6 +2,5 @@
   "parent": "botania:block/shapes/cross",
   "textures": {
     "cross": "extrabotany:block/blood_enchantress"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

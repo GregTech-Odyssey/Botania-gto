@@ -1,0 +1,39 @@
+{
+  "parent": "mythicbotany:mythicbotany/alfheim",
+  "criteria": {
+    "inventory_changed": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mythicbotany:andwari_ring"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.mythicbotany.mythicbotany.andwari.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "mythicbotany:andwari_ring",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.mythicbotany.mythicbotany.andwari.title"
+    }
+  },
+  "requirements": [
+    [
+      "inventory_changed"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

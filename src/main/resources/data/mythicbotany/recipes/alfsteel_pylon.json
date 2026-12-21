@@ -12,7 +12,11 @@
       "item": "botania:natura_pylon"
     }
   },
-  "pattern": [" g ", "npn", " g "],
+  "pattern": [
+    " g ",
+    "npn",
+    " g "
+  ],
   "result": {
     "item": "mythicbotany:alfsteel_pylon"
   },

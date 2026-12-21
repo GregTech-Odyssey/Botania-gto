@@ -1,6 +1,10 @@
 {
   "values": [
     "botania:player_attack_armor_piercing",
-    "botania:relic_damage"
-  ]
+    "botania:relic_damage",
+    "extrabotany:excalibur",
+    "extrabotany:reverse_heal",
+    "extrabotany:backfire"
+  ],
+  "replace": false
 }

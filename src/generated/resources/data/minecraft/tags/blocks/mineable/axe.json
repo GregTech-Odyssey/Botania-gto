@@ -67,6 +67,10 @@
     "botania:stripped_livingwood_slab",
     "botania:stripped_livingwood_stairs",
     "botania:stripped_livingwood_wall",
-    "botania:turntable"
-  ]
+    "botania:turntable",
+    "extrabotany:mana_charger",
+    "mythicbotany:mana_collector",
+    "mythicbotany:yggdrasil_branch"
+  ],
+  "replace": false
 }

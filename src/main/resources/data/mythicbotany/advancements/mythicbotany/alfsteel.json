@@ -1,0 +1,38 @@
+{
+  "parent": "mythicbotany:mythicbotany/root",
+  "criteria": {
+    "inventory_changed": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "mythicbotany:alfsteel_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.mythicbotany.mythicbotany.alfsteel.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "mythicbotany:alfsteel_ingot"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.mythicbotany.mythicbotany.alfsteel.title"
+    }
+  },
+  "requirements": [
+    [
+      "inventory_changed"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

@@ -1,33 +1,37 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
 package vazkii.botania.client.fx;
 
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.SpriteSet;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.core.registries.Registries;
 
-/**
- * 复刻内容的粒子类型与客户端工厂。
- */
-public final class BotaniaParticles {
+import java.util.function.Function;
 
-    private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister
-            .create(ForgeRegistries.PARTICLE_TYPES, "botania");
+import static vazkii.botania.common.registry.BotaniaRegistrars.BOTANIA;
 
-    public static final RegistryObject<ParticleType<WispParticleData>> WISP = PARTICLES
-            .register("wisp", WispParticleType::new);
-    public static final RegistryObject<ParticleType<SparkleParticleData>> SPARKLE = PARTICLES
-            .register("sparkle", SparkleParticleType::new);
+public class BotaniaParticles {
+	public static final ParticleType<WispParticleData> WISP = BOTANIA.register(Registries.PARTICLE_TYPE, "wisp", new WispParticleType());
+	public static final ParticleType<SparkleParticleData> SPARKLE = BOTANIA.register(Registries.PARTICLE_TYPE, "sparkle", new SparkleParticleType());
 
-    private BotaniaParticles() {}
+	public static void init() {}
 
-    public static void register(IEventBus bus) {
-        PARTICLES.register(bus);
-    }
+	public static class FactoryHandler {
+		public interface Consumer {
+			<T extends ParticleOptions> void register(ParticleType<T> type, Function<SpriteSet, ParticleProvider<T>> constructor);
+		}
 
-    public static void registerProviders(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(SPARKLE.get(), SparkleParticleType.Factory::new);
-        event.registerSpriteSet(WISP.get(), WispParticleType.Factory::new);
-    }
+		public static void registerFactories(Consumer consumer) {
+			consumer.register(BotaniaParticles.WISP, WispParticleType.Factory::new);
+			consumer.register(BotaniaParticles.SPARKLE, SparkleParticleType.Factory::new);
+		}
+	}
 }

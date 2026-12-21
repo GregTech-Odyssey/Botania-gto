@@ -12,7 +12,11 @@
       "item": "mythicbotany:alfsteel_pylon"
     }
   },
-  "pattern": [" d ", "epe", " d "],
+  "pattern": [
+    " d ",
+    "epe",
+    " d "
+  ],
   "result": {
     "item": "botania:gaia_pylon"
   },

@@ -9,7 +9,11 @@
       "item": "minecraft:gold_nugget"
     }
   },
-  "pattern": ["CPC", " C ", "CCC"],
+  "pattern": [
+    "CPC",
+    " C ",
+    "CCC"
+  ],
   "result": {
     "item": "extrabotany:pedestal_calcite"
   },

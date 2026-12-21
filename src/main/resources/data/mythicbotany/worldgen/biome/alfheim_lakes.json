@@ -1,6 +1,9 @@
 {
   "carvers": {
-    "air": ["mythicbotany:cave", "mythicbotany:canyon"]
+    "air": [
+      "mythicbotany:cave",
+      "mythicbotany:canyon"
+    ]
   },
   "creature_spawn_probability": 0.2,
   "downfall": 1.0,
@@ -31,7 +34,10 @@
     ],
     [],
     [],
-    ["mythicbotany:alfheim_grass", "mythicbotany:motif_flowers"]
+    [
+      "mythicbotany:alfheim_grass",
+      "mythicbotany:motif_flowers"
+    ]
   ],
   "has_precipitation": true,
   "spawn_costs": {},

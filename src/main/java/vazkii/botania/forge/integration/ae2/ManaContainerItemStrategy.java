@@ -6,70 +6,71 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 
+import org.jetbrains.annotations.Nullable;
+
+import vazkii.botania.api.mana.ManaItem;
+import vazkii.botania.xplat.XplatAbstractions;
+
 import appeng.api.behaviors.ContainerItemStrategy;
 import appeng.api.config.Actionable;
 import appeng.api.stacks.GenericStack;
 
-import org.jetbrains.annotations.Nullable;
-import vazkii.botania.api.BotaniaForgeCapabilities;
-import vazkii.botania.api.mana.ManaContainer;
+final class ManaContainerItemStrategy implements ContainerItemStrategy<ManaKey, ManaItem> {
+	@Nullable
+	@Override
+	public GenericStack getContainedStack(ItemStack stack) {
+		var item = stack.isEmpty() ? null : XplatAbstractions.INSTANCE.findManaItem(stack);
+		return item == null || item.getMana() <= 0 ? null : new GenericStack(ManaKey.KEY, item.getMana());
+	}
 
-final class ManaContainerItemStrategy implements ContainerItemStrategy<ManaKey, ManaContainer> {
+	@Nullable
+	@Override
+	public ManaItem findCarriedContext(Player player, AbstractContainerMenu menu) {
+		var carried = menu.getCarried();
+		return carried.isEmpty() || carried.getCount() != 1 ? null : XplatAbstractions.INSTANCE.findManaItem(carried);
+	}
 
-    @Nullable
-    @Override
-    public GenericStack getContainedStack(ItemStack stack) {
-        var container = find(stack);
-        if (container == null) return null;
-        long mana = container.getCurrentMana();
-        return mana > 0 ? new GenericStack(ManaKey.KEY, mana) : null;
-    }
+	@Nullable
+	@Override
+	public ManaItem findPlayerSlotContext(Player player, int slot) {
+		var stack = player.getInventory().getItem(slot);
+		return stack.isEmpty() || stack.getCount() != 1 ? null : XplatAbstractions.INSTANCE.findManaItem(stack);
+	}
 
-    @Nullable
-    private static ManaContainer find(ItemStack stack) {
-        return stack.isEmpty() || stack.getCount() != 1 ? null : stack.getCapability(BotaniaForgeCapabilities.MANA_CONTAINER).orElse(null);
-    }
+	@Override
+	public long extract(ManaItem context, ManaKey what, long amount, Actionable mode) {
+		if (context.isNoExport()) {
+			return 0;
+		}
+		int taken = (int) Math.min(amount, Math.max(0, context.getMana()));
+		if (taken > 0 && mode == Actionable.MODULATE) {
+			context.addMana(-taken);
+		}
+		return taken;
+	}
 
-    @Nullable
-    @Override
-    public ManaContainer findCarriedContext(Player player, AbstractContainerMenu menu) {
-        return find(menu.getCarried());
-    }
+	@Override
+	public long insert(ManaItem context, ManaKey what, long amount, Actionable mode) {
+		int accepted = (int) Math.min(amount, Math.max(0, context.getMaxMana() - context.getMana()));
+		if (accepted > 0 && mode == Actionable.MODULATE) {
+			context.addMana(accepted);
+		}
+		return accepted;
+	}
 
-    @Nullable
-    @Override
-    public ManaContainer findPlayerSlotContext(Player player, int slot) {
-        return find(player.getInventory().getItem(slot));
-    }
+	@Override
+	public void playFillSound(Player player, ManaKey what) {
+		player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.4F);
+	}
 
-    @Override
-    public long extract(ManaContainer context, ManaKey what, long amount, Actionable mode) {
-        if (!context.canExtractMana()) {
-            return 0;
-        }
-        return context.removeMana(amount, mode == Actionable.SIMULATE);
-    }
+	@Override
+	public void playEmptySound(Player player, ManaKey what) {
+		player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 0.9F);
+	}
 
-    @Override
-    public long insert(ManaContainer context, ManaKey what, long amount, Actionable mode) {
-        return context.addMana(amount, mode == Actionable.SIMULATE);
-    }
-
-    @Override
-    public void playFillSound(Player player, ManaKey what) {
-        player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 1.4F);
-    }
-
-    @Override
-    public void playEmptySound(Player player, ManaKey what) {
-        player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6F, 0.9F);
-    }
-
-    @Nullable
-    @Override
-    public GenericStack getExtractableContent(ManaContainer context) {
-        if (!context.canExtractMana()) return null;
-        long mana = context.getCurrentMana();
-        return mana > 0 ? new GenericStack(ManaKey.KEY, mana) : null;
-    }
+	@Nullable
+	@Override
+	public GenericStack getExtractableContent(ManaItem context) {
+		return context.isNoExport() || context.getMana() <= 0 ? null : new GenericStack(ManaKey.KEY, context.getMana());
+	}
 }

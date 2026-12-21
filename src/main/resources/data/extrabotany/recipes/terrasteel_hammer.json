@@ -9,7 +9,11 @@
       "item": "botania:livingwood_twig"
     }
   },
-  "pattern": ["HHH", "HHH", " S "],
+  "pattern": [
+    "HHH",
+    "HHH",
+    " S "
+  ],
   "result": {
     "item": "extrabotany:terrasteel_hammer"
   },

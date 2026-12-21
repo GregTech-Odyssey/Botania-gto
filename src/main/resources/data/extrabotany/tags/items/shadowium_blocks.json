@@ -1,4 +1,6 @@
 {
   "replace": false,
-  "values": ["extrabotany:shadowium_block"]
+  "values": [
+    "extrabotany:shadowium_block"
+  ]
 }

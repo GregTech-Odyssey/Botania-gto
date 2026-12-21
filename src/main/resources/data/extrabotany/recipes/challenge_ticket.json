@@ -15,7 +15,11 @@
       "tag": "extrabotany:shadowium_ingots"
     }
   },
-  "pattern": ["ASA", "FPF", "ASA"],
+  "pattern": [
+    "ASA",
+    "FPF",
+    "ASA"
+  ],
   "result": {
     "item": "extrabotany:challenge_ticket"
   },

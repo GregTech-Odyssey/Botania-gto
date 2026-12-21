@@ -9,7 +9,11 @@
       "item": "minecraft:shield"
     }
   },
-  "pattern": ["I I", "ISI", " I "],
+  "pattern": [
+    "I I",
+    "ISI",
+    " I "
+  ],
   "result": {
     "item": "extrabotany:manasteel_shield"
   },

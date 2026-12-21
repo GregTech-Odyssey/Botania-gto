@@ -7,7 +7,9 @@
       "item": "extrabotany:gaia_quartz_block"
     }
   },
-  "pattern": ["QQQ"],
+  "pattern": [
+    "QQQ"
+  ],
   "result": {
     "count": 6,
     "item": "extrabotany:gaia_quartz_slab"

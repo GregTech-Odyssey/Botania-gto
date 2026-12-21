@@ -50,6 +50,11 @@
     "botania:stripped_livingwood_slab",
     "botania:sunny_quartz_slab",
     "botania:white_pavement_slab",
-    "botania:yellow_pavement_slab"
-  ]
+    "botania:yellow_pavement_slab",
+    "extrabotany:elementium_quartz_slab",
+    "extrabotany:gaia_quartz_slab",
+    "extrabotany:smooth_elementium_quartz_slab",
+    "extrabotany:smooth_gaia_quartz_slab"
+  ],
+  "replace": false
 }

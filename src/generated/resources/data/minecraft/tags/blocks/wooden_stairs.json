@@ -7,5 +7,6 @@
     "botania:stripped_dreamwood_stairs",
     "botania:dreamwood_planks_stairs",
     "botania:shimmerwood_planks_stairs"
-  ]
+  ],
+  "replace": false
 }

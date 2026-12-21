@@ -12,7 +12,11 @@
       "tag": "botania:dragonstone_gems"
     }
   },
-  "pattern": ["ASA", "SPS", "ASA"],
+  "pattern": [
+    "ASA",
+    "SPS",
+    "ASA"
+  ],
   "result": {
     "item": "extrabotany:nature_orb"
   },

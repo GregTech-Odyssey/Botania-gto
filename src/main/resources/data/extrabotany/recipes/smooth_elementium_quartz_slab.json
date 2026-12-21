@@ -7,7 +7,9 @@
       "item": "extrabotany:smooth_elementium_quartz"
     }
   },
-  "pattern": ["QQQ"],
+  "pattern": [
+    "QQQ"
+  ],
   "result": {
     "count": 6,
     "item": "extrabotany:smooth_elementium_quartz_slab"

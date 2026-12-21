@@ -1,0 +1,29 @@
+{
+  "type": "botania:petal_apothecary",
+  "ingredients": [
+    {
+      "tag": "botania:petals/red"
+    },
+    {
+      "tag": "botania:petals/red"
+    },
+    {
+      "tag": "botania:petals/orange"
+    },
+    {
+      "tag": "botania:petals/brown"
+    },
+    {
+      "item": "mythicbotany:gjallar_horn_full"
+    },
+    {
+      "item": "botania:phantom_ink"
+    }
+  ],
+  "output": {
+    "item": "mythicbotany:petrunia"
+  },
+  "reagent": {
+    "tag": "botania:seed_apothecary_reagent"
+  }
+}

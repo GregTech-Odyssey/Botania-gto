@@ -3,6 +3,16 @@
     "botania:manasteel_pick",
     "botania:elementium_pickaxe",
     "botania:terra_pick",
-    "botania:glass_pickaxe"
-  ]
+    "botania:glass_pickaxe",
+    "extrabotany:manasteel_hammer",
+    "extrabotany:elementium_hammer",
+    "extrabotany:terrasteel_hammer",
+    "extrabotany:gaia_hammer",
+    "extrabotany:photonium_hammer",
+    "extrabotany:shadowium_hammer",
+    "extrabotany:aerialite_hammer",
+    "extrabotany:orichalcos_hammer",
+    "extrabotany:rhein_hammer"
+  ],
+  "replace": false
 }

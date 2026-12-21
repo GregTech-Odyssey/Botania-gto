@@ -9,7 +9,11 @@
       "item": "mythicbotany:niflheim_rune"
     }
   },
-  "pattern": ["re ", "e e", " e "],
+  "pattern": [
+    "re ",
+    "e e",
+    " e "
+  ],
   "result": {
     "item": "mythicbotany:ice_ring"
   },

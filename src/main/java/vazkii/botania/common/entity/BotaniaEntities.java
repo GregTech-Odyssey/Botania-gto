@@ -1,96 +1,149 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
 package vazkii.botania.common.entity;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.boss.wither.WitherBoss;
 
-import com.gto.registrate.util.entry.EntityEntry;
+import vazkii.botania.api.block.WandHUD;
+import vazkii.botania.common.block.block_entity.LuminizerBlockEntity.PlayerMoverEntity;
+import vazkii.botania.common.lib.LibEntityNames;
 
-import vazkii.botania.client.render.entity.GaiaGuardianRenderer;
+import java.util.function.Function;
 
-import static vazkii.botania.common.BotaniaRegistration.BOTANIA;
+import static vazkii.botania.common.registry.BotaniaRegistrars.BOTANIA;
 
-/**
- * 复刻内容的生物实体注册表。
- */
 public final class BotaniaEntities {
+	public static final EntityType<ManaBurstEntity> MANA_BURST = BOTANIA.entity(LibEntityNames.MANA_BURST.getPath(), EntityType.Builder.<ManaBurstEntity>of(
+			ManaBurstEntity::new, MobCategory.MISC)
+			.sized(0, 0)
+			.updateInterval(10)
+			.clientTrackingRange(6)
+			.build(LibEntityNames.MANA_BURST.toString()));
+	public static final EntityType<PixieEntity> PIXIE = BOTANIA.entity(LibEntityNames.PIXIE.getPath(), EntityType.Builder.<PixieEntity>of(PixieEntity::new, MobCategory.MISC)
+			.sized(1, 1)
+			.updateInterval(3)
+			.clientTrackingRange(6)
+			.build(LibEntityNames.PIXIE.toString()));
+	public static final EntityType<FlameRingEntity> FLAME_RING = BOTANIA.entity(LibEntityNames.FLAME_RING.getPath(), EntityType.Builder.of(FlameRingEntity::new, MobCategory.MISC)
+			.sized(0, 0)
+			.clientTrackingRange(3)
+			.updateInterval(40)
+			.build(LibEntityNames.FLAME_RING.toString()));
+	public static final EntityType<VineBallEntity> VINE_BALL = BOTANIA.entity(LibEntityNames.VINE_BALL.getPath(), EntityType.Builder.<VineBallEntity>of(VineBallEntity::new, MobCategory.MISC)
+			.sized(0.25F, 0.25F)
+			.clientTrackingRange(4)
+			.updateInterval(10)
+			.build(LibEntityNames.VINE_BALL.toString()));
+	public static final EntityType<GaiaGuardianEntity> DOPPLEGANGER = BOTANIA.entity(LibEntityNames.DOPPLEGANGER.getPath(), EntityType.Builder.of(GaiaGuardianEntity::new, MobCategory.MONSTER)
+			.sized(0.6F, 1.8F)
+			.fireImmune()
+			.clientTrackingRange(10)
+			.updateInterval(10)
+			.build(LibEntityNames.DOPPLEGANGER.toString()));
+	public static final EntityType<MagicLandmineEntity> MAGIC_LANDMINE = BOTANIA.entity(LibEntityNames.MAGIC_LANDMINE.getPath(), EntityType.Builder.of(MagicLandmineEntity::new, MobCategory.MISC)
+			.sized(5F, 0.1F)
+			.clientTrackingRange(8)
+			.updateInterval(40)
+			.build(LibEntityNames.MAGIC_LANDMINE.toString()));
+	public static final EntityType<ManaSparkEntity> SPARK = BOTANIA.entity(LibEntityNames.SPARK.getPath(), EntityType.Builder.<ManaSparkEntity>of(ManaSparkEntity::new, MobCategory.MISC)
+			.sized(0.2F, 0.5F)
+			.fireImmune()
+			.clientTrackingRange(4)
+			.updateInterval(10)
+			.build(LibEntityNames.SPARK.toString()));
+	public static final EntityType<ThrownItemEntity> THROWN_ITEM = BOTANIA.entity(LibEntityNames.THROWN_ITEM.getPath(), EntityType.Builder.<ThrownItemEntity>of(ThrownItemEntity::new, MobCategory.MISC)
+			.sized(0.25F, 0.25F)
+			.clientTrackingRange(4)
+			.updateInterval(20)
+			.build(LibEntityNames.THROWN_ITEM.toString()));
+	public static final EntityType<MagicMissileEntity> MAGIC_MISSILE = BOTANIA.entity(LibEntityNames.MAGIC_MISSILE.getPath(), EntityType.Builder.<MagicMissileEntity>of(MagicMissileEntity::new, MobCategory.MISC)
+			.sized(0, 0)
+			.clientTrackingRange(4)
+			.updateInterval(2)
+			.build(LibEntityNames.MAGIC_MISSILE.toString()));
+	public static final EntityType<ThornChakramEntity> THORN_CHAKRAM = BOTANIA.entity(LibEntityNames.THORN_CHAKRAM.getPath(), EntityType.Builder.<ThornChakramEntity>of(ThornChakramEntity::new, MobCategory.MISC)
+			.sized(0.25F, 0.25F)
+			.clientTrackingRange(5)
+			.updateInterval(10)
+			.build(LibEntityNames.THORN_CHAKRAM.toString()));
+	public static final EntityType<CorporeaSparkEntity> CORPOREA_SPARK = BOTANIA.entity(LibEntityNames.CORPOREA_SPARK.getPath(), EntityType.Builder.of(CorporeaSparkEntity::new, MobCategory.MISC)
+			.sized(0.2F, 0.5F)
+			.fireImmune()
+			.clientTrackingRange(4)
+			.updateInterval(40)
+			.build(LibEntityNames.CORPOREA_SPARK.toString()));
+	public static final EntityType<EnderAirBottleEntity> ENDER_AIR_BOTTLE = BOTANIA.entity(LibEntityNames.ENDER_AIR_BOTTLE.getPath(), EntityType.Builder.<EnderAirBottleEntity>of(EnderAirBottleEntity::new, MobCategory.MISC)
+			.sized(0.25F, 0.25F)
+			.clientTrackingRange(4)
+			.updateInterval(10)
+			.build(LibEntityNames.ENDER_AIR_BOTTLE.toString()));
+	public static final EntityType<ManaPoolMinecartEntity> POOL_MINECART = BOTANIA.entity(LibEntityNames.POOL_MINECART.getPath(), EntityType.Builder.<ManaPoolMinecartEntity>of(ManaPoolMinecartEntity::new, MobCategory.MISC)
+			.sized(0.98F, 0.7F)
+			.clientTrackingRange(5)
+			.updateInterval(3)
+			.build(LibEntityNames.POOL_MINECART.toString()));
+	public static final EntityType<PinkWitherEntity> PINK_WITHER = BOTANIA.entity(LibEntityNames.PINK_WITHER.getPath(), EntityType.Builder.of(PinkWitherEntity::new, MobCategory.MISC)
+			.sized(0.9F, 3.5F)
+			.clientTrackingRange(6)
+			.updateInterval(3)
+			.build(LibEntityNames.PINK_WITHER.toString()));
+	public static final EntityType<PlayerMoverEntity> PLAYER_MOVER = BOTANIA.entity(LibEntityNames.PLAYER_MOVER.getPath(), EntityType.Builder.<PlayerMoverEntity>of(PlayerMoverEntity::new, MobCategory.MISC)
+			.sized(0, 0)
+			.clientTrackingRange(10)
+			.updateInterval(3)
+			.build(LibEntityNames.PLAYER_MOVER.toString()));
+	public static final EntityType<ManaStormEntity> MANA_STORM = BOTANIA.entity(LibEntityNames.MANA_STORM.getPath(), EntityType.Builder.of(ManaStormEntity::new, MobCategory.MISC)
+			.sized(0.98F, 0.98F)
+			.clientTrackingRange(4)
+			.updateInterval(10)
+			.build(LibEntityNames.MANA_STORM.toString()));
+	public static final EntityType<BabylonWeaponEntity> BABYLON_WEAPON = BOTANIA.entity(LibEntityNames.BABYLON_WEAPON.getPath(), EntityType.Builder.<BabylonWeaponEntity>of(BabylonWeaponEntity::new, MobCategory.MISC)
+			.sized(0, 0)
+			.clientTrackingRange(6)
+			.updateInterval(10)
+			.build(LibEntityNames.BABYLON_WEAPON.toString()));
+	public static final EntityType<FallingStarEntity> FALLING_STAR = BOTANIA.entity(LibEntityNames.FALLING_STAR.getPath(), EntityType.Builder.<FallingStarEntity>of(FallingStarEntity::new, MobCategory.MISC)
+			.sized(0, 0)
+			.clientTrackingRange(4)
+			.updateInterval(10)
+			.build(LibEntityNames.FALLING_STAR.toString()));
+	public static final EntityType<EnderAirEntity> ENDER_AIR = BOTANIA.entity(LibEntityNames.ENDER_AIR.getPath(), EntityType.Builder.of(EnderAirEntity::new, MobCategory.MISC)
+			.fireImmune()
+			.sized(1, 1)
+			.clientTrackingRange(4)
+			.updateInterval(Integer.MAX_VALUE)
+			.build(LibEntityNames.ENDER_AIR.toString()));
 
-    private BotaniaEntities() {}
+	static {
+		BOTANIA.entityAttributes(DOPPLEGANGER, () -> Mob.createMobAttributes()
+				.add(Attributes.MOVEMENT_SPEED, 0.4)
+				.add(Attributes.MAX_HEALTH, GaiaGuardianEntity.MAX_HP)
+				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0));
+		BOTANIA.entityAttributes(PIXIE, () -> Mob.createMobAttributes()
+				.add(Attributes.MAX_HEALTH, 2.0));
+		BOTANIA.entityAttributes(PINK_WITHER, WitherBoss::createAttributes);
+	}
 
-    public static void init() {}
+	public static void init() {}
 
-    public static final EntityEntry<PixieEntity> PIXIE = BOTANIA
-            .<PixieEntity>entity("pixie", PixieEntity::new, MobCategory.MISC)
-            .attributes(PixieEntity::createAttributes)
-            .renderer(() -> vazkii.botania.client.render.entity.PixieRenderer::new)
-            .register();
+	@FunctionalInterface
+	public interface ECapConsumer<T> {
+		void accept(Function<Entity, T> factory, EntityType<?>... types);
+	}
 
-    public static final EntityEntry<MagicLandmineEntity> MAGIC_LANDMINE = BOTANIA
-            .<MagicLandmineEntity>entity("magic_landmine", MagicLandmineEntity::new, MobCategory.MISC)
-            .renderer(() -> vazkii.botania.client.render.entity.MagicLandmineRenderer::new)
-            .register();
-
-    public static final EntityEntry<FallingStarEntity> FALLING_STAR = BOTANIA
-            .<FallingStarEntity>entity("falling_star", FallingStarEntity::new, MobCategory.MISC)
-            .renderer(() -> net.minecraft.client.renderer.entity.NoopRenderer::new)
-            .register();
-
-    public static final EntityEntry<ThrownItemEntity> THROWN_ITEM = BOTANIA
-            .<ThrownItemEntity>entity("thrown_item", ThrownItemEntity::new, MobCategory.MISC)
-            .renderer(() -> net.minecraft.client.renderer.entity.NoopRenderer::new)
-            .register();
-
-    public static final EntityEntry<MagicMissileEntity> MAGIC_MISSILE = BOTANIA
-            .<MagicMissileEntity>entity("magic_missile", MagicMissileEntity::new, MobCategory.MISC)
-            .renderer(() -> net.minecraft.client.renderer.entity.NoopRenderer::new)
-            .register();
-
-    public static final EntityEntry<PinkWitherEntity> PINK_WITHER = BOTANIA
-            .<PinkWitherEntity>entity("pink_wither", PinkWitherEntity::new, MobCategory.MONSTER)
-            .attributes(PinkWitherEntity::createAttributes)
-            .renderer(() -> vazkii.botania.client.render.entity.PinkWitherRenderer::new)
-            .register();
-
-    public static final EntityEntry<BabylonWeaponEntity> BABYLON_WEAPON = BOTANIA
-            .<BabylonWeaponEntity>entity("babylon_weapon", BabylonWeaponEntity::new, MobCategory.MISC)
-            .renderer(() -> net.minecraft.client.renderer.entity.NoopRenderer::new)
-            .register();
-
-    public static final EntityEntry<AlfPixie> ALF_PIXIE = BOTANIA
-            .<AlfPixie>entity("alf_pixie", AlfPixie::new, MobCategory.CREATURE)
-            .attributes(AlfPixie::createAttributes)
-            .renderer(() -> vazkii.botania.client.render.entity.AlfPixieRender::new)
-            .register();
-
-    public static final EntityEntry<ManaBurstEntity> MANA_BURST = BOTANIA
-            .<ManaBurstEntity>entity("mana_burst", ManaBurstEntity::new, MobCategory.MISC)
-            .renderer(() -> vazkii.botania.client.render.entity.ManaBurstRenderer::new)
-            .register();
-
-    public static final EntityEntry<SkullLandMineEntity.Default> SKULL_LANDMINE_BLUE = BOTANIA.<SkullLandMineEntity.Default>entity("skull_landmine_blue", SkullLandMineEntity.Default::new, MobCategory.MISC)
-            .renderer(() -> vazkii.botania.client.render.entity.SkullLandMineRenderer::new)
-            .register();
-
-    public static final EntityEntry<SkullLandMineEntity.Danger> SKULL_LANDMINE_RED = BOTANIA.<SkullLandMineEntity.Danger>entity("skull_landmine_red", SkullLandMineEntity.Danger::new, MobCategory.MISC)
-            .renderer(() -> vazkii.botania.client.render.entity.SkullLandMineRenderer::new)
-            .register();
-
-    public static final EntityEntry<SkullLandMineEntity.Disarm> SKULL_LANDMINE_GREEN = BOTANIA.<SkullLandMineEntity.Disarm>entity("skull_landmine_green", SkullLandMineEntity.Disarm::new, MobCategory.MISC)
-            .renderer(() -> vazkii.botania.client.render.entity.SkullLandMineRenderer::new)
-            .register();
-
-    public static final EntityEntry<SkullMissileEntity> SKULL_MISSILE = BOTANIA
-            .<SkullMissileEntity>entity("skull_missile", SkullMissileEntity::new, MobCategory.MISC)
-            .renderer(() -> vazkii.botania.client.render.entity.SkullMissileRenderer::new)
-            .register();
-
-    public static final EntityEntry<GaiaGuardianIIIEntity> GAIA_III = BOTANIA
-            .<GaiaGuardianIIIEntity>entity("gaia_3rd", GaiaGuardianIIIEntity::new, MobCategory.MONSTER)
-            .attributes(GaiaGuardianIIIEntity::createGaiaAttributes)
-            .renderer(() -> vazkii.botania.client.render.entity.GaiaGuardianIIIRenderer::new)
-            .register();
-
-    public static final EntityEntry<GaiaGuardianEntity> DOPPLEGANGER = BOTANIA
-            .entity("doppleganger", GaiaGuardianEntity::new, MobCategory.MONSTER)
-            .attributes(GaiaGuardianEntity::createAttributes)
-            .renderer(() -> GaiaGuardianRenderer::new)
-            .register();
+	public static void registerWandHudCaps(ECapConsumer<WandHUD> consumer) {
+		consumer.accept(e -> new ManaSparkEntity.WandHud((ManaSparkEntity) e), SPARK);
+		consumer.accept(e -> new CorporeaSparkEntity.WandHud((CorporeaSparkEntity) e), CORPOREA_SPARK);
+	}
 }

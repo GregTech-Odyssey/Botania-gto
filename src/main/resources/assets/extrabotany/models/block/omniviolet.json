@@ -2,6 +2,5 @@
   "parent": "botania:block/shapes/cross",
   "textures": {
     "cross": "extrabotany:block/omniviolet"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

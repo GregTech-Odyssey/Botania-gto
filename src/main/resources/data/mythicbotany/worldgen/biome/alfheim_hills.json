@@ -1,6 +1,9 @@
 {
   "carvers": {
-    "air": ["mythicbotany:cave", "mythicbotany:canyon"]
+    "air": [
+      "mythicbotany:cave",
+      "mythicbotany:canyon"
+    ]
   },
   "creature_spawn_probability": 0.2,
   "downfall": 1.0,
@@ -15,7 +18,10 @@
     [],
     [],
     [],
-    ["mythicbotany:mana_crystals", "mythicbotany:abandoned_apothecaries"],
+    [
+      "mythicbotany:mana_crystals",
+      "mythicbotany:abandoned_apothecaries"
+    ],
     [],
     [
       "mythicbotany:metamorphic_forest_stone",
@@ -31,7 +37,10 @@
     ],
     [],
     [],
-    ["mythicbotany:alfheim_grass", "mythicbotany:loose_dreamwood_trees"]
+    [
+      "mythicbotany:alfheim_grass",
+      "mythicbotany:loose_dreamwood_trees"
+    ]
   ],
   "has_precipitation": true,
   "spawn_costs": {},

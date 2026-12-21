@@ -68,7 +68,7 @@
   "block.mythicbotany.aquapanthus.description": "Попробуй, когда высохнет.",
   "block.mythicbotany.hellebore.description": "Похоже на Хельхейм.",
   "block.mythicbotany.raindeletia.description": "Дождь - это не боль",
-
+  
   "enchantment.mythicbotany.hammer_mobility": "Hammer Mobility",
   "entity.mythicbotany.mjoellnir": "Mjöllnir",
   "entity.mythicbotany.alf_pixie": "Пикси Альфхейма",
@@ -77,7 +77,7 @@
   "biome.mythicbotany.dreamwood_forest": "Лес Грез",
   "biome.mythicbotany.golden_fields": "Золотые поля",
   "biome.mythicbotany.alfheim_lakes": "Озера Альфхейма",
-
+  
   "tooltip.mythicbotany.cost_pools": "%s Бассейн маны",
   "tooltip.mythicbotany.reverse_ratio": "%sx Увеличить",
   "tooltip.mythicbotany.rune_ritual": "Рунический ритуал",

@@ -1,5 +1,6 @@
 {
   "values": [
     "botania:key_explosion"
-  ]
+  ],
+  "replace": false
 }

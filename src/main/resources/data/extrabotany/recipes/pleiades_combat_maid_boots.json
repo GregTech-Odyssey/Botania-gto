@@ -12,7 +12,11 @@
       "item": "botania:terrasteel_boots"
     }
   },
-  "pattern": ["GTG", "III", "   "],
+  "pattern": [
+    "GTG",
+    "III",
+    "   "
+  ],
   "result": {
     "item": "extrabotany:pleiades_combat_maid_boots"
   },

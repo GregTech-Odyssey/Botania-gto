@@ -9,7 +9,11 @@
       "tag": "botania:terrasteel_nuggets"
     }
   },
-  "pattern": ["lll", "ttt", "lll"],
+  "pattern": [
+    "lll",
+    "ttt",
+    "lll"
+  ],
   "result": {
     "item": "mythicbotany:yggdrasil_branch"
   },

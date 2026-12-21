@@ -9,7 +9,11 @@
       "item": "botania:livingwood_twig"
     }
   },
-  "pattern": ["   ", " R ", "S S"],
+  "pattern": [
+    "   ",
+    " R ",
+    "S S"
+  ],
   "result": {
     "item": "extrabotany:mana_charger"
   },

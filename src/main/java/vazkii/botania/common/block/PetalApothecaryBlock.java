@@ -1,22 +1,38 @@
+/*
+ * This class is distributed as part of the Botania Mod.
+ * Get the Source Code in github:
+ * https://github.com/Vazkii/Botania
+ *
+ * Botania is Open Source and distributed under the
+ * Botania License: http://botaniamod.net/license.php
+ */
 package vazkii.botania.common.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.StringRepresentable;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -24,90 +40,200 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.NotNull;
-import vazkii.botania.common.block.block_entity.AbandonedApothecaryBlockEntity;
+import org.jetbrains.annotations.Nullable;
+
+import vazkii.botania.api.block.PetalApothecary;
+import vazkii.botania.api.block.PetalApothecary.State;
+import vazkii.botania.api.internal.VanillaPacketDispatcher;
+import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.block.block_entity.BotaniaBlockEntities;
+import vazkii.botania.common.block.block_entity.PetalApothecaryBlockEntity;
+import vazkii.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import vazkii.botania.common.helper.InventoryHelper;
+import vazkii.botania.common.item.BotaniaItems;
+import vazkii.botania.common.item.rod.SeasRodItem;
+import vazkii.botania.xplat.XplatAbstractions;
 
-/** 装饰花药台保留遗迹中的液体与花瓣，默认花药台的配方仍由 GT 机器处理。 */
-public class PetalApothecaryBlock extends Block implements EntityBlock {
+public class PetalApothecaryBlock extends BotaniaBlock implements EntityBlock {
 
-    public enum Contents implements StringRepresentable {
+	public static final EnumProperty<State> FLUID = EnumProperty.create("fluid", State.class);
+	private static final VoxelShape BASE = Block.box(2, 0, 2, 14, 2, 14);
+	private static final VoxelShape PILLAR = Block.box(4, 2, 4, 12, 11, 12);
+	private static final VoxelShape TOP = Block.box(2, 11, 2, 14, 16, 14);
+	private static final VoxelShape TOP_CUTOUT = Block.box(3, 12, 3, 13, 16, 13);
+	private static final VoxelShape SHAPE_INTERACT = Shapes.or(Shapes.or(BASE, PILLAR), TOP);
+	private static final VoxelShape SHAPE = Shapes.join(SHAPE_INTERACT, TOP_CUTOUT, BooleanOp.ONLY_FIRST);
 
-        EMPTY("empty"),
-        WATER("water"),
-        LAVA("lava");
+	public enum Variant {
+		DEFAULT,
+		FOREST,
+		PLAINS,
+		MOUNTAIN,
+		FUNGAL,
+		SWAMP,
+		DESERT,
+		TAIGA,
+		MESA,
+		MOSSY,
+		LIVINGROCK,
+		DEEPSLATE
+	}
 
-        private final String name;
+	public final Variant variant;
 
-        Contents(String name) {
-            this.name = name;
-        }
+	protected PetalApothecaryBlock(Variant v, BlockBehaviour.Properties builder) {
+		super(builder);
+		this.variant = v;
+		registerDefaultState(defaultBlockState().setValue(FLUID, State.EMPTY));
+	}
 
-        @Override
-        public @NotNull String getSerializedName() {
-            return name;
-        }
-    }
+	@Override
+	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+		super.createBlockStateDefinition(builder);
+		builder.add(FLUID);
+	}
 
-    public static final EnumProperty<Contents> FLUID = EnumProperty.create("fluid", Contents.class);
+	@NotNull
+	@Override
+	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
+		return SHAPE;
+	}
 
-    private static final VoxelShape BASE = box(2, 0, 2, 14, 2, 14);
-    private static final VoxelShape PILLAR = box(4, 2, 4, 12, 11, 12);
-    private static final VoxelShape TOP = box(2, 11, 2, 14, 16, 14);
-    private static final VoxelShape TOP_CUTOUT = box(3, 12, 3, 13, 16, 13);
-    private static final VoxelShape SHAPE_INTERACT = Shapes.or(Shapes.or(BASE, PILLAR), TOP);
-    private static final VoxelShape SHAPE = Shapes.join(SHAPE_INTERACT, TOP_CUTOUT, BooleanOp.ONLY_FIRST);
+	@NotNull
+	@Override
+	public VoxelShape getInteractionShape(BlockState state, BlockGetter level, BlockPos pos) {
+		return SHAPE_INTERACT;
+	}
 
-    public PetalApothecaryBlock(BlockBehaviour.Properties properties) {
-        super(properties);
-        registerDefaultState(defaultBlockState().setValue(FLUID, Contents.EMPTY));
-    }
+	@Override
+	public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
+		if (!world.isClientSide && entity instanceof ItemEntity itemEntity
+				&& world.getBlockEntity(pos) instanceof PetalApothecaryBlockEntity apothecary
+				&& apothecary.collideEntityItem(itemEntity)) {
+			VanillaPacketDispatcher.dispatchTEToNearbyPlayers(apothecary);
+		}
+	}
 
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FLUID);
-    }
+	@Override
+	public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+		if (!(world.getBlockEntity(pos) instanceof PetalApothecaryBlockEntity apothecary)) {
+			return InteractionResult.PASS;
+		}
+		boolean mainHandEmpty = player.getMainHandItem().isEmpty();
 
-    @Override
-    public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
-        return BotaniaBlockEntities.ABANDONED_APOTHECARY.get().create(pos, state);
-    }
+		// On an empty altar, let Minecraft reach the off hand before predicting a repeat.
+		if (apothecary.canAddLastRecipe() && mainHandEmpty
+				&& (apothecary.getFluid() == State.WATER || hand == InteractionHand.OFF_HAND || player.getOffhandItem().isEmpty())) {
+			InteractionResult result = apothecary.trySetLastRecipe(player);
+			if (result.consumesAction()) {
+				return result;
+			}
+		}
+		if (!apothecary.isEmpty() && mainHandEmpty) {
+			InventoryHelper.withdrawFromInventory(apothecary, player);
+			VanillaPacketDispatcher.dispatchTEToNearbyPlayers(apothecary);
+			return InteractionResult.sidedSuccess(world.isClientSide());
+		} else if (tryWithdrawFluid(player, hand, apothecary, pos) || tryDepositFluid(player, hand, apothecary, pos)) {
+			return InteractionResult.sidedSuccess(world.isClientSide());
+		}
 
-    @Override
-    public @NotNull InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player,
-                                          @NotNull InteractionHand hand, @NotNull BlockHitResult hit) {
-        var stack = player.getItemInHand(hand);
-        var fluid = state.getValue(FLUID);
-        if (stack.isEmpty() && level.getBlockEntity(pos) instanceof AbandonedApothecaryBlockEntity bowl && bowl.petalCount() > 0) {
-            bowl.releasePetals();
-        } else if (stack.is(Items.BUCKET) && fluid != Contents.EMPTY) {
-            if (!level.isClientSide) {
-                if (level.getBlockEntity(pos) instanceof AbandonedApothecaryBlockEntity bowl) bowl.releasePetals();
-                var filled = new ItemStack(fluid == Contents.LAVA ? Items.LAVA_BUCKET : Items.WATER_BUCKET);
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, filled));
-                level.setBlockAndUpdate(pos, state.setValue(FLUID, Contents.EMPTY));
-            }
-        } else {
-            return InteractionResult.PASS;
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
-    }
+		return InteractionResult.PASS;
+	}
 
-    @Override
-    public void onRemove(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState next, boolean moving) {
-        if (!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof AbandonedApothecaryBlockEntity bowl) bowl.releasePetals();
-        super.onRemove(state, level, pos, next, moving);
-    }
+	@Override
+	public void handlePrecipitation(BlockState state, Level world, BlockPos pos, Biome.Precipitation precipitation) {
+		if (world.random.nextInt(20) == 1) {
+			if (state.getValue(FLUID) == State.EMPTY) {
+				world.setBlockAndUpdate(pos, state.setValue(FLUID, State.WATER));
+				world.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+			}
+		}
+	}
 
-    @NotNull
-    @Override
-    public VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos,
-                               @NotNull CollisionContext context) {
-        return SHAPE;
-    }
+	private boolean tryWithdrawFluid(Player player, InteractionHand hand, PetalApothecaryBlockEntity altar, BlockPos pos) {
+		Fluid fluid = altar.getFluid().asVanilla();
+		if (fluid == Fluids.EMPTY || fluid == Fluids.WATER && XplatAbstractions.INSTANCE.gogLoaded()) {
+			return false;
+		}
 
-    @NotNull
-    @Override
-    public VoxelShape getInteractionShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos) {
-        return SHAPE_INTERACT;
-    }
+		boolean success = XplatAbstractions.INSTANCE.insertFluidIntoPlayerItem(player, hand, fluid);
+		if (success) {
+			altar.setFluid(PetalApothecary.State.EMPTY);
+			// Usage of vanilla sound events: Subtitle is "Bucket fills"
+			if (fluid == Fluids.WATER) {
+				player.level().playSound(player, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1F, 1F);
+			} else if (fluid == Fluids.LAVA) {
+				player.level().playSound(player, pos, SoundEvents.BUCKET_FILL_LAVA, SoundSource.BLOCKS, 1F, 1F);
+			}
+		}
+		return success;
+	}
+
+	private boolean tryDepositFluid(Player player, InteractionHand hand, PetalApothecaryBlockEntity altar, BlockPos pos) {
+		if (altar.getFluid() != State.EMPTY) {
+			return false;
+		}
+
+		ItemStack stack = player.getItemInHand(hand);
+		if (!stack.isEmpty()
+				&& stack.is(BotaniaItems.waterRod)
+				&& ManaItemHandler.instance().requestManaExact(stack, player, SeasRodItem.COST, false)) {
+			ManaItemHandler.instance().requestManaExact(stack, player, SeasRodItem.COST, true);
+			altar.setFluid(State.WATER);
+			player.level().playSound(player, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
+			return true;
+		}
+
+		if (XplatAbstractions.INSTANCE.extractFluidFromPlayerItem(player, hand, Fluids.WATER)) {
+			altar.setFluid(State.WATER);
+			// Usage of vanilla sound event: Subtitle is "Bucket empties"
+			player.level().playSound(player, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
+			return true;
+		} else if (XplatAbstractions.INSTANCE.extractFluidFromPlayerItem(player, hand, Fluids.LAVA)) {
+			altar.setFluid(State.LAVA);
+			// Usage of vanilla sound event: Subtitle is "Bucket empties"
+			player.level().playSound(player, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 1F, 1F);
+			return true;
+		}
+		return false;
+	}
+
+	@NotNull
+	@Override
+	public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
+		return new PetalApothecaryBlockEntity(pos, state);
+	}
+
+	@Nullable
+	@Override
+	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+		if (level.isClientSide) {
+			return createTickerHelper(type, BotaniaBlockEntities.ALTAR, PetalApothecaryBlockEntity::clientTick);
+		} else {
+			return createTickerHelper(type, BotaniaBlockEntities.ALTAR, PetalApothecaryBlockEntity::serverTick);
+		}
+	}
+
+	@Override
+	public void onRemove(@NotNull BlockState state, @NotNull Level world, @NotNull BlockPos pos, @NotNull BlockState newState, boolean isMoving) {
+		boolean blockChanged = !state.is(newState.getBlock());
+		if (blockChanged || newState.getValue(FLUID) != State.WATER) {
+			if (world.getBlockEntity(pos) instanceof SimpleInventoryBlockEntity inventory) {
+				Containers.dropContents(world, pos, inventory.getItemHandler());
+			}
+			if (blockChanged) {
+				super.onRemove(state, world, pos, newState, isMoving);
+			}
+		}
+	}
+
+	@Override
+	public boolean hasAnalogOutputSignal(BlockState state) {
+		return true;
+	}
+
+	@Override
+	public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
+		return state.getValue(FLUID) == State.WATER ? 15 : 0;
+	}
 }

@@ -7,7 +7,10 @@
       "item": "extrabotany:elementium_quartz_block"
     }
   },
-  "pattern": ["Q", "Q"],
+  "pattern": [
+    "Q",
+    "Q"
+  ],
   "result": {
     "count": 2,
     "item": "extrabotany:elementium_quartz_pillar"

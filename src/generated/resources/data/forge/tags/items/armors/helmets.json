@@ -3,6 +3,11 @@
     "botania:manasteel_helmet",
     "botania:manaweave_helmet",
     "botania:elementium_helmet",
-    "botania:terrasteel_helmet"
-  ]
+    "botania:terrasteel_helmet",
+    "extrabotany:starry_idol_headgear",
+    "extrabotany:pleiades_combat_maid_headgear",
+    "extrabotany:shadow_warrior_helmet",
+    "extrabotany:goblin_slayer_helmet"
+  ],
+  "replace": false
 }

@@ -7,5 +7,6 @@
     "botania:stripped_dreamwood_slab",
     "botania:dreamwood_planks_slab",
     "botania:shimmerwood_planks_slab"
-  ]
+  ],
+  "replace": false
 }

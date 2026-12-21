@@ -12,7 +12,11 @@
       "item": "botania:livingwood_twig"
     }
   },
-  "pattern": ["TGP", " TG", "T T"],
+  "pattern": [
+    "TGP",
+    " TG",
+    "T T"
+  ],
   "result": {
     "item": "extrabotany:walking_cane"
   },

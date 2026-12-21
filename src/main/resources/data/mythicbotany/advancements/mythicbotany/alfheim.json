@@ -1,0 +1,32 @@
+{
+  "parent": "mythicbotany:mythicbotany/mimir",
+  "criteria": {
+    "changed_dimension": {
+      "conditions": {
+        "to": "mythicbotany:alfheim"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.mythicbotany.mythicbotany.alfheim.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "mythicbotany:dream_cherry"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.mythicbotany.mythicbotany.alfheim.title"
+    }
+  },
+  "requirements": [
+    [
+      "changed_dimension"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

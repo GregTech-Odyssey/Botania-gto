@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "d": {
+      "tag": "botania:mana_dusts"
+    },
+    "w": {
+      "tag": "forge:ingots/iron"
+    }
+  },
+  "pattern": [
+    " w ",
+    "wdw"
+  ],
+  "result": {
+    "item": "mythicbotany:rune_holder"
+  },
+  "show_notification": true
+}

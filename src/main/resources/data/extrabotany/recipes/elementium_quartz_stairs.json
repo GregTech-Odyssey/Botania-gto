@@ -7,7 +7,11 @@
       "item": "extrabotany:elementium_quartz_block"
     }
   },
-  "pattern": ["Q  ", "QQ ", "QQQ"],
+  "pattern": [
+    "Q  ",
+    "QQ ",
+    "QQQ"
+  ],
   "result": {
     "count": 4,
     "item": "extrabotany:elementium_quartz_stairs"

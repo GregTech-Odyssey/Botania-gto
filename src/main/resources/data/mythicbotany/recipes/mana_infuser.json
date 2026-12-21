@@ -24,7 +24,11 @@
       "item": "botania:rune_winter"
     }
   },
-  "pattern": ["eee", "wdz", "xay"],
+  "pattern": [
+    "eee",
+    "wdz",
+    "xay"
+  ],
   "result": {
     "item": "mythicbotany:mana_infuser"
   },

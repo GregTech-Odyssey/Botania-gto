@@ -1,0 +1,45 @@
+package vazkii.botania.extrabotany.client.renderer.entity;
+
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+import vazkii.botania.extrabotany.client.renderer.blockentity.ManaChargerRenderer;
+import vazkii.botania.extrabotany.client.renderer.blockentity.PedestalRenderer;
+import vazkii.botania.extrabotany.client.renderer.blockentity.PowerFrameRenderer;
+import vazkii.botania.common.block.block_entity.ExtraBotanyBlockEntities;
+import vazkii.botania.common.entity.ExtraBotanyEntityType;
+
+public final class EntityRenderers {
+	public interface EntityRendererConsumer {
+		<E extends Entity> void accept(EntityType<? extends E> entityType,
+				EntityRendererProvider<E> entityRendererFactory);
+	}
+
+	public interface BERConsumer {
+		<E extends BlockEntity> void register(BlockEntityType<E> type, BlockEntityRendererProvider<? super E> factory);
+	}
+
+	public static void registerEntityRenderers(EntityRendererConsumer consumer) {
+		consumer.accept(ExtraBotanyEntityType.AURA_FIRE, NoopRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.MAGIC_LANDMINE, MagicLandMineRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.GAIA_LEGACY, GaiaRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.GAIA_III, GaiaRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.SKULL_MISSILE, SkullMissileRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.SKULL_LANDMINE_BLUE, SkullLandMineRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.SKULL_LANDMINE_RED, SkullLandMineRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.SKULL_LANDMINE_GREEN, SkullLandMineRenderer::new);
+		consumer.accept(ExtraBotanyEntityType.HOLY_WATER_GRENADE, ThrownItemRenderer::new);
+	}
+
+	public static void registerBlockEntityRenderers(BERConsumer consumer) {
+		consumer.register(ExtraBotanyBlockEntities.PEDESTAL, PedestalRenderer::new);
+		consumer.register(ExtraBotanyBlockEntities.MANA_CHARGER, ManaChargerRenderer::new);
+		consumer.register(ExtraBotanyBlockEntities.POWER_FRAME, PowerFrameRenderer::new);
+	}
+}

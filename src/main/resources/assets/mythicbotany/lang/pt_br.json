@@ -76,7 +76,7 @@
   "block.mythicbotany.raindeletia.description": "A chuva é uma bênção.",
   "block.mythicbotany.feysythia.description": "Um Conto de Fadas de Fey",
   "block.mythicbotany.petrunia.description": "Obtido em um jardim na Rua dos Alfeneiros",
-
+  
   "enchantment.mythicbotany.hammer_mobility": "Manuseio de Martelo",
   "enchantment.mythicbotany.hammer_mobility.desc": "Aumenta a velocidade de ataque do martelo.",
   "entity.mythicbotany.mjoellnir": "Mjöllnir",
@@ -86,7 +86,7 @@
   "biome.mythicbotany.dreamwood_forest": "Floresta de Madeira dos Sonhos",
   "biome.mythicbotany.golden_fields": "Campos Dourados",
   "biome.mythicbotany.alfheim_lakes": "Lagos de Alfheim",
-
+  
   "tooltip.mythicbotany.cost_pools": "%s Poços de Mana",
   "tooltip.mythicbotany.reverse_ratio": "Zoom %sx (passe o mouse para ampliar)",
   "tooltip.mythicbotany.rune_ritual": "Ritual Rúnico",
@@ -96,7 +96,7 @@
   "tooltip.mythicbotany.rune_offset": "Posição relativa: %s, %s",
   "tooltip.mythicbotany.sacrifice_entity1": "A entidade deve estar próxima do ritual.",
   "tooltip.mythicbotany.sacrifice_entity2": "Será sacrificado no processo.",
-
+  
   "message.mythicbotany.mimir_knowledge": "Ao beber a água da fonte de Mimir, você adquire o conhecimento sobre coisas que nunca poderia imaginar em seus sonhos mais loucos.",
   "message.mythicbotany.mimir_known": "Você já adquiriu o conhecimento da fonte de Mimir.",
   "message.mythicbotany.kvasir_knowledge": "Ao beber o hidromel composto por um grande mal, você sente como se de repente pudesse falar em qualquer idioma usado nos nove mundos.",

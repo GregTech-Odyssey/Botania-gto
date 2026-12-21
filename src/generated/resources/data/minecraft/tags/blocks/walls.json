@@ -33,5 +33,6 @@
     "botania:polished_livingrock_wall",
     "botania:stripped_dreamwood_wall",
     "botania:stripped_livingwood_wall"
-  ]
+  ],
+  "replace": false
 }

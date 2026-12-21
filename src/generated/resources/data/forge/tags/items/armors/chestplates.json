@@ -3,6 +3,12 @@
     "botania:manasteel_chestplate",
     "botania:manaweave_chestplate",
     "botania:elementium_chestplate",
-    "botania:terrasteel_chestplate"
-  ]
+    "botania:terrasteel_chestplate",
+    "extrabotany:starry_idol_suit",
+    "extrabotany:pleiades_combat_maid_suit",
+    "extrabotany:sanguine_pleiades_combat_maid_suit",
+    "extrabotany:shadow_warrior_chestplate",
+    "extrabotany:goblin_slayer_chestplate"
+  ],
+  "replace": false
 }

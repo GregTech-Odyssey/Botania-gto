@@ -4,6 +4,12 @@
     "botania:terrasteel_block",
     "botania:elementium_block",
     "botania:mana_diamond_block",
-    "botania:dragonstone_block"
-  ]
+    "botania:dragonstone_block",
+    "extrabotany:aerialite_block",
+    "extrabotany:orichalcos_block",
+    "extrabotany:photonium_block",
+    "extrabotany:shadowium_block",
+    "mythicbotany:alfsteel_block"
+  ],
+  "replace": false
 }

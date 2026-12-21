@@ -1,0 +1,302 @@
+package vazkii.botania.common.item;
+import vazkii.botania.extrabotany.common.item.*;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+
+import vazkii.botania.common.item.lens.LensItem;
+import vazkii.botania.common.item.record.BotaniaRecordItem;
+import vazkii.botania.xplat.XplatAbstractions;
+
+import vazkii.botania.extrabotany.common.crafting.recipe.*;
+import vazkii.botania.extrabotany.common.item.brew.HolyWaterGrenadeItem;
+import vazkii.botania.extrabotany.common.item.brew.InfiniteWineItem;
+import vazkii.botania.extrabotany.common.item.brew.ManaCocktailItem;
+import vazkii.botania.extrabotany.common.item.brew.ManaGlassBottleItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.goblin_slayer.GoblinSlayerArmorItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.goblin_slayer.GoblinSlayerHelmetItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.pleiades_combat_maid.PleiadesCombatMaidArmorItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.pleiades_combat_maid.PleiadesCombatMaidSuitItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.pleiades_combat_maid.SanguinePleiadesCombatMaidSuitItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.shadow_warrior.ShadowWarriorArmorItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.shadow_warrior.ShadowWarriorHelmetItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.starry_idol.StarryIdolArmorItem;
+import vazkii.botania.extrabotany.common.item.equipment.armor.starry_idol.StarryIdolHeadgearItem;
+import vazkii.botania.extrabotany.common.item.equipment.bauble.*;
+import vazkii.botania.extrabotany.common.item.equipment.shield.ElementiumShieldItem;
+import vazkii.botania.extrabotany.common.item.equipment.shield.ManasteelShieldItem;
+import vazkii.botania.extrabotany.common.item.equipment.shield.TerrasteelShieldItem;
+import vazkii.botania.extrabotany.common.item.equipment.tool.MagicFingerItem;
+import vazkii.botania.extrabotany.common.item.equipment.tool.hammer.*;
+import vazkii.botania.extrabotany.common.item.lens.*;
+import vazkii.botania.extrabotany.common.item.material.ChallangeTicketItem;
+import vazkii.botania.extrabotany.common.item.material.GildedPotatoItem;
+import vazkii.botania.extrabotany.common.item.material.HammerTiers;
+import vazkii.botania.extrabotany.common.item.relic.*;
+import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
+import vazkii.botania.extrabotany.common.item.relic.voidcore.CoreOfTheVoidItem;
+import vazkii.botania.extrabotany.common.lib.LibItemNames;
+import vazkii.botania.common.handler.ExtraBotanySounds;
+
+import static vazkii.botania.common.registry.BotaniaRegistrars.EXTRABOTANY;
+import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;
+
+public final class ExtraBotanyItems {
+
+	//Mana Item
+	public static final Item zadkiel = make(prefix(LibItemNames.ZADKIEL), new ZadkielItem(unstackable()));
+	public static final Item manaReader = make(prefix(LibItemNames.MANA_READER), new ManaReaderItem(unstackable()));
+	public static final Item natureOrb = make(prefix(LibItemNames.NATURE_ORB), new NatureOrbItem(unstackable().rarity(Rarity.UNCOMMON)));
+	public static final Item featherOfJingwei = make(prefix(LibItemNames.FEATHER_OF_JINGWEI), new FeatherOfJingweiItem(unstackable()));
+	public static final Item magicFinger = make(prefix(LibItemNames.MAGIC_FINGER), new MagicFingerItem(unstackable()));
+	public static final Item walkingCane = make(prefix(LibItemNames.WALKING_CANE), new WalkingCaneItem(unstackable()));
+	public static final Item manaRingMaster = make(prefix(LibItemNames.MANA_RING_MASTER), new MasterBandOfManaItem(unstackable().rarity(Rarity.UNCOMMON).fireResistant()));
+	public static final Item frostRing = make(prefix(LibItemNames.FROST_RING), new FrostRingItem(unstackable()));
+	public static final Item curseRing = make(prefix(LibItemNames.CURSE_RING), new CurseRingItem(unstackable()));
+	public static final Item spiderRing = make(prefix(LibItemNames.SPIDER_RING), new SpiderRingItem(unstackable()));
+	public static final Item jackieChanRing = make(prefix(LibItemNames.JACKIE_CHAN_RING), new JackieChanRingItem(unstackable()));
+	public static final Item parkourRing = make(prefix(LibItemNames.PARKOUR_RING), new ParkourRingItem(unstackable()));
+	public static final Item dispersiveRing = make(prefix(LibItemNames.DISPERSIVE_RING), new DispersiveRingItem(unstackable()));
+	public static final Item pureDaisyPendant = make(prefix(LibItemNames.PURE_DAISY_PENDANT), new PureDaisyPendantItem(unstackable()));
+	public static final Item coreOfTheVoid = make(prefix(LibItemNames.CORE_OF_THE_VOID), new CoreOfTheVoidItem(unstackable().rarity(Rarity.UNCOMMON)));
+	public static final Item voidArchives = make(prefix(LibItemNames.VOID_ARCHIVES), new VoidArchivesItem(unstackable().rarity(Rarity.EPIC)));
+
+	//Hammer
+	public static final Item manasteelHammer = make(prefix(LibItemNames.MANASTEEL_HAMMER),
+			new ManasteelHammerItem(HammerTiers.MANASTEEL, 6, -3.1F, unstackableCustomDamage()));
+	public static final Item elementiumHammer = make(prefix(LibItemNames.ELEMENTIUM_HAMMER),
+			new ElementiumHammerItem(HammerTiers.ELEMENTIUM, 6, -3.1F, unstackableCustomDamage()));
+	public static final Item terrasteelHammer = make(prefix(LibItemNames.TERRASTEEL_HAMMER),
+			new TerrasteelHammerItem(HammerTiers.TERRASTEEL, 5, -3.0F, unstackableCustomDamage().rarity(Rarity.UNCOMMON)));
+	public static final Item gaiaHammer = make(prefix(LibItemNames.GAIA_HAMMER),
+			new GaiaHammerItem(HammerTiers.GAIA, 5, -3.0F, unstackableCustomDamage().rarity(Rarity.UNCOMMON).fireResistant()));
+	public static final Item photoniumHammer = make(prefix(LibItemNames.PHOTONIUM_HAMMER),
+			new PhotoniumHammerItem(HammerTiers.PHOTONIUM, 6, -3.1F, unstackableCustomDamage()));
+	public static final Item shadowiumHammer = make(prefix(LibItemNames.SHADOWIUM_HAMMER),
+			new ShadowiumHammerItem(HammerTiers.SHADOWIUM, 6, -3.1F, unstackableCustomDamage()));
+	public static final Item aerialiteHammer = make(prefix(LibItemNames.AERIALITE_HAMMER),
+			new AerialiteHammerItem(HammerTiers.AERIALITE, 5, -3.0F, unstackableCustomDamage().rarity(Rarity.UNCOMMON)));
+	public static final Item orichalcosHammer = make(prefix(LibItemNames.ORICHALCOS_HAMMER),
+			new OrichalcosHammer(HammerTiers.ORICHALCOS, 5, -3.0F, unstackableCustomDamage().rarity(Rarity.EPIC).fireResistant()));
+	public static final Item rheinHammer = make(prefix(LibItemNames.RHEIN_HAMMER),
+			new RheinHammerItem(unstackableCustomDamage().rarity(Rarity.EPIC).fireResistant()));
+	//Shield
+	public static final Item manasteelShield = make(prefix(LibItemNames.MANASTEEL_SHIELD),
+			new ManasteelShieldItem(unstackableCustomDamage()));
+	public static final Item elementiumShield = make(prefix(LibItemNames.ELEMENTIUM_SHIELD),
+			new ElementiumShieldItem(unstackableCustomDamage()));
+	public static final Item terrasteelShield = make(prefix(LibItemNames.TERRASTEEL_SHIELD),
+			new TerrasteelShieldItem(unstackableCustomDamage().rarity(Rarity.UNCOMMON)));
+	public static final Item achillesShield = make(prefix(LibItemNames.ACHILLES_SHIELD),
+			new AchillesShieldItem(unstackableCustomDamage().rarity(Rarity.EPIC).fireResistant()));
+
+	//Armor
+	public static final Item starryIdolHeadgear = make(prefix(LibItemNames.STARRY_IDOL_HEADGEAR),
+			new StarryIdolHeadgearItem(unstackableCustomDamage()));
+	public static final Item starryIdolSuit = make(prefix(LibItemNames.STARRY_IDOL_SUIT),
+			new StarryIdolArmorItem(ArmorItem.Type.CHESTPLATE, unstackableCustomDamage()));
+	public static final Item starryIdolSkirt = make(prefix(LibItemNames.STARRY_IDOL_SKIRT),
+			new StarryIdolArmorItem(ArmorItem.Type.LEGGINGS, unstackableCustomDamage()));
+	public static final Item starryIdolBoots = make(prefix(LibItemNames.STARRY_IDOL_BOOTS),
+			new StarryIdolArmorItem(ArmorItem.Type.BOOTS, unstackableCustomDamage()));
+
+	public static final Item pleiadesCombatMaidHeadgear = make(prefix(LibItemNames.PLEIADES_COMBAT_MAID_HEADGEAR),
+			new PleiadesCombatMaidArmorItem(ArmorItem.Type.HELMET, unstackableCustomDamage()));
+	public static final Item pleiadesCombatMaidSuit = make(prefix(LibItemNames.PLEIADES_COMBAT_MAID_SUIT),
+			new PleiadesCombatMaidSuitItem(unstackableCustomDamage()));
+	public static final Item pleiadesCombatMaidSkirt = make(prefix(LibItemNames.PLEIADES_COMBAT_MAID_SKIRT),
+			new PleiadesCombatMaidArmorItem(ArmorItem.Type.LEGGINGS, unstackableCustomDamage()));
+	public static final Item pleiadesCombatMaidBoots = make(prefix(LibItemNames.PLEIADES_COMBAT_MAID_BOOTS),
+			new PleiadesCombatMaidArmorItem(ArmorItem.Type.BOOTS, unstackableCustomDamage()));
+	public static final Item sanguinePleiadesCombatMaidSuit = make(prefix(LibItemNames.SANGUINE_PLEIADES_COMBAT_MAID_SUIT),
+			new SanguinePleiadesCombatMaidSuitItem(unstackableCustomDamage()));
+
+	public static final Item goblinSlayerHelmet = make(prefix(LibItemNames.GOBLIN_SLAYER_HELMET),
+			new GoblinSlayerHelmetItem(unstackableCustomDamage()));
+	public static final Item goblinSlayerChestplate = make(prefix(LibItemNames.GOBLIN_SLAYER_CHESTPLATE),
+			new GoblinSlayerArmorItem(ArmorItem.Type.CHESTPLATE, unstackableCustomDamage()));
+	public static final Item goblinSlayerLeggings = make(prefix(LibItemNames.GOBLIN_SLAYER_LEGGINGS),
+			new GoblinSlayerArmorItem(ArmorItem.Type.LEGGINGS, unstackableCustomDamage()));
+	public static final Item goblinSlayerBoots = make(prefix(LibItemNames.GOBLIN_SLAYER_BOOTS),
+			new GoblinSlayerArmorItem(ArmorItem.Type.BOOTS, unstackableCustomDamage()));
+
+	public static final Item shadowWarriorHelmet = make(prefix(LibItemNames.SHADOW_WARRIOR_HELMET),
+			new ShadowWarriorHelmetItem(unstackableCustomDamage()));
+	public static final Item shadowWarriorChestplate = make(prefix(LibItemNames.SHADOW_WARRIOR_CHESTPLATE),
+			new ShadowWarriorArmorItem(ArmorItem.Type.CHESTPLATE, unstackableCustomDamage()));
+	public static final Item shadowWarriorLeggings = make(prefix(LibItemNames.SHADOW_WARRIOR_LEGGINGS),
+			new ShadowWarriorArmorItem(ArmorItem.Type.LEGGINGS, unstackableCustomDamage()));
+	public static final Item shadowWarriorBoots = make(prefix(LibItemNames.SHADOW_WARRIOR_BOOTS),
+			new ShadowWarriorArmorItem(ArmorItem.Type.BOOTS, unstackableCustomDamage()));
+
+	//Relic
+	public static final Item camera = make(prefix(LibItemNames.CAMERA), new CameraItem(unstackable().rarity(Rarity.UNCOMMON).fireResistant()));
+	public static final Item failnaught = make(prefix(LibItemNames.FAILNAUGHT), new FailnaughtItem(unstackable().rarity(Rarity.UNCOMMON).fireResistant()));
+	public static final Item excalibur = make(prefix(LibItemNames.EXCALIBUR), new ExcaliburItem(unstackable().rarity(Rarity.UNCOMMON).fireResistant()));
+	//Armor
+
+	//Material
+	public static final Item orichalcos = make(prefix(LibItemNames.ORICHALCOS), new Item(defaultBuilder().rarity(Rarity.EPIC).fireResistant()));
+	public static final Item photonium = make(prefix(LibItemNames.PHOTONIUM), new Item(defaultBuilder()));
+	public static final Item shadowium = make(prefix(LibItemNames.SHADOWIUM), new Item(defaultBuilder()));
+	public static final Item aerialite = make(prefix(LibItemNames.AERIALITE_INGOT), new Item(defaultBuilder()));
+	public static final Item orichalcosNugget = make(prefix(LibItemNames.ORICHALCOS_NUGGET), new Item(defaultBuilder().fireResistant()));
+	public static final Item photoniumNugget = make(prefix(LibItemNames.PHOTONIUM_NUGGET), new Item(defaultBuilder()));
+	public static final Item shadowiumNugget = make(prefix(LibItemNames.SHADOWIUM_NUGGET), new Item(defaultBuilder()));
+	public static final Item aerialiteNugget = make(prefix(LibItemNames.AERIALITE_NUGGET), new Item(defaultBuilder()));
+	public static final Item gaiaQuartz = make(prefix(LibItemNames.GAIA_QUARTZ), new Item(defaultBuilder()));
+	public static final Item elementiumQuartz = make(prefix(LibItemNames.ELEMENTIUM_QUARTZ), new Item(defaultBuilder()));
+
+	public static final Item lensPush = make(prefix(LibItemNames.LENS_PUSH), new LensItem(stackTo16(), new PushLens(), LensItem.PROP_INTERACTION | LensItem.PROP_TOUCH));
+	public static final Item lensSmelt = make(prefix(LibItemNames.LENS_SMELT), new LensItem(stackTo16(), new SmeltLens(), LensItem.PROP_TOUCH | LensItem.PROP_INTERACTION));
+	public static final Item lensMana = make(prefix(LibItemNames.LENS_MANA), new LensItem(stackTo16(), new ManaLens(), LensItem.PROP_TOUCH | LensItem.PROP_INTERACTION));
+	public static final Item lensPotion = make(prefix(LibItemNames.LENS_POTION), new PotionLensItem(stackTo16(), new PotionLens(), LensItem.PROP_INTERACTION));
+	public static final Item lensTrace = make(prefix(LibItemNames.LENS_TRACE), new LensItem(stackTo16(), new TraceLens(), LensItem.PROP_TOUCH | LensItem.PROP_INTERACTION));
+	public static final Item dasRheingold = make(prefix(LibItemNames.DAS_RHEINGOLD), new DasRheingoldItem(defaultBuilder()));
+	public static final Item gildedPotato = make(prefix(LibItemNames.GILDED_POTATO), new GildedPotatoItem(defaultBuilder()));
+	public static final Item gildedPotatoMashed = make(prefix(LibItemNames.GILDED_POTATO_MASHED), new Item(defaultBuilder()));
+	public static final Item friedChicken = make(prefix(LibItemNames.FRIED_CHICKEN), new Item(defaultBuilder()
+			.food(new FoodProperties.Builder()
+					.nutrition(8)
+					.saturationMod(0.5F)
+					.alwaysEat()
+					.build()
+			)
+	));
+	public static final Item heroMedal = make(prefix(LibItemNames.HERO_MEDAL), new Item(defaultBuilder().rarity(Rarity.UNCOMMON)));//OT
+	public static final Item challengeTicket = make(prefix(LibItemNames.CHALLENGE_TICKET), new ChallangeTicketItem(defaultBuilder()));
+	public static final Item nightmareFuel = make(prefix(LibItemNames.NIGHTMARE_FUEL), new NightmareFuelItem(defaultBuilder()
+			.food(new FoodProperties.Builder().nutrition(0).saturationMod(0.3F).alwaysEat()
+					.effect(new MobEffectInstance(MobEffects.HARM, 1, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.BLINDNESS, 500, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.WEAKNESS, 500, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 500, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.UNLUCK, 500, 1), 1.0F)
+					.build()
+			)
+	));
+	public static final Item spiritFuel = make(prefix(LibItemNames.SPIRIT_FUEL), new SpiritFuelItem(defaultBuilder()
+			.food(new FoodProperties.Builder().nutrition(4).saturationMod(0.3F).alwaysEat()
+					.effect(new MobEffectInstance(MobEffects.HEAL, 1, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 500, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 500, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 500, 1), 1.0F)
+					.effect(new MobEffectInstance(MobEffects.LUCK, 500, 1), 1.0F)
+					.build()
+			)
+	));
+	public static final Item spiritFragment = make(prefix(LibItemNames.SPIRIT_FRAGMENT), new Item(defaultBuilder()));
+	public static final Item manaGlassBottle = make(prefix(LibItemNames.MANA_GLASS_BOTTLE), new ManaGlassBottleItem(defaultBuilder()));
+
+	public static final Item theChaos = make(prefix(LibItemNames.THE_CHAOS), new Item(defaultBuilder()));
+	public static final Item theOrigin = make(prefix(LibItemNames.THE_ORIGIN), new Item(defaultBuilder()));
+	public static final Item theEnd = make(prefix(LibItemNames.THE_END), new Item(defaultBuilder()));
+	public static final Item theUniverse = make(prefix(LibItemNames.THE_UNIVERSE), new Item(defaultBuilder()));
+
+	public static final Item einsRewardBag = make(prefix(LibItemNames.EINS_REWARD_BAG), new RewardBagItem(defaultBuilder(), prefix("eins")));
+	public static final Item zweiRewardBag = make(prefix(LibItemNames.ZWEI_REWARD_BAG), new RewardBagItem(defaultBuilder(), prefix("zwei")));
+	public static final Item dreiRewardBag = make(prefix(LibItemNames.DREI_REWARD_BAG), new RewardBagItem(defaultBuilder(), prefix("drei")));
+	public static final Item vierRewardBag = make(prefix(LibItemNames.VIER_REWARD_BAG), new RewardBagItem(defaultBuilder(), prefix("vier")));
+	public static final Item nineAndThreeQuartersRewardBag = make(prefix(LibItemNames.NINE_AND_THREE_QUARTERS_REWARD_BAG), new RewardBagItem(defaultBuilder(), prefix("nine_and_three_quarters")));
+	public static final Item pandorasBox = make(prefix(LibItemNames.PANDORAS_BOX), new PandorasBoxItem(unstackable().rarity(Rarity.UNCOMMON), prefix("pandoras_box")));
+
+	public static final Item recordGaia3 = make(prefix(LibItemNames.RECORD_GAIA3), new BotaniaRecordItem(1, ExtraBotanySounds.MUSIC_GAIA3, unstackable().rarity(Rarity.EPIC), 201));
+	//public static final Item recordHerrscherOfTheVoid = make(prefix(LibItemNames.RECORD_HERRSCHER_OF_THE_VOID), new BotaniaRecordItem(1, ExtraBotanySounds.MUSIC_GAIA3, unstackable().rarity(Rarity.EPIC), 201));
+
+	//Brews
+	public static final Item manaCocktail = make(prefix(LibItemNames.MANA_COCKTAIL), new ManaCocktailItem(unstackable().craftRemainder(manaGlassBottle), 8, 32, () -> manaGlassBottle));
+	public static final Item infiniteWine = make(prefix(LibItemNames.INFINITE_WINE), new InfiniteWineItem(unstackable().rarity(Rarity.RARE).craftRemainder(manaGlassBottle), 12, 18, () -> manaGlassBottle));
+	public static final Item holyWaterGrenade = make(prefix(LibItemNames.HOLY_WATER_GRENADE), new HolyWaterGrenadeItem(stackTo4()));
+
+	//For tags
+	public static final Item[] REWARD_BAGS = {
+			einsRewardBag, zweiRewardBag, dreiRewardBag, vierRewardBag,
+			nineAndThreeQuartersRewardBag, pandorasBox,
+	};
+	public static final Item[] HAMMERS = {
+			manasteelHammer, elementiumHammer, terrasteelHammer, gaiaHammer,
+			photoniumHammer, shadowiumHammer, aerialiteHammer, orichalcosHammer,
+			rheinHammer
+	};
+	public static final Item[] PICKAXES = {
+
+	};
+
+	public static final Item[] SWORDS = {
+			excalibur,
+	};
+	public static final Item[] BOWS = {
+			failnaught
+	};
+	public static final Item[] SHIELDS = {
+			manasteelShield, elementiumShield, terrasteelShield, achillesShield
+	};
+	public static final Item[] MANA_USING_ITEM = {
+			camera, failnaught, excalibur, featherOfJingwei, magicFinger, coreOfTheVoid, voidArchives,
+			dispersiveRing, curseRing, pureDaisyPendant,
+			starryIdolHeadgear, starryIdolSuit, starryIdolSkirt, starryIdolBoots,
+			pleiadesCombatMaidHeadgear, pleiadesCombatMaidSuit, pleiadesCombatMaidSkirt, pleiadesCombatMaidBoots, sanguinePleiadesCombatMaidSuit,
+			shadowWarriorHelmet, shadowWarriorChestplate, shadowWarriorLeggings, shadowWarriorBoots,
+			goblinSlayerHelmet, goblinSlayerChestplate, goblinSlayerLeggings, goblinSlayerBoots
+	};
+
+	public static final Item[] REPLICATOR_BLACKLIST = {
+			failnaught, manaRingMaster, excalibur
+	};
+	//Bauble
+	public static final Item[] RINGS = {
+			manaRingMaster, frostRing, dispersiveRing, curseRing,
+			spiderRing, jackieChanRing, parkourRing
+	};
+
+	public static final Item[] BODY = {
+			coreOfTheVoid
+	};
+
+	public static final Item[] ALL_SLOT = {
+			featherOfJingwei, natureOrb
+	};
+
+	private static <T extends Item> T make(ResourceLocation id, T item) {
+		return EXTRABOTANY.item(id.getPath(), item);
+	}
+
+	public static Item.Properties defaultBuilderCustomDamage() {
+		return XplatAbstractions.INSTANCE.defaultItemBuilderWithCustomDamageOnFabric();
+	}
+
+	public static Item.Properties unstackableCustomDamage() {
+		return defaultBuilderCustomDamage().stacksTo(1);
+	}
+
+	public static Item.Properties defaultBuilder() {
+		return XplatAbstractions.INSTANCE.defaultItemBuilder();
+	}
+
+	private static Item.Properties stackTo16() {
+		return defaultBuilder().stacksTo(16);
+	}
+
+	private static Item.Properties stackTo4() {
+		return defaultBuilder().stacksTo(4);
+	}
+
+	private static Item.Properties unstackable() {
+		return defaultBuilder().stacksTo(1);
+	}
+
+	static {
+		EXTRABOTANY.recipeSerializer("wand_of_the_forest_extension", WandOfTheForestExtendRecipe.SERIALIZER);
+		EXTRABOTANY.recipeSerializer("copy_brew_from_flask", CopyBrewFormFlaskRecipe.SERIALIZER);
+		EXTRABOTANY.recipeSerializer("copy_brew_from_mana_cocktail", CopyBrewFromManaCocktailRecipe.SERIALIZER);
+		EXTRABOTANY.recipeSerializer("das_rheingold_change_bind", DasRheingoldChangeSoulBoundRecipe.SERIALIZER);
+		EXTRABOTANY.recipeSerializer("potion_lens_change_potion", PotionLensChangePotionRecipe.SERIALIZER);
+	}
+
+	public static void init() {}
+}

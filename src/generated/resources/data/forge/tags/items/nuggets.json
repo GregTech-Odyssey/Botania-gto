@@ -2,6 +2,11 @@
   "values": [
     "#forge:nuggets/elementium",
     "#forge:nuggets/manasteel",
-    "#forge:nuggets/terrasteel"
-  ]
+    "#forge:nuggets/terrasteel",
+    "#forge:nuggets/orichalcos",
+    "#forge:nuggets/photonium",
+    "#forge:nuggets/shadowium",
+    "#forge:nuggets/aerialite"
+  ],
+  "replace": false
 }

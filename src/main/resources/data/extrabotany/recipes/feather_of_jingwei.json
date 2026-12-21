@@ -15,7 +15,11 @@
       "item": "minecraft:lava_bucket"
     }
   },
-  "pattern": ["BLB", "BFB", "BHB"],
+  "pattern": [
+    "BLB",
+    "BFB",
+    "BHB"
+  ],
   "result": {
     "item": "extrabotany:feather_of_jingwei"
   },

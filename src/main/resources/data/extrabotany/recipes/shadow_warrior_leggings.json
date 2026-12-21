@@ -6,7 +6,11 @@
       "item": "extrabotany:shadowium_ingot"
     }
   },
-  "pattern": ["SSS", "S S", "S S"],
+  "pattern": [
+    "SSS",
+    "S S",
+    "S S"
+  ],
   "result": {
     "item": "extrabotany:shadow_warrior_leggings"
   },

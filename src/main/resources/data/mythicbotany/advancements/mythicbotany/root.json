@@ -1,0 +1,37 @@
+{
+  "criteria": {
+    "inventory_changed": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "botania:terrasteel_ingots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "mythicbotany:textures/block/alfsteel_block.png",
+    "description": {
+      "translate": "advancements.mythicbotany.mythicbotany.root.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "botania:dreamwood_wand",
+      "nbt": "{color1:4,color2:3}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.mythicbotany.mythicbotany.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "inventory_changed"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

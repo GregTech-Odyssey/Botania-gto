@@ -1,0 +1,56 @@
+package vazkii.botania.extrabotany.common.impl;
+
+import net.minecraft.world.item.ArmorMaterial;
+
+import vazkii.botania.extrabotany.api.ExtraBotanyAPI;
+import vazkii.botania.extrabotany.api.item.CoreOfTheVoidVariant;
+import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
+import vazkii.botania.extrabotany.common.item.material.ArmorsMaterial;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class ExtraBotanyAPIImpl implements ExtraBotanyAPI {
+	private final Map<String, CoreOfTheVoidVariant> covVariants = new LinkedHashMap<>();
+	private final Map<String, VoidArchivesVariant> voidArchivesVariants = new LinkedHashMap<>();
+
+	@Override
+	public ArmorMaterial getPleiadsMaidCombatArmorMaterial() {
+		return ArmorsMaterial.PLEIADS_MAID_COMBAT;
+	}
+
+	@Override
+	public ArmorMaterial getStarryIdolArmorMaterial() {
+		return ArmorsMaterial.STARRY_IDOL;
+	}
+
+	@Override
+	public ArmorMaterial getGoblinSlayerArmorMaterial() {
+		return ArmorsMaterial.GOBLIN_SLAYER;
+	}
+
+	@Override
+	public ArmorMaterial getShadowWarriorArmorMaterial() {
+		return ArmorsMaterial.SHADOW_WARRIOR;
+	}
+
+	@Override
+	public void registerCOVVariant(CoreOfTheVoidVariant variant) {
+		this.covVariants.put(variant.getId(), variant);
+	}
+
+	@Override
+	public void registerVoidArchivesVariant(VoidArchivesVariant variant) {
+		this.voidArchivesVariants.put(variant.getId(), variant);
+	}
+
+	@Override
+	public Map<String, CoreOfTheVoidVariant> getCOVVariants() {
+		return this.covVariants;
+	}
+
+	@Override
+	public Map<String, VoidArchivesVariant> getVoidArchivesVariants() {
+		return this.voidArchivesVariants;
+	}
+}

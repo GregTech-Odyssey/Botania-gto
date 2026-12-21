@@ -12,7 +12,11 @@
       "item": "botania:mana_string"
     }
   },
-  "pattern": [" GS", "GOS", " GS"],
+  "pattern": [
+    " GS",
+    "GOS",
+    " GS"
+  ],
   "result": {
     "item": "extrabotany:failnaught"
   },

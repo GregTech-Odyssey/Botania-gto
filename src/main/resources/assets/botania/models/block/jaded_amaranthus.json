@@ -1,7 +1,0 @@
-{
-  "parent": "botania:block/shapes/cross",
-  "textures": {
-    "cross": "botania:block/jaded_amaranthus"
-  },
-  "render_type": "minecraft:cutout"
-}

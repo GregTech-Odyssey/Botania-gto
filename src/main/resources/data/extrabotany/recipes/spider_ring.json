@@ -9,7 +9,11 @@
       "item": "minecraft:spider_eye"
     }
   },
-  "pattern": ["SM ", "M M", " M "],
+  "pattern": [
+    "SM ",
+    "M M",
+    " M "
+  ],
   "result": {
     "item": "extrabotany:spider_ring"
   },

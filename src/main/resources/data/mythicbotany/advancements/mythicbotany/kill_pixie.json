@@ -1,0 +1,40 @@
+{
+  "parent": "mythicbotany:mythicbotany/mjoellnir",
+  "criteria": {
+    "mjoellnir": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "mythicbotany:alf_pixie"
+            }
+          }
+        ]
+      },
+      "trigger": "mythicbotany:mjoellnir"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.mythicbotany.mythicbotany.kill_pixie.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "mythicbotany:alf_pixie_spawn_egg"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.mythicbotany.mythicbotany.kill_pixie.title"
+    }
+  },
+  "requirements": [
+    [
+      "mjoellnir"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

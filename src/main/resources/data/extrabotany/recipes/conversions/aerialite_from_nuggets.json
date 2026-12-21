@@ -6,7 +6,11 @@
       "tag": "extrabotany:aerialite_nuggets"
     }
   },
-  "pattern": ["III", "III", "III"],
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
   "result": {
     "item": "extrabotany:aerialite_ingot"
   },

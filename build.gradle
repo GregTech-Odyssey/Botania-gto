@@ -17,17 +17,12 @@ archivesBaseName = "${mod_name}"
 repositories {
     mavenCentral()
 
-    // ModDevGradle 的 NeoForm 运行时依赖（minecraft-dependencies 等）
-    maven { url = 'https://neoforged.forgecdn.net/releases' }
-    maven { url = 'https://neoforged.forgecdn.net/mojang-meta' }
-
     maven {
         name = 'GTOdyssey'
         url = 'https://gtodyssey.com/maven/releases'
         content {
             includeGroup 'com.gto'
             includeGroup 'appeng'
-            includeGroup 'com.gregtechceu'
         }
     }
 
@@ -54,7 +49,7 @@ pmd {
 }
 
 jar {
-    from "LICENSE.txt"
+    from "LICENSE.txt", "ALTERNATE_LICENSES.txt"
 
     exclude "**/*.bat"
     exclude "**/*.psd"
@@ -151,14 +146,17 @@ legacyForge {
         botania {
             sourceSet sourceSets.main
         }
+        extrabotany {
+            sourceSet sourceSets.main
+        }
+        mythicbotany {
+            sourceSet sourceSets.main
+        }
     }
 }
 
 dependencies {
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-
-    // 复刻内容使用 GregTech Modern 的物品组件与注册器
-    modCompileOnly("com.gregtechceu.gtceu:gtceu-1.20.1-forge-1.20.1:${gtceu_version}") { transitive = false }
 
     modImplementation("vazkii.patchouli:Patchouli:${minecraft_version}-84-FORGE")
     modImplementation("com.gto:datasynclib-forge-1.20.1:${datasynclib_version}")

@@ -5,5 +5,6 @@
     "botania:daybloom_motif",
     "botania:nightshade_motif",
     "botania:hydroangeas_motif"
-  ]
+  ],
+  "replace": false
 }

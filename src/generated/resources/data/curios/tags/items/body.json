@@ -4,6 +4,8 @@
     "botania:holy_cloak",
     "botania:invisibility_cloak",
     "botania:third_eye",
-    "botania:unholy_cloak"
-  ]
+    "botania:unholy_cloak",
+    "extrabotany:core_of_the_void"
+  ],
+  "replace": false
 }

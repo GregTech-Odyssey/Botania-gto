@@ -15,7 +15,11 @@
       "item": "botania:pixie_dust"
     }
   },
-  "pattern": ["dgd", "dpd", "dmd"],
+  "pattern": [
+    "dgd",
+    "dpd",
+    "dmd"
+  ],
   "result": {
     "item": "mythicbotany:mana_collector"
   },

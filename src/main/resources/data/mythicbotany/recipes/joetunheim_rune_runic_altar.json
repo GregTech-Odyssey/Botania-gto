@@ -1,0 +1,24 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/brick"
+    },
+    {
+      "item": "botania:rune_earth"
+    },
+    {
+      "item": "botania:rune_autumn"
+    },
+    {
+      "item": "botania:rune_gluttony"
+    },
+    {
+      "item": "minecraft:blackstone"
+    }
+  ],
+  "mana": 16000,
+  "output": {
+    "item": "mythicbotany:joetunheim_rune"
+  }
+}

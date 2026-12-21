@@ -7,7 +7,9 @@
       "item": "extrabotany:elementium_quartz_block"
     }
   },
-  "pattern": ["QQQ"],
+  "pattern": [
+    "QQQ"
+  ],
   "result": {
     "count": 6,
     "item": "extrabotany:elementium_quartz_slab"

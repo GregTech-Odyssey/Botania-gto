@@ -1,5 +1,9 @@
 {
   "values": [
-    "botania:relic_damage"
-  ]
+    "botania:relic_damage",
+    "extrabotany:link",
+    "extrabotany:reverse_heal",
+    "extrabotany:backfire"
+  ],
+  "replace": false
 }

@@ -1,5 +1,8 @@
 {
   "values": [
-    "botania:doppleganger"
-  ]
+    "botania:doppleganger",
+    "extrabotany:gaia_legacy",
+    "extrabotany:gaia_3rd"
+  ],
+  "replace": false
 }

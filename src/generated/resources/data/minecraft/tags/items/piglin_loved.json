@@ -4,6 +4,10 @@
     "botania:diva_charm",
     "botania:hourglass",
     "botania:mana_pylon",
-    "botania:monocle"
-  ]
+    "botania:monocle",
+    "extrabotany:gilded_potato",
+    "extrabotany:gilded_potato_mashed",
+    "extrabotany:das_rheingold"
+  ],
+  "replace": false
 }

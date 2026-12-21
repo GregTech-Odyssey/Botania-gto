@@ -6,7 +6,8 @@
   "mixins": [
     "AbstractFurnaceBlockEntityForgeAccessor",
     "BotaniaGrassBlockForgeMixin",
-    "BuiltInRegistriesForgeAccessor"
+    "BuiltInRegistriesForgeAccessor",
+    "extrabotany.SimulateDestroyMixinForge"
   ],
   "client": [
     "client.ModelBakeryForgeAccessor",

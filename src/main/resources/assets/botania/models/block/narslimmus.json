@@ -1,7 +1,0 @@
-{
-  "parent": "botania:block/shapes/cross",
-  "textures": {
-    "cross": "botania:block/narslimmus"
-  },
-  "render_type": "minecraft:cutout"
-}

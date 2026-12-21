@@ -1,0 +1,32 @@
+package vazkii.botania.extrabotany.network.serverbound;
+
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+
+import vazkii.botania.extrabotany.common.item.equipment.bauble.FeatherOfJingweiItem;
+
+import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;
+
+public class LeftClickPacketJingwei extends LeftClickPack {
+	public static final LeftClickPacketJingwei INSTANCE = new LeftClickPacketJingwei();
+
+	public static final ResourceLocation ID = prefix("lcj");
+
+	public static LeftClickPacketJingwei decode(FriendlyByteBuf buf) {
+		return INSTANCE;
+	}
+
+	@Override
+	public ResourceLocation getFabricId() {
+		return ID;
+	}
+
+	@Override
+	public void handle(MinecraftServer server, ServerPlayer player) {
+		float scale = player.getAttackStrengthScale(0F);
+		server.execute(() -> FeatherOfJingweiItem.trySpawnAuraFire(player, scale));
+	}
+
+}

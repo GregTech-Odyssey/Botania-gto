@@ -12,7 +12,11 @@
       "item": "botania:mana_powder"
     }
   },
-  "pattern": [" P ", "PCP", " H "],
+  "pattern": [
+    " P ",
+    "PCP",
+    " H "
+  ],
   "result": {
     "item": "extrabotany:magic_finger"
   },

@@ -9,5 +9,6 @@
     "botania:framed_dreamwood",
     "botania:pattern_framed_dreamwood",
     "botania:shimmerwood_planks"
-  ]
+  ],
+  "replace": false
 }

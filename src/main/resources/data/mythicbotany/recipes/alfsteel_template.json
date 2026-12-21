@@ -15,7 +15,11 @@
       "item": "mythicbotany:alfsteel_template"
     }
   },
-  "pattern": ["gtg", "ele", "geg"],
+  "pattern": [
+    "gtg",
+    "ele",
+    "geg"
+  ],
   "result": {
     "count": 3,
     "item": "mythicbotany:alfsteel_template"

@@ -1174,6 +1174,7 @@ WARNING: Some songs are 18+ and inappropriate for children.
 | Segments Blue                    | Craft an Assembly Halo    | [https://vocadb.net/S/8899](https://vocadb.net/S/8899)     |
 | Inner Arts                       | Put on a trinket          | [https://vocadb.net/S/56821](https://vocadb.net/S/56821)   |
 | Just Be Friends                  | Pet a Tiny Potato         | [https://vocadb.net/S/1360](https://vocadb.net/S/1360)     |
+| M'aider Stranded Girl            | Fire a Mana Blaster       | [https://vocadb.net/S/38815](https://vocadb.net/S/38815)   |
 | Dancer in the Dark               | Craft terrasteel          | [https://vocadb.net/S/157906](https://vocadb.net/S/157906) |
 | Romeo and Cinderella             | Craft a Pollidisiac       | [https://vocadb.net/S/1032](https://vocadb.net/S/1032)     |
 | Rockbell                         | Craft a dirty stick       | [https://vocadb.net/S/19319](https://vocadb.net/S/19319)   |

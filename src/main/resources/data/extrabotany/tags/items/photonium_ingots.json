@@ -1,4 +1,6 @@
 {
   "replace": false,
-  "values": ["extrabotany:photonium_ingot"]
+  "values": [
+    "extrabotany:photonium_ingot"
+  ]
 }

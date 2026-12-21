@@ -12,7 +12,11 @@
       "item": "minecraft:spyglass"
     }
   },
-  "pattern": ["BBB", "BSB", "GGG"],
+  "pattern": [
+    "BBB",
+    "BSB",
+    "GGG"
+  ],
   "result": {
     "item": "extrabotany:camera"
   },

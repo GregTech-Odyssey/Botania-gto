@@ -12,7 +12,11 @@
       "item": "botania:livingwood_twig"
     }
   },
-  "pattern": [" PD", " SP", "S  "],
+  "pattern": [
+    " PD",
+    " SP",
+    "S  "
+  ],
   "result": {
     "item": "extrabotany:mana_reader"
   },

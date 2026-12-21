@@ -1,0 +1,41 @@
+{
+  "parent": "mythicbotany:mythicbotany/alfsteel",
+  "criteria": {
+    "alf_repair": {
+      "conditions": {
+        "item": {
+          "enchantments": [
+            {
+              "enchantment": "minecraft:mending",
+              "levels": {
+                "min": 1
+              }
+            }
+          ]
+        }
+      },
+      "trigger": "mythicbotany:alf_repair"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.mythicbotany.mythicbotany.mending_repair.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "mythicbotany:alfsteel_pylon"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.mythicbotany.mythicbotany.mending_repair.title"
+    }
+  },
+  "requirements": [
+    [
+      "alf_repair"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

@@ -1,4 +1,6 @@
 {
   "replace": false,
-  "values": ["extrabotany:shadowium_ingot"]
+  "values": [
+    "extrabotany:shadowium_ingot"
+  ]
 }

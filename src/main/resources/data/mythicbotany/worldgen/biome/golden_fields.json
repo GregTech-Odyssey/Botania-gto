@@ -1,6 +1,9 @@
 {
   "carvers": {
-    "air": ["mythicbotany:cave", "mythicbotany:canyon"]
+    "air": [
+      "mythicbotany:cave",
+      "mythicbotany:canyon"
+    ]
   },
   "creature_spawn_probability": 0.2,
   "downfall": 0.4,
@@ -15,7 +18,9 @@
     [],
     [],
     [],
-    ["mythicbotany:abandoned_apothecaries"],
+    [
+      "mythicbotany:abandoned_apothecaries"
+    ],
     [],
     [
       "mythicbotany:metamorphic_forest_stone",
@@ -32,7 +37,9 @@
     ],
     [],
     [],
-    ["mythicbotany:wheat_fields"]
+    [
+      "mythicbotany:wheat_fields"
+    ]
   ],
   "has_precipitation": true,
   "spawn_costs": {},

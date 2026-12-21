@@ -1,5 +1,6 @@
 {
   "itemGroup.mythicbotany": "MythicBotany",
+
   "item.mythicbotany.asgard_rune": "Rune of Asgard",
   "item.mythicbotany.vanaheim_rune": "Rune of Vanaheim",
   "item.mythicbotany.alfheim_rune": "Rune of Alfheim",
@@ -11,6 +12,7 @@
   "item.mythicbotany.helheim_rune": "Rune of Helheim",
   "item.mythicbotany.alfsteel_ingot": "Alfsteel Ingot",
   "item.mythicbotany.alfsteel_nugget": "Alfsteel Nugget",
+  "item.mythicbotany.inactive_alsteel_template": "Outlandish Smithing Template",
   "item.mythicbotany.alfsteel_sword": "Alf Blade",
   "item.mythicbotany.alfsteel_pick": "Alf Shatterer",
   "item.mythicbotany.alfsteel_axe": "Alf Truncator",
@@ -33,6 +35,7 @@
   "item.mythicbotany.dream_cherry": "Dreamcherry",
   "item.mythicbotany.alf_pixie_spawn_egg": "Alfheim Pixie Spawn Egg",
   "item.mythicbotany.raw_elementium": "Raw Elementium",
+
   "block.mythicbotany.mana_infuser": "Mana-Infuser",
   "block.mythicbotany.alfsteel_block": "Block of Alfsteel",
   "block.mythicbotany.alfsteel_pylon": "Alfsteel Pylon",
@@ -55,17 +58,18 @@
   "block.mythicbotany.rune_holder": "Rune Holder",
   "block.mythicbotany.central_rune_holder": "Central Rune Holder",
   "block.mythicbotany.mjoellnir": "Mjöllnir",
-  "item.mythicbotany.mjoellnir.desc": "A hammer of thunder, bound to its wielder.",
   "block.mythicbotany.dreamwood_leaves": "Dreamwood Leaves",
   "block.mythicbotany.elementium_ore": "Elementium Ore",
   "block.mythicbotany.dragonstone_ore": "Dragonstone Ore",
   "block.mythicbotany.gold_ore": "Gold Ore",
   "block.mythicbotany.return_portal": "Alfheim Return Portal",
   "block.mythicbotany.raw_elementium_block": "Block of Raw Elementium",
+
   "item.mythicbotany.alfsteel_helmet.description": "Makes you reach a little bit further.",
   "item.mythicbotany.alfsteel_chestplate.description": "Gives you fairly good knockback resistance.",
   "item.mythicbotany.alfsteel_leggings.description": "Makes you run faster.",
   "item.mythicbotany.alfsteel_boots.description": "Makes you jump higher.",
+
   "block.mythicbotany.exoblaze.description": "Blazing!",
   "block.mythicbotany.wither_aconite.description": "It gobbles nether stars.",
   "block.mythicbotany.aquapanthus.description": "Try it when it's dry.",
@@ -73,6 +77,7 @@
   "block.mythicbotany.raindeletia.description": "Rain is not a pain.",
   "block.mythicbotany.feysythia.description": "A Fairytale of Fey",
   "block.mythicbotany.petrunia.description": "Obtained from a garden in Privet Drive",
+  
   "enchantment.mythicbotany.hammer_mobility": "Hammer Mobility",
   "enchantment.mythicbotany.hammer_mobility.desc": "Increases the attack speed of the hammer.",
   "entity.mythicbotany.mjoellnir": "Mjöllnir",
@@ -82,6 +87,7 @@
   "biome.mythicbotany.dreamwood_forest": "Dreamwood Forest",
   "biome.mythicbotany.golden_fields": "Golden Fields",
   "biome.mythicbotany.alfheim_lakes": "Alfheim Lakes",
+  
   "tooltip.mythicbotany.cost_pools": "%s Mana Pools",
   "tooltip.mythicbotany.reverse_ratio": "%sx Zoom (hover to zoom in)",
   "tooltip.mythicbotany.rune_ritual": "Rune Ritual",
@@ -95,6 +101,8 @@
   "tooltip.mythicbotany.alfsteel_template.upgrade": "Alfsteel Upgrade",
   "tooltip.mythicbotany.alfsteel_template.slot_description": "Add %s",
   "tooltip.mythicbotany.alfsteel_template.slot_base": "terrasteel armor, weapon or tool",
+  
+  
   "message.mythicbotany.mimir_knowledge": "As you drink the water from the well of Mimir you gain knowledge about things you could never imagine in your wildest dreams.",
   "message.mythicbotany.mimir_known": "You've already gained the knowledge from the well of Mimir.",
   "message.mythicbotany.kvasir_knowledge": "As you drink the mead formed from great evil, you feel how you suddenly gain the ability to talk in any language used in the nine worlds.",
@@ -108,6 +116,7 @@
   "message.mythicbotany.mjoellnir_heavy_pick": "The hammer weighs way too much for you to lift it. However, it is told that the gods ate from the golden apples of Idun to gain their power.",
   "message.mythicbotany.mjoellnir_heavy_drop": "You feel how the strength of your arms diminishes. There's no way you can hold that heavy hammer any longer.",
   "message.mythicbotany.alfheim_not_loaded": "Alfheim Dimension has not been loaded. Please try restarting the game / server.",
+
   "advancements.mythicbotany.mythicbotany.root.title": "MythicBotany",
   "advancements.mythicbotany.mythicbotany.root.description": "Dive deeper into the world of magic",
   "advancements.mythicbotany.mythicbotany.all_runes.title": "Master of the Runes",
@@ -125,8 +134,5 @@
   "advancements.mythicbotany.mythicbotany.alfsteel.title": "Confusing Resemblance",
   "advancements.mythicbotany.mythicbotany.alfsteel.description": "Craft some Alfsteel",
   "advancements.mythicbotany.mythicbotany.mending_repair.title": "Mana makes experience",
-  "advancements.mythicbotany.mythicbotany.mending_repair.description": "Repair some mending tools on an Alfsteel Pylon.",
-  "message.mythicbotany.ritual_no_mana": "The ritual is paused: the central rune holder needs mana.",
-  "message.mythicbotany.rune_holder_mana": "Mana: %s / %s",
-  "item.mythicbotany.alfsteel_template": "Alfsteel Upgrade Smithing Template"
+  "advancements.mythicbotany.mythicbotany.mending_repair.description": "Repair some mending tools on an Alfsteel Pylon."
 }

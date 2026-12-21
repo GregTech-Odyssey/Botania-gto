@@ -3,6 +3,11 @@
     "botania:manasteel_boots",
     "botania:manaweave_boots",
     "botania:elementium_boots",
-    "botania:terrasteel_boots"
-  ]
+    "botania:terrasteel_boots",
+    "extrabotany:starry_idol_boots",
+    "extrabotany:pleiades_combat_maid_boots",
+    "extrabotany:shadow_warrior_boots",
+    "extrabotany:goblin_slayer_boots"
+  ],
+  "replace": false
 }

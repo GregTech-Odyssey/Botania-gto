@@ -6,7 +6,11 @@
       "item": "mythicbotany:alfsteel_nugget"
     }
   },
-  "pattern": ["aaa", "aaa", "aaa"],
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
   "result": {
     "item": "mythicbotany:alfsteel_ingot"
   },

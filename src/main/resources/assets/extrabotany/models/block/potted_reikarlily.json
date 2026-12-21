@@ -2,6 +2,5 @@
   "parent": "minecraft:block/flower_pot_cross",
   "textures": {
     "plant": "extrabotany:block/reikarlily"
-  },
-  "render_type": "minecraft:cutout"
+  }
 }

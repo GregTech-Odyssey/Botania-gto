@@ -9,7 +9,11 @@
       "item": "botania:pure_daisy"
     }
   },
-  "pattern": ["PEP", " P ", "   "],
+  "pattern": [
+    "PEP",
+    " P ",
+    "   "
+  ],
   "result": {
     "item": "extrabotany:pure_daisy_pendant"
   },

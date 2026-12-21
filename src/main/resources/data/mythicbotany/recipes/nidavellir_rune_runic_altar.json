@@ -1,0 +1,24 @@
+{
+  "type": "botania:runic_altar",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/copper"
+    },
+    {
+      "item": "botania:rune_earth"
+    },
+    {
+      "item": "botania:rune_winter"
+    },
+    {
+      "item": "botania:rune_sloth"
+    },
+    {
+      "item": "minecraft:iron_block"
+    }
+  ],
+  "mana": 16000,
+  "output": {
+    "item": "mythicbotany:nidavellir_rune"
+  }
+}

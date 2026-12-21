@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="Botania License"
+license="Botania License (with MIT and Apache-2.0 components, see ALTERNATE_LICENSES.txt)"
 issueTrackerURL="https://github.com/GregTech-Odyssey/GregTech-Odyssey/issues"
 logoFile="logo.png"
 
@@ -9,12 +9,12 @@ modId="botania"
 version="${file.jarVersion}"
 displayName="Botania GTO Edition"
 displayURL="https://github.com/GregTech-Odyssey/Botania-gto"
-description="A build of Botania maintained for the GregTech Odyssey modpack, based on the original Botania by Vazkii and contributors."
+description="A unified pure-Forge build of Botania, ExtraBotany: Reburn, and MythicBotany maintained for the GregTech Odyssey modpack."
 authors="Vazkii, wiiv, williewillus, dylan4ever, Hubry, Alwinfy, artemisSystem, Falkory220, Wormbo"
-credits="Azanor, Flaxbeard, Futureazoo, Rorax, Lorc, Adubbz, WTFG33ks, Auric245524, MegaManki, Kain Vinosec, Kihira, mDiyo, Mikeemoo, ChickenBones, PowerCrystals, cpw, quat1024, ToMe25, Eutro and others"
+credits="Azanor, Flaxbeard, Futureazoo, Rorax, Lorc, Adubbz, WTFG33ks, Auric245524, MegaManki, Kain Vinosec, Kihira, mDiyo, Mikeemoo, ChickenBones, PowerCrystals, cpw, quat1024, ToMe25, Eutro, Lounode, ExtraMeteorP, Urranium, Keletu, noeppi_noeppi, MelanX and others"
 
-itemIcon="botania:cosmetic_botanist_emblem" # custom icon for Catalogue's mod list
-configBackground="botania:textures/block/livingrock_bricks.png" # background for Configured's generated config screen
+itemIcon="botania:cosmetic_botanist_emblem"
+configBackground="botania:textures/block/livingrock_bricks.png"
 
 [[dependencies.botania]]
     modId="forge"
@@ -67,17 +67,81 @@ configBackground="botania:textures/block/livingrock_bricks.png" # background for
     mandatory=false
     versionRange="[1.4.5,)"
 
-# The Naughty List:
-# VMinus notoriously breaks custom recipe handling in many mods, including Botania.
 [[dependencies.botania]]
     modId="vminus"
     mandatory=false
     versionRange="(,3.2.0)"
 
-# 复刻内容使用 GregTech Modern 的物品组件与注册器，必须先加载。
-[[dependencies.botania]]
-    modId="gtceu"
+[[mods]]
+modId="extrabotany"
+version="1.9.2"
+displayName="Extra Botany: Reburn GTO Edition"
+displayURL="https://github.com/lounode/ExtraBotany"
+logoFile="assets/extrabotany/textures/logo.png"
+credits="Urranium(Texture), Keletu(Armor Model)"
+authors="Lounode(Author), ExtraMeteorP(Original)"
+description="Extra Botany: Reburn integrated into Botania GTO Edition."
+
+[[dependencies.extrabotany]]
+    modId="forge"
     mandatory=true
-    versionRange="[0,)"
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.extrabotany]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.extrabotany]]
+    modId="botania"
+    mandatory=true
+    versionRange="[457,)"
     ordering="AFTER"
+    side="BOTH"
+
+[[mods]]
+modId="mythicbotany"
+version="1.20.1-4.0.4"
+displayName="MythicBotany GTO Edition"
+displayURL="https://github.com/noeppi-noeppi/MythicBotany"
+authors="noeppi_noeppi, Contributors: MelanX"
+description="MythicBotany integrated into Botania GTO Edition."
+
+[[dependencies.mythicbotany]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.1.3,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.mythicbotany]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.mythicbotany]]
+    modId="botania"
+    mandatory=true
+    versionRange="[457,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.mythicbotany]]
+    modId="patchouli"
+    mandatory=true
+    versionRange="[1.20.1-83,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.mythicbotany]]
+    modId="curios"
+    mandatory=true
+    versionRange="[1.20.1-5.4.2,)"
+    ordering="NONE"
     side="BOTH"

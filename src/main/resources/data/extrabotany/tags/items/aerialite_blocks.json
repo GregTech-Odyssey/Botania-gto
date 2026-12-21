@@ -1,4 +1,6 @@
 {
   "replace": false,
-  "values": ["extrabotany:aerialite_block"]
+  "values": [
+    "extrabotany:aerialite_block"
+  ]
 }

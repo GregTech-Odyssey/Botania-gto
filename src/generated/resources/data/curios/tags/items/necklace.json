@@ -5,6 +5,8 @@
     "botania:ice_pendant",
     "botania:lava_pendant",
     "botania:super_cloud_pendant",
-    "botania:super_lava_pendant"
-  ]
+    "botania:super_lava_pendant",
+    "extrabotany:pure_daisy_pendant"
+  ],
+  "replace": false
 }

@@ -1,0 +1,32 @@
+{
+  "values": [
+    "botania:dandelifeon",
+    "botania:endoflame",
+    "botania:entropinnyum",
+    "botania:gourmaryllis",
+    "botania:hydroangeas",
+    "botania:kekimurus",
+    "botania:munchdew",
+    "botania:narslimmus",
+    "botania:rafflowsia",
+    "botania:rosa_arcana",
+    "botania:shulk_me_not",
+    "botania:spectrolus",
+    "botania:thermalily",
+    "extrabotany:reikarlily",
+    "extrabotany:bellflower",
+    "extrabotany:stonesia",
+    "extrabotany:edelweiss",
+    "extrabotany:resoncund",
+    "extrabotany:sunshine_lily",
+    "extrabotany:moonlight_lily",
+    "extrabotany:twinstar",
+    "extrabotany:omniviolet",
+    "extrabotany:tinkle",
+    "extrabotany:blood_enchantress",
+    "mythicbotany:feysythia",
+    "mythicbotany:raindeletia",
+    "mythicbotany:wither_aconite"
+  ],
+  "replace": false
+}

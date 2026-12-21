@@ -9,7 +9,11 @@
       "item": "botania:dreamwood_twig"
     }
   },
-  "pattern": ["HHH", "HHH", " S "],
+  "pattern": [
+    "HHH",
+    "HHH",
+    " S "
+  ],
   "result": {
     "item": "extrabotany:elementium_hammer"
   },

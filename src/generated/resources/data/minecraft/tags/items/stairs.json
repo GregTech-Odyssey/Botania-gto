@@ -50,6 +50,11 @@
     "botania:stripped_livingwood_stairs",
     "botania:sunny_quartz_stairs",
     "botania:white_pavement_stairs",
-    "botania:yellow_pavement_stairs"
-  ]
+    "botania:yellow_pavement_stairs",
+    "extrabotany:elementium_quartz_stairs",
+    "extrabotany:gaia_quartz_stairs",
+    "extrabotany:smooth_elementium_quartz_stairs",
+    "extrabotany:smooth_gaia_quartz_stairs"
+  ],
+  "replace": false
 }

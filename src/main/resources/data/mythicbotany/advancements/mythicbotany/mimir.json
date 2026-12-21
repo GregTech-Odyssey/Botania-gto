@@ -1,0 +1,36 @@
+{
+  "parent": "mythicbotany:mythicbotany/root",
+  "criteria": {
+    "consume_item": {
+      "conditions": {
+        "item": {
+          "items": [
+            "mythicbotany:gjallar_horn_full"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.mythicbotany.mythicbotany.mimir.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "mythicbotany:gjallar_horn_full"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.mythicbotany.mythicbotany.mimir.title"
+    }
+  },
+  "requirements": [
+    [
+      "consume_item"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

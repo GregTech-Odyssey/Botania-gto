@@ -9,7 +9,11 @@
       "item": "botania:manaweave_cloth"
     }
   },
-  "pattern": ["WWW", "WAW", "WWW"],
+  "pattern": [
+    "WWW",
+    "WAW",
+    "WWW"
+  ],
   "result": {
     "item": "extrabotany:starry_idol_skirt"
   },

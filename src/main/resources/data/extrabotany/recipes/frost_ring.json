@@ -9,7 +9,11 @@
       "tag": "botania:manasteel_ingots"
     }
   },
-  "pattern": ["IM ", "M M", " M "],
+  "pattern": [
+    "IM ",
+    "M M",
+    " M "
+  ],
   "result": {
     "item": "extrabotany:frost_ring"
   },

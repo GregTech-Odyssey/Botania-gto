@@ -3,6 +3,11 @@
     "botania:manasteel_leggings",
     "botania:manaweave_leggings",
     "botania:elementium_leggings",
-    "botania:terrasteel_leggings"
-  ]
+    "botania:terrasteel_leggings",
+    "extrabotany:starry_idol_skirt",
+    "extrabotany:pleiades_combat_maid_skirt",
+    "extrabotany:shadow_warrior_leggings",
+    "extrabotany:goblin_slayer_leggings"
+  ],
+  "replace": false
 }
