@@ -8,9 +8,8 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
-
-import vazkii.botania.extrabotany.api.block.PassiveFlower;
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
+import vazkii.botania.extrabotany.api.block.PassiveFlower;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
 public class SunshineLilyBlockEntity extends GeneratingFlowerBlockEntity implements PassiveFlower {

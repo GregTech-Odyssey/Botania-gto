@@ -13,9 +13,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import vazkii.botania.common.crafting.recipe.NoOpRecipeSerializer;
-import vazkii.botania.common.item.WandOfTheForestItem;
-
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.common.item.WandOfTheForestItem;
 
 public class WandOfTheForestExtendRecipe extends CustomRecipe {
 	public static final NoOpRecipeSerializer<WandOfTheForestExtendRecipe> SERIALIZER = new NoOpRecipeSerializer<>(WandOfTheForestExtendRecipe::new);

@@ -22,6 +22,7 @@ import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.item.MythicBotanyItems;
 
 import javax.annotation.Nullable;
+
 import java.util.Map;
 
 public final class RuneRitualMatcher {

@@ -53,6 +53,7 @@ import vazkii.botania.api.item.WireframeCoordinateListProvider;
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.client.gui.ItemsRemainingRenderHandler;
 import vazkii.botania.common.CollectingNeighborUpdaterAccess;
+import vazkii.botania.common.helper.BlockScan;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.helper.PlayerHelper;
 import vazkii.botania.common.item.StoneOfTemperanceItem;
@@ -206,36 +207,14 @@ public class ShiftingCrustRodItem extends Item implements WireframeCoordinateLis
 		int yRange = getRange(stack, axis, Direction.Axis.Y);
 		int zRange = getRange(stack, axis, Direction.Axis.Z);
 
-		// Iterate in all 3 dimensions through our possible positions.
-		for (int offsetX = -xRange; offsetX <= xRange; offsetX++) {
-			for (int offsetY = -yRange; offsetY <= yRange; offsetY++) {
-				for (int offsetZ = -zRange; offsetZ <= zRange; offsetZ++) {
-					BlockPos pos_ = pos.offset(offsetX, offsetY, offsetZ);
-
-					BlockState currentState = world.getBlockState(pos_);
-
-					// If this block is not our target, ignore it, as we don't need
-					// to consider replacing it
-					if (!currentState.is(toReplace)) {
-						continue;
-					}
-
-					// If this block is already the block we're swapping to,
-					// we don't need to swap again
-					if (currentState.getBlock().asItem() == toPlace) {
-						continue;
-					}
-
-					// Check to see if the block is visible on any side:
-					for (Direction dir : Direction.values()) {
-						BlockPos adjPos = pos_.relative(dir);
-						BlockState adjState = world.getBlockState(adjPos);
-
-						if (!Block.isFaceFull(adjState.getBlockSupportShape(world, pos), dir.getOpposite())) {
-							coordsList.add(pos_);
-							break;
-						}
-					}
+		for (BlockPos candidate : BlockScan.xyz(world, pos, xRange, yRange, zRange,
+				state -> state.is(toReplace) && state.getBlock().asItem() != toPlace)) {
+			// Check to see if the block is visible on any side:
+			for (Direction dir : Direction.values()) {
+				BlockState adjState = world.getBlockState(candidate.relative(dir));
+				if (!Block.isFaceFull(adjState.getBlockSupportShape(world, pos), dir.getOpposite())) {
+					coordsList.add(candidate);
+					break;
 				}
 			}
 		}

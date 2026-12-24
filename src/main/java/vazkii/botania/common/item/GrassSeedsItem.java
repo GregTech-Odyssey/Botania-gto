@@ -10,7 +10,9 @@ package vazkii.botania.common.item;
 
 import com.google.common.collect.ImmutableMap;
 import com.suried.gtoutils.schedule.Cadence;
-import com.suried.gtoutils.schedule.Schedulers;
+import com.suried.gtoutils.schedule.SchedulerRegistry;
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -113,7 +115,7 @@ public class GrassSeedsItem extends Item implements FloatingFlowerVariant {
 	 */
 	private static BlockSwapper addBlockSwapper(Level world, BlockPos pos, IslandType type) {
 		BlockSwapper swapper = new BlockSwapper(world, pos, stateForType(type));
-		Schedulers.of(world).repeat(Cadence.EVERY_TICK, swapper, BlockSwapper::tick, BlockSwapper::isDone);
+		SchedulerRegistry.of(world).repeat(Cadence.EVERY_TICK, swapper, BlockSwapper::tick, BlockSwapper::isDone);
 		return swapper;
 	}
 
@@ -193,12 +195,8 @@ public class GrassSeedsItem extends Item implements FloatingFlowerVariant {
 		public boolean tick() {
 			if (++ticksExisted % 20 == 0) {
 				var tickPositions = new ArrayList<BlockPos>();
-				for (BlockPos pos : BlockPos.betweenClosed(startCoords.offset(-RANGE, -RANGE, -RANGE),
-						startCoords.offset(RANGE, RANGE, RANGE))) {
-					if (world.getBlockState(pos) == stateToSet && canPropagate(pos)) {
-						tickPositions.add(pos.immutable());
-					}
-				}
+				LevelSectionScanner.inRange(world, startCoords, BlockRange.box(RANGE), state -> state == stateToSet,
+						(state, pos) -> canPropagate(pos), Integer.MAX_VALUE, tickPositions);
 				tickPositions.forEach(this::tickBlock);
 			}
 
@@ -220,17 +218,9 @@ public class GrassSeedsItem extends Item implements FloatingFlowerVariant {
 			List<BlockPos> validCoords = new ArrayList<>();
 
 			// Go around this block and aggregate valid blocks.
-			for (BlockPos targetPos : BlockPos.betweenClosed(pos.offset(-TICK_RANGE_HORIZONTAL, -TICK_RANGE_VERTICAL, -TICK_RANGE_HORIZONTAL),
-					pos.offset(TICK_RANGE_HORIZONTAL, TICK_RANGE_VERTICAL, TICK_RANGE_HORIZONTAL))) {
-				// Skip the current block, and any blocks that are already converted
-				if (targetPos.equals(pos) || world.getBlockState(targetPos) == stateToSet) {
-					continue;
-				}
-
-				if (isValidSwapPosition(targetPos)) {
-					validCoords.add(targetPos.immutable());
-				}
-			}
+			LevelSectionScanner.inRange(world, pos, BlockRange.box(TICK_RANGE_HORIZONTAL, TICK_RANGE_VERTICAL, TICK_RANGE_HORIZONTAL),
+					state -> state != stateToSet && state.is(BotaniaTags.Blocks.PASTURE_SEED_REPLACEABLE),
+					(state, targetPos) -> !targetPos.equals(pos) && canBeGrass(targetPos, state), Integer.MAX_VALUE, validCoords);
 
 			// If we can make changes, and have at least 1 block to swap,
 			// then swap a random block from the valid blocks we could swap.
@@ -239,19 +229,6 @@ public class GrassSeedsItem extends Item implements FloatingFlowerVariant {
 
 				world.setBlockAndUpdate(toSwap, stateToSet);
 			}
-		}
-
-		/**
-		 * Determines if a given position is a valid location to spread to, which
-		 * means that the block must be either dirt or grass (with meta 0),
-		 * and have a block above it which does not block grass growth.
-		 * 
-		 * @param pos The position to check.
-		 * @return True if the position is valid to swap, false otherwise.
-		 */
-		public boolean isValidSwapPosition(BlockPos pos) {
-			BlockState state = world.getBlockState(pos);
-			return state.is(BotaniaTags.Blocks.PASTURE_SEED_REPLACEABLE) && canBeGrass(pos, state);
 		}
 
 		// [VanillaCopy] net.minecraft.world.level.block.SpreadingSnowyDirtBlock#canBeGrass

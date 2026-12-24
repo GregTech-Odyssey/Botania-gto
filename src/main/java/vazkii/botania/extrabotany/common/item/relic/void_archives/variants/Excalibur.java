@@ -7,20 +7,19 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-
-import vazkii.botania.common.entity.ManaBurstEntity;
-
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
-import vazkii.botania.common.item.ExtraBotanyItems;
-import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
+import net.minecraftforge.fml.common.Mod;
+
+import vazkii.botania.common.entity.ManaBurstEntity;
 import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
+import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
 import vazkii.botania.extrabotany.common.util.AttributeUtil;
-import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketVoidArchives;
 import vazkii.botania.extrabotany.forge.network.ForgePacketHandler;
+import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketVoidArchives;
 
 @Mod.EventBusSubscriber(modid = "extrabotany")
 public class Excalibur implements VoidArchivesVariant {

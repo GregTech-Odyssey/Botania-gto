@@ -13,9 +13,8 @@ import net.minecraft.world.item.Tier;
 import org.jetbrains.annotations.NotNull;
 
 import vazkii.botania.common.handler.PixieHandler;
-import vazkii.botania.common.lib.BotaniaTags;
-
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.common.lib.BotaniaTags;
 
 public class ElementiumHammerItem extends ManasteelHammerItem {
 

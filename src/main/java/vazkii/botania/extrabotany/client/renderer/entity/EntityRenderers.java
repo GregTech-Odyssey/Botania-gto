@@ -9,11 +9,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
+import vazkii.botania.common.block.block_entity.ExtraBotanyBlockEntities;
+import vazkii.botania.common.entity.ExtraBotanyEntityType;
 import vazkii.botania.extrabotany.client.renderer.blockentity.ManaChargerRenderer;
 import vazkii.botania.extrabotany.client.renderer.blockentity.PedestalRenderer;
 import vazkii.botania.extrabotany.client.renderer.blockentity.PowerFrameRenderer;
-import vazkii.botania.common.block.block_entity.ExtraBotanyBlockEntities;
-import vazkii.botania.common.entity.ExtraBotanyEntityType;
 
 public final class EntityRenderers {
 	public interface EntityRendererConsumer {

@@ -14,7 +14,6 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.botania.common.helper.VecHelper;
-
 import vazkii.botania.extrabotany.api.item.CoreOfTheVoidVariant;
 
 import java.util.Map;

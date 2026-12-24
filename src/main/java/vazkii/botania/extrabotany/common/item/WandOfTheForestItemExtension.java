@@ -1,11 +1,11 @@
 package vazkii.botania.extrabotany.common.item;
-import vazkii.botania.common.item.*;
 
 import net.minecraft.core.GlobalPos;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.botania.common.helper.ItemNBTHelper;
+import vazkii.botania.common.item.*;
 
 import java.util.Optional;
 

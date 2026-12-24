@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.item;
-import vazkii.botania.common.item.*;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -20,11 +19,11 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import org.jetbrains.annotations.Nullable;
 
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.helper.ItemNBTHelper;
-
+import vazkii.botania.common.item.*;
 import vazkii.botania.extrabotany.api.item.RewardBag;
 import vazkii.botania.extrabotany.client.LootDataPoolClient;
-import vazkii.botania.common.handler.ExtraBotanySounds;
 
 import java.util.List;
 

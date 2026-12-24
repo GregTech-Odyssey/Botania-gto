@@ -1,5 +1,7 @@
 package vazkii.botania.common.block.flower.functional;
 
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
@@ -19,12 +21,11 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
-import vazkii.botania.common.item.equipment.tool.ToolCommons;
-import vazkii.botania.xplat.BotaniaConfig;
-
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
+import vazkii.botania.common.item.equipment.tool.ToolCommons;
 import vazkii.botania.extrabotany.common.util.PlayerUtil;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
+import vazkii.botania.xplat.BotaniaConfig;
 
 import java.util.*;
 
@@ -90,12 +91,12 @@ public class WoodieniaBlockEntity extends FunctionalFlowerBlockEntity {
 		Random rng = new Random();
 		BlockPos pos = getEffectivePos();
 
-		for (BlockPos pos_ : BlockPos.betweenClosed(pos.offset(-getRange().getX(), 0, -getRange().getZ()),
-				pos.offset(getRange().getX(), getRange().getY(), getRange().getZ()))) {
-			BlockState state = getLevel().getBlockState(pos_);
-			if (state.is(BlockTags.LOGS)) {
-				coordsMap.put(pos_.immutable(), 2.0f * rng.nextFloat());
-			}
+		Vec3i range = getRange();
+		List<BlockPos> candidates = new ArrayList<>();
+		LevelSectionScanner.betweenClosed(getLevel(), pos.offset(-range.getX(), 0, -range.getZ()), pos.offset(range),
+				state -> state.is(BlockTags.LOGS), Integer.MAX_VALUE, candidates);
+		for (BlockPos candidate : candidates) {
+			coordsMap.put(candidate, 2.0f * rng.nextFloat());
 		}
 
 		if (coordsMap.isEmpty()) {

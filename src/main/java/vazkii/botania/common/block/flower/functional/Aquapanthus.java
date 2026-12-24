@@ -25,6 +25,7 @@ import vazkii.botania.api.block.PetalApothecary;
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.client.fx.WispParticleData;
+import vazkii.botania.common.helper.BlockScan;
 import vazkii.botania.common.proxy.Proxy;
 
 import java.util.Set;
@@ -100,20 +101,14 @@ public class Aquapanthus extends FunctionalFlowerBlockEntity {
 				}
 				tickToNextCheck = MAX_TICK_TO_NEXT_CHECK;
 
-				BlockPos basePos = getEffectivePos().immutable();
-				outer:
-				for (int xd = -3; xd <= 3; xd++) {
-					for (int zd = -3; zd <= 3; zd++) {
-						BlockPos pos = basePos.offset(xd, 0, zd);
-						BlockState state = level.getBlockState(pos);
-						BlockEntity te = level.getBlockEntity(pos);
-						if (canFill(state, te)) {
-							currentlyFilling = pos;
-							fillingSince = 0;
-							setChanged();
-							sync();
-							break outer;
-						}
+				for (BlockPos pos : BlockScan.xyz(level, getEffectivePos(), 3, 0, 3,
+						state -> state.hasBlockEntity() || state.is(Blocks.CAULDRON) || state.is(Blocks.WATER_CAULDRON))) {
+					if (canFill(level.getBlockState(pos), level.getBlockEntity(pos))) {
+						currentlyFilling = pos;
+						fillingSince = 0;
+						setChanged();
+						sync();
+						break;
 					}
 				}
 			}

@@ -6,12 +6,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 import vazkii.botania.client.patchouli.PatchouliUtils;
+import vazkii.botania.common.crafting.ExtraBotanyRecipeTypes;
+import vazkii.botania.extrabotany.api.recipe.PedestalRecipe;
 import vazkii.patchouli.api.IComponentProcessor;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.api.IVariableProvider;
-
-import vazkii.botania.extrabotany.api.recipe.PedestalRecipe;
-import vazkii.botania.common.crafting.ExtraBotanyRecipeTypes;
 
 import java.util.List;
 

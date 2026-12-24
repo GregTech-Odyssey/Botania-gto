@@ -14,7 +14,6 @@ import vazkii.botania.api.internal.ManaBurst;
 import vazkii.botania.common.entity.ManaBurstEntity;
 import vazkii.botania.common.helper.VecHelper;
 import vazkii.botania.common.item.lens.Lens;
-
 import vazkii.botania.extrabotany.common.ExtraBotanyDamageTypes;
 import vazkii.botania.extrabotany.common.item.material.ItemTiers;
 

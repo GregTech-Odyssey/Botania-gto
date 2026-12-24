@@ -1,7 +1,6 @@
 package vazkii.botania.extrabotany.common.entity.gaia.behavior;
 
 import vazkii.botania.common.handler.BotaniaSounds;
-
 import vazkii.botania.extrabotany.common.entity.SkullMissileEntity;
 import vazkii.botania.extrabotany.common.entity.gaia.Gaia;
 

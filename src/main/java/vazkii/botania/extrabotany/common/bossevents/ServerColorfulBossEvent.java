@@ -9,8 +9,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 
-import vazkii.botania.extrabotany.network.clientbound.ColorfulBossEventPacket;
 import vazkii.botania.extrabotany.forge.network.ForgePacketHandler;
+import vazkii.botania.extrabotany.network.clientbound.ColorfulBossEventPacket;
 
 import java.util.Set;
 import java.util.function.Function;

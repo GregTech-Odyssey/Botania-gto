@@ -217,16 +217,14 @@ public final class ModRegistrar {
 	}
 
 	public <T> void bridge(ResourceKey<Registry<T>> key, Consumer<BiConsumer<T, ResourceLocation>> source) {
-		bridges.computeIfAbsent(key, k -> new ArrayList<>()).add(event ->
-				source.accept((value, rl) -> event.register(key, rl, () -> value)));
+		bridges.computeIfAbsent(key, k -> new ArrayList<>()).add(event -> source.accept((value, rl) -> event.register(key, rl, () -> value)));
 	}
 
 	public void bridgeItems(Consumer<BiConsumer<Item, ResourceLocation>> source) {
-		bridges.computeIfAbsent(Registries.ITEM, k -> new ArrayList<>()).add(event ->
-				source.accept((item, rl) -> {
-					addCreativeTabItem(item);
-					event.register(Registries.ITEM, rl, () -> item);
-				}));
+		bridges.computeIfAbsent(Registries.ITEM, k -> new ArrayList<>()).add(event -> source.accept((item, rl) -> {
+			addCreativeTabItem(item);
+			event.register(Registries.ITEM, rl, () -> item);
+		}));
 	}
 
 	public void onRegistry(ResourceKey<?> key, Runnable hook) {

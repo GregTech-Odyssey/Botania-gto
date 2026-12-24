@@ -9,7 +9,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 
 import vazkii.botania.client.integration.emi.BlendTextureWidget;
-
 import vazkii.botania.extrabotany.api.recipe.PedestalRecipe;
 import vazkii.botania.extrabotany.client.integration.emi.EmiExtrabotanyPlugin;
 import vazkii.botania.extrabotany.client.integration.emi.ExtrabotanyEmiRecipe;

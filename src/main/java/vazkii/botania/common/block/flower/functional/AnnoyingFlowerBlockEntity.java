@@ -1,5 +1,7 @@
 package vazkii.botania.common.block.flower.functional;
 
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
@@ -29,17 +31,17 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
+import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.common.helper.DelayHelper;
 import vazkii.botania.common.helper.EntityHelper;
 import vazkii.botania.common.helper.PlayerHelper;
-
 import vazkii.botania.extrabotany.api.block.Pedestal;
-import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.extrabotany.common.lib.ExtraBotanyTags;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
 import vazkii.botania.extrabotany.common.util.SoundEventUtil;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;
@@ -183,16 +185,16 @@ public class AnnoyingFlowerBlockEntity extends FunctionalFlowerBlockEntity {
 			cachedPedestalPos = null;
 		}
 
-		for (BlockPos pos_ : BlockPos.betweenClosed(pos.offset(-RANGE, 0, -RANGE),
-				pos.offset(RANGE, RANGE, RANGE))) {
-			BlockEntity tile = getLevel().getBlockEntity(pos_);
-			if (tile instanceof Pedestal pedestal && pedestal.getItem().is(Items.WATER_BUCKET)) {
-				cachedPedestalPos = pos_.immutable();
-				return true;
-			}
+		List<BlockPos> matches = new ArrayList<>(1);
+		LevelSectionScanner.betweenClosed(getLevel(), pos.offset(-RANGE, 0, -RANGE), pos.offset(RANGE, RANGE, RANGE),
+				BlockState::hasBlockEntity, (state, candidate) -> getLevel().getBlockEntity(candidate) instanceof Pedestal pedestal
+						&& pedestal.getItem().is(Items.WATER_BUCKET),
+				1, matches);
+		if (matches.isEmpty()) {
+			return false;
 		}
-
-		return false;
+		cachedPedestalPos = matches.get(0);
+		return true;
 	}
 
 	public double getFoodBoostCooldownMultiplier() {

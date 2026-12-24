@@ -20,10 +20,9 @@ import net.minecraft.world.phys.HitResult;
 import vazkii.botania.api.item.SequentialBreaker;
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.annotations.SoftImplement;
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.item.equipment.tool.ToolCommons;
-
-import vazkii.botania.common.handler.ExtraBotanySounds;
 
 import java.util.function.Predicate;
 

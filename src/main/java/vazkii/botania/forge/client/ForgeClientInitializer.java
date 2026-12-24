@@ -62,7 +62,6 @@ import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.item.equipment.bauble.RingOfDexterousMotionItem;
 import vazkii.botania.common.registry.BotaniaRegistrars;
 import vazkii.botania.common.registry.FlowerEntry;
-import vazkii.botania.common.registry.FlowerSpec;
 import vazkii.botania.forge.CapabilityUtil;
 import vazkii.botania.xplat.ClientXplatAbstractions;
 import vazkii.botania.xplat.XplatAbstractions;

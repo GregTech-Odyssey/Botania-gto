@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import vazkii.botania.common.lib.BotaniaTags;
-
 import vazkii.botania.extrabotany.common.entity.gaia.Gaia;
 
 import java.util.Arrays;

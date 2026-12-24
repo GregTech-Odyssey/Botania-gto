@@ -3,9 +3,8 @@ package vazkii.botania.extrabotany.common.proxy;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
 
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.client.core.proxy.ClientProxy;
+import vazkii.botania.xplat.XplatAbstractions;
 
 public interface Proxy extends vazkii.botania.common.proxy.Proxy {
 	Proxy INSTANCE = make();

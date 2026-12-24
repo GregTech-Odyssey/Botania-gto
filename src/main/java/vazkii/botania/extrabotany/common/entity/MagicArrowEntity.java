@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.entity;
-import vazkii.botania.common.entity.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -7,6 +6,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
+import vazkii.botania.common.entity.*;
 import vazkii.botania.common.entity.ManaBurstEntity;
 
 public class MagicArrowEntity extends ManaBurstEntity {

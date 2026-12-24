@@ -8,6 +8,9 @@
  */
 package vazkii.botania.common.entity;
 
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -26,7 +29,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -126,16 +128,8 @@ public class EnderAirBottleEntity extends ThrowableProjectile implements ItemSup
 
 	private List<BlockPos> getCoordsToPut(BlockPos pos) {
 		List<BlockPos> possibleCoords = new ArrayList<>();
-		int range = 4;
-		int rangeY = 4;
-
-		for (BlockPos bPos : BlockPos.betweenClosed(pos.offset(-range, -rangeY, -range),
-				pos.offset(range, rangeY, range))) {
-			BlockState state = level().getBlockState(bPos);
-			if (state.is(BotaniaTags.Blocks.ENDER_AIR_CONVERTABLE)) {
-				possibleCoords.add(bPos.immutable());
-			}
-		}
+		LevelSectionScanner.inRange(level(), pos, BlockRange.box(4), state -> state.is(BotaniaTags.Blocks.ENDER_AIR_CONVERTABLE),
+				Integer.MAX_VALUE, possibleCoords);
 
 		Collections.shuffle(possibleCoords);
 

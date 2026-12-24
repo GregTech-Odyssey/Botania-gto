@@ -10,11 +10,8 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
-import vazkii.botania.extrabotany.network.ExtrabotanyPacket;
-
-import vazkii.botania.network.TriConsumer;
-
 import vazkii.botania.extrabotany.client.gui.HUD;
+import vazkii.botania.extrabotany.network.ExtrabotanyPacket;
 import vazkii.botania.extrabotany.network.clientbound.ColorfulBossEventPacket;
 import vazkii.botania.extrabotany.network.clientbound.GaiaBossEventPacket;
 import vazkii.botania.extrabotany.network.clientbound.ManaReaderPacket;
@@ -22,6 +19,7 @@ import vazkii.botania.extrabotany.network.clientbound.SpawnGaiaPacket;
 import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketExcalibur;
 import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketJingwei;
 import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketVoidArchives;
+import vazkii.botania.network.TriConsumer;
 
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;

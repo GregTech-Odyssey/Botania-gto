@@ -10,11 +10,10 @@ import org.jetbrains.annotations.NotNull;
 import vazkii.botania.api.BotaniaAPI;
 import vazkii.botania.api.brew.Brew;
 import vazkii.botania.common.brew.BotaniaBrews;
-import vazkii.botania.common.helper.ItemNBTHelper;
-import vazkii.botania.common.item.brew.BaseBrewItem;
-
 import vazkii.botania.common.brew.ExtraBotanyBrews;
+import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.common.item.brew.BaseBrewItem;
 
 import java.util.function.Supplier;
 

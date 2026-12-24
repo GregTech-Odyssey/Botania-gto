@@ -5,7 +5,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 import vazkii.botania.api.mana.PoolOverlayProvider;
-
 import vazkii.botania.common.block.BotaniaBlock;
 
 import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;

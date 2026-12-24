@@ -13,10 +13,9 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.phys.Vec3;
 
+import vazkii.botania.common.entity.ExtraBotanyMemoryType;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.helper.MathHelper;
-
-import vazkii.botania.common.entity.ExtraBotanyMemoryType;
 import vazkii.botania.extrabotany.common.entity.gaia.Gaia;
 
 public class GaiaTeleport<E extends Gaia> extends Behavior<E> {

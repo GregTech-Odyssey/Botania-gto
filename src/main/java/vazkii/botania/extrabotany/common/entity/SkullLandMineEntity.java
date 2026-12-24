@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.entity;
-import vazkii.botania.common.entity.*;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -12,8 +11,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
 import vazkii.botania.client.fx.WispParticleData;
+import vazkii.botania.common.entity.*;
 import vazkii.botania.common.proxy.Proxy;
-
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
 import java.util.List;

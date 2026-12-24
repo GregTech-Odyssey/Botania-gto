@@ -7,7 +7,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import vazkii.botania.common.helper.PlayerHelper;
-
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
 
 import java.util.Locale;

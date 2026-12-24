@@ -11,7 +11,6 @@ import vazkii.botania.api.brew.Brew;
 import vazkii.botania.common.brew.BotaniaBrews;
 import vazkii.botania.common.crafting.recipe.NoOpRecipeSerializer;
 import vazkii.botania.common.item.lens.LensItem;
-
 import vazkii.botania.extrabotany.common.brew.BrewUtil;
 import vazkii.botania.extrabotany.common.item.brew.ManaCocktailItem;
 import vazkii.botania.extrabotany.common.item.lens.PotionLens;

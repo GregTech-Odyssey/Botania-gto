@@ -1,6 +1,5 @@
 package vazkii.botania.mythicbotany.alfheim.content;
 
-import vazkii.botania.mythicbotany.register.tags.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -13,53 +12,54 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
+import vazkii.botania.mythicbotany.register.tags.ModBlockTags;
+
 import javax.annotation.Nonnull;
 
 public class BlockAlfheimLeaves extends LeavesBlock {
 
-    public BlockAlfheimLeaves() {
-        super(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn((a, b, c, d) -> false).isSuffocating((a, b, c) -> false).isViewBlocking((a, b, c) -> false));
-    }
+	public BlockAlfheimLeaves() {
+		super(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn((a, b, c, d) -> false).isSuffocating((a, b, c) -> false).isViewBlocking((a, b, c) -> false));
+	}
 
+	@Nonnull
+	@Override
+	public BlockState updateShape(@Nonnull BlockState state, @Nonnull Direction facing, @Nonnull BlockState facingState, @Nonnull LevelAccessor level, @Nonnull BlockPos currentPos, @Nonnull BlockPos facingPos) {
+		int distance = this.getDistanceAt(facingState) + 1;
+		if (distance != 1 || state.getValue(DISTANCE) != distance) {
+			level.scheduleTick(currentPos, this, 1);
+		}
+		return state;
+	}
 
-    @Nonnull
-    @Override
-    public BlockState updateShape(@Nonnull BlockState state, @Nonnull Direction facing, @Nonnull BlockState facingState, @Nonnull LevelAccessor level, @Nonnull BlockPos currentPos, @Nonnull BlockPos facingPos) {
-        int distance = this.getDistanceAt(facingState) + 1;
-        if (distance != 1 || state.getValue(DISTANCE) != distance) {
-            level.scheduleTick(currentPos, this, 1);
-        }
-        return state;
-    }
+	@Override
+	public void tick(@Nonnull BlockState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos, @Nonnull RandomSource random) {
+		level.setBlock(pos, this.updateDistance(state, level, pos), 3);
+	}
 
-    @Override
-    public void tick(@Nonnull BlockState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos, @Nonnull RandomSource random) {
-        level.setBlock(pos, this.updateDistance(state, level, pos), 3);
-    }
+	@Override
+	public BlockState getStateForPlacement(@Nonnull BlockPlaceContext context) {
+		return this.updateDistance(this.defaultBlockState().setValue(PERSISTENT, true), context.getLevel(), context.getClickedPos());
+	}
 
-    @Override
-    public BlockState getStateForPlacement(@Nonnull BlockPlaceContext context) {
-        return this.updateDistance(this.defaultBlockState().setValue(PERSISTENT, true), context.getLevel(), context.getClickedPos());
-    }
+	protected int getDistanceAt(BlockState neighbor) {
+		if (neighbor.is(ModBlockTags.ALFHEIM_LOGS)) {
+			return 0;
+		} else {
+			return neighbor.getBlock() instanceof LeavesBlock ? neighbor.getValue(DISTANCE) : 7;
+		}
+	}
 
-    protected int getDistanceAt(BlockState neighbor) {
-        if (neighbor.is(ModBlockTags.ALFHEIM_LOGS)) {
-            return 0;
-        } else {
-            return neighbor.getBlock() instanceof LeavesBlock ? neighbor.getValue(DISTANCE) : 7;
-        }
-    }
-
-    protected BlockState updateDistance(BlockState state, LevelAccessor level, BlockPos pos) {
-        int distance = 7;
-        BlockPos.MutableBlockPos mpos = new BlockPos.MutableBlockPos();
-        for (Direction dir : Direction.values()) {
-            mpos.setWithOffset(pos, dir);
-            distance = Math.min(distance, this.getDistanceAt(level.getBlockState(mpos)) + 1);
-            if (distance == 1) {
-                break;
-            }
-        }
-        return state.setValue(DISTANCE, distance);
-    }
+	protected BlockState updateDistance(BlockState state, LevelAccessor level, BlockPos pos) {
+		int distance = 7;
+		BlockPos.MutableBlockPos mpos = new BlockPos.MutableBlockPos();
+		for (Direction dir : Direction.values()) {
+			mpos.setWithOffset(pos, dir);
+			distance = Math.min(distance, this.getDistanceAt(level.getBlockState(mpos)) + 1);
+			if (distance == 1) {
+				break;
+			}
+		}
+		return state.setValue(DISTANCE, distance);
+	}
 }

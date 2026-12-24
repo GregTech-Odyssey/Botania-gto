@@ -101,6 +101,10 @@ public final class CapabilityUtil {
 		}
 	}
 
+	public static boolean mayProvide(Capability<?> capability, BlockState state) {
+		return state.hasBlockEntity() || BLOCK_LOOKASIDE.getOrDefault(capability, Collections.emptyMap()).containsKey(state.getBlock());
+	}
+
 	// todo this might need to be exposed in the API
 	@Nullable
 	public static <T> T findCapability(Capability<T> capability, Level level, BlockPos pos, BlockState state, @Nullable BlockEntity be) {

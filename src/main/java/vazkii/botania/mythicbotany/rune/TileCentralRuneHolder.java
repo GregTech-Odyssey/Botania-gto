@@ -36,6 +36,7 @@ import vazkii.botania.common.proxy.Proxy;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+
 import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -208,8 +209,7 @@ public class TileCentralRuneHolder extends TileRuneHolder {
 				.map(e -> MutableTriple.of(e, e.getItem(), e.getItem().getCount()))
 				.filter(t -> !t.getMiddle().isEmpty()).toList();
 		List<ItemStack> consumedStacks = new ArrayList<>();
-		ingredientLoop:
-		for (Ingredient ingr : recipe.getInputs()) {
+		ingredientLoop: for (Ingredient ingr : recipe.getInputs()) {
 			for (MutableTriple<ItemEntity, ItemStack, Integer> triple : stacks) {
 				if (triple.getRight() > 0 && ingr.test(triple.getMiddle())) {
 					ItemStack copy = triple.getMiddle().copy();

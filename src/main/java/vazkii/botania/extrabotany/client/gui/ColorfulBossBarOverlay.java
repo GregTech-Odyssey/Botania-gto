@@ -16,7 +16,6 @@ import net.minecraft.world.item.Items;
 import vazkii.botania.client.core.helper.CoreShaders;
 import vazkii.botania.client.core.helper.RenderHelper;
 import vazkii.botania.client.lib.ResourcesLib;
-
 import vazkii.botania.extrabotany.common.bossevents.GaiaBossEvent;
 import vazkii.botania.extrabotany.network.clientbound.ColorfulBossEventPacket;
 import vazkii.botania.extrabotany.network.clientbound.GaiaBossEventPacket;

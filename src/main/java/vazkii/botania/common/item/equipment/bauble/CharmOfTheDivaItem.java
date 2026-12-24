@@ -9,7 +9,7 @@
 package vazkii.botania.common.item.equipment.bauble;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.suried.gtoutils.schedule.Schedulers;
+import com.suried.gtoutils.schedule.SchedulerRegistry;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -94,7 +94,7 @@ public class CharmOfTheDivaItem extends BaubleItem {
 
 			if (!amulet.isEmpty()) {
 				// schedule for immediate execution after everything else in this tick
-				Schedulers.of(player.level()).schedule(0, player, () -> charmMobs(amulet, player, target));
+				SchedulerRegistry.of(player.level()).schedule(0, player, () -> charmMobs(amulet, player, target));
 			}
 		}
 	}

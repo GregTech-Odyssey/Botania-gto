@@ -21,9 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 

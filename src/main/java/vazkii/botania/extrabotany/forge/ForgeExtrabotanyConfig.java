@@ -9,12 +9,11 @@ import net.minecraftforge.fml.event.config.ModConfigEvent;
 
 import org.apache.commons.lang3.tuple.Pair;
 
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.common.block.flower.functional.*;
 import vazkii.botania.common.block.flower.generating.*;
 import vazkii.botania.extrabotany.common.lib.LibMisc;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 import java.util.UUID;

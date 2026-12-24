@@ -1,5 +1,7 @@
 package vazkii.botania.common.block.flower.functional;
 
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
@@ -9,10 +11,11 @@ import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.api.block_entity.SpecialFlowerBlockEntity;
-
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class SerenitianBlockEntity extends FunctionalFlowerBlockEntity {
@@ -51,14 +54,17 @@ public class SerenitianBlockEntity extends FunctionalFlowerBlockEntity {
 
 	public List<SpecialFlowerBlockEntity> getSpecialFlowerNearby() {
 		BlockPos base = getEffectivePos();
-		return BlockPos.betweenClosedStream(
-				base.offset(-getRange(), 0, -getRange()),
-				base.offset(getRange(), 0, getRange())
-		)
-				.map(pos -> getLevel().getBlockEntity(pos))
-				.filter(be -> be instanceof SpecialFlowerBlockEntity)
-				.map(be -> (SpecialFlowerBlockEntity) be)
-				.toList();
+		int range = getRange();
+		List<BlockPos> candidates = new ArrayList<>();
+		LevelSectionScanner.betweenClosed(getLevel(), base.offset(-range, 0, -range), base.offset(range, 0, range),
+				BlockState::hasBlockEntity, Integer.MAX_VALUE, candidates);
+		var flowers = new ArrayList<SpecialFlowerBlockEntity>();
+		for (BlockPos candidate : candidates) {
+			if (getLevel().getBlockEntity(candidate) instanceof SpecialFlowerBlockEntity flower) {
+				flowers.add(flower);
+			}
+		}
+		return Collections.unmodifiableList(flowers);
 	}
 
 	@Override

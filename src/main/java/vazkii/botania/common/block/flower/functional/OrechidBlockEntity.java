@@ -8,7 +8,7 @@
  */
 package vazkii.botania.common.block.flower.functional;
 
-import com.suried.gtoutils.spatial.LevelSections;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -173,7 +173,7 @@ public class OrechidBlockEntity extends FunctionalFlowerBlockEntity {
 		int minZ = center.getZ() - r;
 		int maxZ = center.getZ() + r;
 
-		LevelSections sections = new LevelSections(level, LevelSections.Unloaded.SKIP);
+		LevelSectionScanner sections = new LevelSectionScanner(level, LevelSectionScanner.Unloaded.SKIP);
 		long[] buf = cachedTargets;
 		int count = 0;
 

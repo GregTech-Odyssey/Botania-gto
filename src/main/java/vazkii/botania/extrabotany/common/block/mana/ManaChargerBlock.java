@@ -25,10 +25,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.common.block.BotaniaWaterloggedBlock;
-import vazkii.botania.common.block.block_entity.SimpleInventoryBlockEntity;
-
-import vazkii.botania.extrabotany.api.block.Charger;
 import vazkii.botania.common.block.block_entity.ExtraBotanyBlockEntities;
+import vazkii.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import vazkii.botania.extrabotany.api.block.Charger;
 import vazkii.botania.extrabotany.common.block.block_entity.ManaChargerBlockEntity;
 import vazkii.botania.extrabotany.common.lib.ExtraBotanyTags;
 

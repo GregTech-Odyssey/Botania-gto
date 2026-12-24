@@ -10,11 +10,10 @@ import net.minecraft.world.level.block.Block;
 import vazkii.botania.api.brew.Brew;
 import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.common.brew.BotaniaBrews;
+import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.equipment.bauble.TaintedBloodPendantItem;
 import vazkii.botania.common.item.lens.LensItem;
-
 import vazkii.botania.extrabotany.common.brew.BrewUtil;
-import vazkii.botania.common.item.ExtraBotanyItems;
 
 public class ColorHandler {
 	public interface BlockHandlerConsumer {

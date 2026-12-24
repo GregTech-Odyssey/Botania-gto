@@ -8,7 +8,7 @@
  */
 package vazkii.botania.common.block.flower.generating;
 
-import com.suried.gtoutils.spatial.LevelSections;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -84,7 +84,7 @@ public class MunchdewBlockEntity extends GeneratingFlowerBlockEntity {
 
 				Level world = getLevel();
 				List<BlockPos> leaves = new ArrayList<>();
-				LevelSections.betweenClosed(world, pos.offset(-RANGE, 0, -RANGE), pos.offset(RANGE, RANGE_Y, RANGE),
+				LevelSectionScanner.betweenClosed(world, pos.offset(-RANGE, 0, -RANGE), pos.offset(RANGE, RANGE_Y, RANGE),
 						state -> state.is(BlockTags.LEAVES), (state, pos_) -> hasEmptyNeighbor(world, pos_), Integer.MAX_VALUE, leaves);
 				for (BlockPos pos_ : leaves) {
 					BlockState state = world.getBlockState(pos_);

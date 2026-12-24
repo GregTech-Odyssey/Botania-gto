@@ -18,7 +18,6 @@ import org.jetbrains.annotations.NotNull;
 
 import vazkii.botania.client.core.helper.CoreShaders;
 import vazkii.botania.client.core.helper.RenderHelper;
-
 import vazkii.botania.extrabotany.client.model.ArmorModels;
 import vazkii.botania.extrabotany.common.entity.gaia.Gaia;
 

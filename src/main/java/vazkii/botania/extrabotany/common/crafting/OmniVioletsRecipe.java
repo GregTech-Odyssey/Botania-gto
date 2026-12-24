@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.crafting;
-import vazkii.botania.common.crafting.*;
 
 import com.google.gson.JsonObject;
 
@@ -12,6 +11,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 import org.jetbrains.annotations.NotNull;
 
+import vazkii.botania.common.crafting.*;
 import vazkii.botania.extrabotany.api.recipe.OmnivioletRecipe;
 
 public class OmniVioletsRecipe implements OmnivioletRecipe {

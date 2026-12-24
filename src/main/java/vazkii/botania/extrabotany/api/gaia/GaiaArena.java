@@ -42,7 +42,6 @@ import vazkii.botania.common.helper.PlayerHelper;
 import vazkii.botania.common.helper.VecHelper;
 import vazkii.botania.common.lib.BotaniaTags;
 import vazkii.botania.common.proxy.Proxy;
-
 import vazkii.botania.extrabotany.common.entity.MagicLandMineEntity;
 import vazkii.botania.extrabotany.common.entity.gaia.Gaia;
 import vazkii.botania.extrabotany.common.lib.RegistryHelper;
@@ -421,49 +420,7 @@ public class GaiaArena {
 	}
 
 	public static List<BlockPos> getInvalidArenaBlocks(Level world, BlockPos beaconPos, float arenaRange, float arenaHeight, TagKey<Block> blackList) {
-		List<BlockPos> trippedPositions = new ArrayList<>();
-		int range = (int) Math.ceil(arenaRange);
-		BlockPos pos;
-
-		for (int x = -range; x <= range; x++) {
-			for (int z = -range; z <= range; z++) {
-				if (Math.abs(x) == 4 && Math.abs(z) == 4 || MathHelper.pointDistancePlane(x, z, 0, 0) > arenaRange) {
-					continue; // Ignore pylons and out of circle
-				}
-
-				boolean hasFloor = false;
-
-				for (int y = -2; y <= arenaHeight; y++) {
-					if (x == 0 && y == 0 && z == 0) {
-						continue; //the beacon
-					}
-
-					pos = beaconPos.offset(x, y, z);
-
-					BlockState state = world.getBlockState(pos);
-
-					boolean allowBlockHere = y < 0;
-					boolean isBlockHere = !state.getCollisionShape(world, pos).isEmpty();
-
-					if (allowBlockHere && isBlockHere) //floor is here! good
-					{
-						hasFloor = true;
-					}
-
-					if (y == 0 && !hasFloor) //column is entirely missing floor
-					{
-						trippedPositions.add(pos.below());
-					}
-
-					if (!allowBlockHere && isBlockHere && !state.is(blackList)) //ceiling is obstructed in this column
-					{
-						trippedPositions.add(pos);
-					}
-				}
-			}
-		}
-
-		return trippedPositions;
+		return GaiaGuardianEntity.getInvalidArenaBlocks(world, beaconPos, arenaRange, arenaHeight, blackList);
 	}
 
 	public boolean checkInventory(Level level) {

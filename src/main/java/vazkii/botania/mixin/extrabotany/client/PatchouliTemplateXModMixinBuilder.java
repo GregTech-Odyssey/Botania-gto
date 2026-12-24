@@ -7,10 +7,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import vazkii.botania.extrabotany.common.util.PatchouliUtil;
 import vazkii.patchouli.client.book.BookContentsBuilder;
 import vazkii.patchouli.client.book.template.BookTemplate;
-
-import vazkii.botania.extrabotany.common.util.PatchouliUtil;
 
 import java.util.function.Supplier;
 

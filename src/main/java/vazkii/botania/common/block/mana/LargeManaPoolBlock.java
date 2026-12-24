@@ -8,6 +8,9 @@
  */
 package vazkii.botania.common.block.mana;
 
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -47,6 +50,7 @@ import vazkii.botania.common.block.decor.BotaniaMushroomBlock;
 import vazkii.botania.common.entity.ManaBurstEntity;
 import vazkii.botania.common.item.material.MysticalPetalItem;
 
+import java.util.ArrayList;
 import java.util.Optional;
 import java.util.function.BiFunction;
 
@@ -169,7 +173,10 @@ public class LargeManaPoolBlock extends BotaniaBlock implements EntityBlock, Man
 	}
 
 	public void refreshConnections(Level level, BlockPos center, int radius) {
-		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, 0, -radius), center.offset(radius, 0, radius))) {
+		var parts = new ArrayList<BlockPos>();
+		LevelSectionScanner.inRange(level, LevelSectionScanner.Unloaded.SKIP, center, BlockRange.box(radius, 0, radius),
+				state -> state.is(this), Integer.MAX_VALUE, parts);
+		for (BlockPos pos : parts) {
 			if (!level.isLoaded(pos)) {
 				continue;
 			}

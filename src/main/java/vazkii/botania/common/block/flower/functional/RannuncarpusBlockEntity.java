@@ -9,7 +9,7 @@
 package vazkii.botania.common.block.flower.functional;
 
 import com.google.common.collect.ImmutableList;
-import com.suried.gtoutils.spatial.LevelSections;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -164,7 +164,7 @@ public class RannuncarpusBlockEntity extends FunctionalFlowerBlockEntity impleme
 		BlockState filter = getUnderlyingBlock();
 		Predicate<BlockState> match = stateSensitive ? state -> state == filter : state -> state.is(filter.getBlock());
 		List<BlockPos> matches = new ArrayList<>();
-		LevelSections.betweenClosed(getLevel(), center.offset(-rangePlace, -rangePlaceY, -rangePlace),
+		LevelSectionScanner.betweenClosed(getLevel(), center.offset(-rangePlace, -rangePlaceY, -rangePlace),
 				center.offset(rangePlace, rangePlaceY, rangePlace), match, Integer.MAX_VALUE, matches);
 		return matches;
 	}

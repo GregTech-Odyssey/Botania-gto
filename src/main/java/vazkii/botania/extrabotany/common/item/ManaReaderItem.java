@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.item;
-import vazkii.botania.common.item.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,10 +16,10 @@ import vazkii.botania.api.mana.ManaReceiver;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.helper.PlayerHelper;
-
+import vazkii.botania.common.item.*;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
-import vazkii.botania.extrabotany.network.clientbound.ManaReaderPacket;
 import vazkii.botania.extrabotany.forge.network.ForgePacketHandler;
+import vazkii.botania.extrabotany.network.clientbound.ManaReaderPacket;
 
 import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;
 

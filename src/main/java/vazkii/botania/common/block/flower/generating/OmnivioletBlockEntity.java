@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.EnchantmentTableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
@@ -18,13 +19,11 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
-import vazkii.botania.common.helper.DelayHelper;
-import vazkii.botania.common.helper.EntityHelper;
-
-import vazkii.botania.extrabotany.api.recipe.OmnivioletRecipe;
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.common.crafting.ExtraBotanyRecipeTypes;
-import net.minecraft.world.level.block.EnchantmentTableBlock;
+import vazkii.botania.common.helper.DelayHelper;
+import vazkii.botania.common.helper.EntityHelper;
+import vazkii.botania.extrabotany.api.recipe.OmnivioletRecipe;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
 public class OmnivioletBlockEntity extends GeneratingFlowerBlockEntity {

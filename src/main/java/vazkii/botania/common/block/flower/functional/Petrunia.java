@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.common.block.MythicBotanyBlocks;
+import vazkii.botania.common.helper.BlockScan;
 import vazkii.botania.mythicbotany.rune.TileCentralRuneHolder;
 
 public class Petrunia extends FunctionalFlowerBlockEntity {
@@ -48,18 +49,10 @@ public class Petrunia extends FunctionalFlowerBlockEntity {
 		super.tickFlower();
 		if (level != null && !level.isClientSide) {
 			if (currentPos == null) {
-				BlockPos origin = getEffectivePos();
-				find:
-				for (int x = -3; x <= 3; x++) {
-					for (int y = -1; y <= 1; y++) {
-						for (int z = -3; z <= 3; z++) {
-							BlockPos pos = origin.offset(x, y, z);
-							if (level.getBlockState(pos).getBlock() == MythicBotanyBlocks.centralRuneHolder) {
-								currentPos = pos.immutable();
-								break find;
-							}
-						}
-					}
+				for (BlockPos pos : BlockScan.xyz(level, getEffectivePos(), 3, 1, 3,
+						state -> state.getBlock() == MythicBotanyBlocks.centralRuneHolder)) {
+					currentPos = pos;
+					break;
 				}
 			}
 			if (currentPos != null) {

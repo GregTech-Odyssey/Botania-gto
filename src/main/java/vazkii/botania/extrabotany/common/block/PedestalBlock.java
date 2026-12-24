@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.block;
-import vazkii.botania.common.block.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
@@ -26,11 +25,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import vazkii.botania.common.block.*;
 import vazkii.botania.common.block.BotaniaWaterloggedBlock;
-import vazkii.botania.common.block.block_entity.SimpleInventoryBlockEntity;
-
-import vazkii.botania.extrabotany.api.block.PedestalVariant;
 import vazkii.botania.common.block.block_entity.ExtraBotanyBlockEntities;
+import vazkii.botania.common.block.block_entity.SimpleInventoryBlockEntity;
+import vazkii.botania.extrabotany.api.block.PedestalVariant;
 import vazkii.botania.extrabotany.common.block.block_entity.PedestalBlockEntity;
 
 public class PedestalBlock extends BotaniaWaterloggedBlock implements EntityBlock {

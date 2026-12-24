@@ -4,7 +4,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 import vazkii.botania.common.item.equipment.bauble.BaubleItem;
-
 import vazkii.botania.extrabotany.api.item.ClimbingItem;
 
 public class SpiderRingItem extends BaubleItem implements ClimbingItem {

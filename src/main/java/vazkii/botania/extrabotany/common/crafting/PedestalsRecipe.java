@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.crafting;
-import vazkii.botania.common.crafting.*;
 
 import com.google.gson.JsonObject;
 
@@ -18,6 +17,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import vazkii.botania.common.crafting.*;
 import vazkii.botania.extrabotany.api.recipe.PedestalRecipe;
 
 public class PedestalsRecipe implements PedestalRecipe {

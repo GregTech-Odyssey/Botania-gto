@@ -19,12 +19,11 @@ import vazkii.botania.api.mana.ManaItem;
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.client.core.helper.RenderHelper;
 import vazkii.botania.common.lib.BotaniaTags;
-import vazkii.botania.xplat.BotaniaConfig;
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.common.item.relic.CameraItem;
 import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
 import vazkii.botania.extrabotany.common.item.relic.void_archives.variants.Camera;
+import vazkii.botania.xplat.BotaniaConfig;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

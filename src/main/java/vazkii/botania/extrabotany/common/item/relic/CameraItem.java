@@ -26,24 +26,23 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import org.joml.Vector3f;
 
 import vazkii.botania.api.item.Relic;
 import vazkii.botania.api.mana.ManaItemHandler;
+import vazkii.botania.common.brew.ExtraBotanyMobEffects;
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.helper.PlayerHelper;
 import vazkii.botania.common.item.relic.RelicImpl;
 import vazkii.botania.common.item.relic.RelicItem;
-import vazkii.botania.xplat.XplatAbstractions;
-
-import vazkii.botania.extrabotany.forge.event.ItemCooldownFinishEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import vazkii.botania.extrabotany.api.item.IShadowium;
-import vazkii.botania.common.brew.ExtraBotanyMobEffects;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
-import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.extrabotany.common.util.SoundEventUtil;
+import vazkii.botania.extrabotany.forge.event.ItemCooldownFinishEvent;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 

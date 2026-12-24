@@ -8,8 +8,8 @@ import net.minecraft.world.item.context.UseOnContext;
 
 import org.jetbrains.annotations.NotNull;
 
-import vazkii.botania.extrabotany.common.entity.gaia.GaiaIII;
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.extrabotany.common.entity.gaia.GaiaIII;
 
 public class ChallangeTicketItem extends Item {
 

@@ -46,11 +46,11 @@ import org.lwjgl.opengl.GL11;
 import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.client.lib.ResourcesLib;
 import vazkii.botania.client.render.block_entity.PylonBlockEntityRenderer;
-import vazkii.botania.mythicbotany.pylon.RenderAlfsteelPylon;
 import vazkii.botania.common.helper.VecHelper;
 import vazkii.botania.common.item.equipment.bauble.FlugelTiaraItem;
 import vazkii.botania.mixin.client.ItemRendererAccessor;
 import vazkii.botania.mixin.client.RenderTypeAccessor;
+import vazkii.botania.mythicbotany.pylon.RenderAlfsteelPylon;
 
 import java.util.Arrays;
 import java.util.List;

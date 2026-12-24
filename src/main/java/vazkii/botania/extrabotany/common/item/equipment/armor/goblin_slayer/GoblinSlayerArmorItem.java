@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import vazkii.botania.api.mana.ManaItemHandler;
-
 import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.equipment.armor.manasteel.ManasteelArmorItem;
 import vazkii.botania.extrabotany.api.ExtraBotanyAPI;

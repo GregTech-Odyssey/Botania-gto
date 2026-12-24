@@ -9,6 +9,7 @@
 package vazkii.botania.client.fx;
 
 import com.suried.gtoutils.level.LevelStore;
+
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 

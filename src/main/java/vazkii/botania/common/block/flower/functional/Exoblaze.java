@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
+import vazkii.botania.common.helper.BlockScan;
 
 public class Exoblaze extends FunctionalFlowerBlockEntity {
 	public static final int MAX_TICK_TO_NEXT_CHECK = 10;
@@ -43,23 +44,15 @@ public class Exoblaze extends FunctionalFlowerBlockEntity {
 				return;
 			}
 			tickToNextCheck = MAX_TICK_TO_NEXT_CHECK;
-			BlockPos basePos = getEffectivePos().immutable();
 			boolean worked = false;
-			outer:
-			for (int xd = -3; xd <= 3; xd++) {
-				for (int yd = -1; yd <= 1; yd++) {
-					for (int zd = -3; zd <= 3; zd++) {
-						if (getMana() < MANA_PER_BREW) {
-							break outer;
-						}
-						BlockEntity te = level.getBlockEntity(basePos.offset(xd, yd, zd));
-						if (te instanceof BrewingStandBlockEntity stand && stand.fuel < 20) {
-							addMana(-MANA_PER_BREW);
-							stand.fuel += 1;
-							te.setChanged();
-							worked = true;
-						}
-					}
+			var candidates = BlockScan.xyz(level, getEffectivePos(), 3, 1, 3, BlockState::hasBlockEntity).iterator();
+			while (getMana() >= MANA_PER_BREW && candidates.hasNext()) {
+				BlockEntity te = level.getBlockEntity(candidates.next());
+				if (te instanceof BrewingStandBlockEntity stand && stand.fuel < 20) {
+					addMana(-MANA_PER_BREW);
+					stand.fuel += 1;
+					te.setChanged();
+					worked = true;
 				}
 			}
 			if (worked) {

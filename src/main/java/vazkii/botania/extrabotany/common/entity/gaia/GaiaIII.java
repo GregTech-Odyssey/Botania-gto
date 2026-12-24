@@ -28,11 +28,10 @@ import net.minecraft.world.level.ServerLevelAccessor;
 
 import org.jetbrains.annotations.Nullable;
 
-import vazkii.botania.common.handler.BotaniaSounds;
-
-import vazkii.botania.extrabotany.api.gaia.GaiaArena;
 import vazkii.botania.common.entity.ExtraBotanyEntityType;
+import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.extrabotany.api.gaia.GaiaArena;
 
 import java.util.List;
 

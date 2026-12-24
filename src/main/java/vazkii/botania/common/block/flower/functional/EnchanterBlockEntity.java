@@ -1,6 +1,7 @@
 package vazkii.botania.common.block.flower.functional;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -22,7 +23,6 @@ import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.client.core.helper.RenderHelper;
 import vazkii.botania.client.gui.HUDHandler;
 import vazkii.botania.common.block.BotaniaBlocks;
-
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
@@ -85,13 +85,12 @@ public class EnchanterBlockEntity extends FunctionalFlowerBlockEntity {
 		Random rng = new Random();
 		BlockPos pos = getEffectivePos();
 
-		for (BlockPos pos_ : BlockPos.betweenClosed(pos.offset(-RANGE, -RANGE, -RANGE), pos.offset(RANGE, RANGE, RANGE))) {
-			BlockState state = getLevel().getBlockState(pos_);
-			BlockState above = getLevel().getBlockState(pos_.above());
-			if (!state.is(Blocks.GRASS_BLOCK) || !above.isAir()) {
-				continue;
-			}
-			coordsMap.put(pos_.immutable(), 2.0f * rng.nextFloat());
+		List<BlockPos> candidates = new ArrayList<>();
+		LevelSectionScanner.betweenClosed(getLevel(), pos.offset(-RANGE, -RANGE, -RANGE), pos.offset(RANGE, RANGE, RANGE),
+				state -> state.is(Blocks.GRASS_BLOCK), (state, candidate) -> getLevel().getBlockState(candidate.above()).isAir(),
+				Integer.MAX_VALUE, candidates);
+		for (BlockPos candidate : candidates) {
+			coordsMap.put(candidate, 2.0f * rng.nextFloat());
 		}
 
 		if (coordsMap.isEmpty()) {

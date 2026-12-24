@@ -6,7 +6,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 import vazkii.botania.common.item.lens.LensItem;
-
 import vazkii.botania.extrabotany.common.brew.BrewUtil;
 
 import java.util.List;

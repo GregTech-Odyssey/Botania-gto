@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import vazkii.botania.common.handler.EquipmentHandler;
-
 import vazkii.botania.extrabotany.api.item.ClimbingItem;
 
 @Mixin(LivingEntity.class)

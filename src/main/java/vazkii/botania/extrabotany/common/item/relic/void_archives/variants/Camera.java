@@ -14,10 +14,10 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
 import vazkii.botania.extrabotany.common.item.relic.CameraItem;
 import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
-import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.extrabotany.common.util.SoundEventUtil;
 
 import java.util.List;

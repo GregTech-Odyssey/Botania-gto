@@ -17,19 +17,18 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.handler.EquipmentHandler;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.item.CustomCreativeTabContents;
+import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.equipment.bauble.BaubleItem;
-
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import vazkii.botania.extrabotany.api.item.NatureEnergyItem;
 import vazkii.botania.extrabotany.common.entity.gaia.GaiaIII;
-import vazkii.botania.common.item.ExtraBotanyItems;
 
 import java.util.List;
 

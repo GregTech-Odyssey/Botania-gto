@@ -3,8 +3,8 @@ package vazkii.botania.mythicbotany.core;
 import vazkii.botania.mythicbotany.config.ClientConfig;
 
 public class NoHudBackground {
-    
-    public static boolean shouldRenderHudBackground() {
-        return ClientConfig.hudBackgrounds.get();
-    }
+
+	public static boolean shouldRenderHudBackground() {
+		return ClientConfig.hudBackgrounds.get();
+	}
 }

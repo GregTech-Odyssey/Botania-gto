@@ -8,6 +8,9 @@
  */
 package vazkii.botania.common.item;
 
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -51,23 +54,15 @@ public class FloralFertilizerItem extends Item {
 
 			List<BlockPos> validCoords = new ArrayList<>();
 
-			for (BlockPos candidatePos : BlockPos.betweenClosed(
-					pos.getX() - RANGE, pos.getY() - 2, pos.getZ() - RANGE,
-					pos.getX() + RANGE, pos.getY() + 2, pos.getZ() + RANGE)) {
-				if (!world.isInWorldBounds(candidatePos) || !world.isEmptyBlock(candidatePos)) {
-					continue;
-				}
-				BlockState belowState = world.getBlockState(candidatePos.below());
-				if (flowersAvailable && canPlaceFlower(belowState, world) || mushroomsAvailable && canPlaceMushroom(belowState)) {
-					validCoords.add(candidatePos.immutable());
-				}
-			}
+			LevelSectionScanner.inRange(world, pos.below(), BlockRange.box(RANGE, 2, RANGE),
+					state -> flowersAvailable && canPlaceFlower(state, world) || mushroomsAvailable && canPlaceMushroom(state),
+					(state, soil) -> world.isInWorldBounds(soil.above()) && world.isEmptyBlock(soil.above()),
+					Integer.MAX_VALUE, validCoords);
 
 			int petalCount = world.random.nextIntBetweenInclusive(5, 7);
 			while (petalCount > 0 && !validCoords.isEmpty()) {
 				petalCount--;
-				BlockPos coords = validCoords.get(world.random.nextInt(validCoords.size()));
-				validCoords.remove(coords);
+				BlockPos coords = validCoords.remove(world.random.nextInt(validCoords.size())).above();
 				BlockState belowState = world.getBlockState(coords.below());
 				boolean tryPlaceFlower = flowersAvailable && canPlaceFlower(belowState, world);
 				boolean tryPlaceMushroom = mushroomsAvailable && canPlaceMushroom(belowState);

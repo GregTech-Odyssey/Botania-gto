@@ -23,27 +23,26 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import vazkii.botania.api.internal.ManaBurst;
 import vazkii.botania.api.item.Relic;
 import vazkii.botania.api.mana.BurstProperties;
 import vazkii.botania.api.mana.LensEffectItem;
 import vazkii.botania.common.entity.ManaBurstEntity;
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.helper.VecHelper;
+import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.equipment.tool.manasteel.ManasteelSwordItem;
 import vazkii.botania.common.item.relic.RelicImpl;
-import vazkii.botania.xplat.XplatAbstractions;
-
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import vazkii.botania.extrabotany.common.ExtraBotanyDamageTypes;
-import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.extrabotany.common.item.material.ItemTiers;
-import vazkii.botania.common.handler.ExtraBotanySounds;
-import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketExcalibur;
 import vazkii.botania.extrabotany.forge.network.ForgePacketHandler;
+import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketExcalibur;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.Comparator;
 import java.util.List;

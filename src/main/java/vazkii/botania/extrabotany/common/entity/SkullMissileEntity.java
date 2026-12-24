@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.entity;
-import vazkii.botania.common.entity.*;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -22,8 +21,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.client.fx.SparkleParticleData;
-import vazkii.botania.common.proxy.Proxy;
+import vazkii.botania.common.entity.*;
 import vazkii.botania.common.helper.VecHelper;
+import vazkii.botania.common.proxy.Proxy;
 
 import java.util.List;
 import java.util.Optional;

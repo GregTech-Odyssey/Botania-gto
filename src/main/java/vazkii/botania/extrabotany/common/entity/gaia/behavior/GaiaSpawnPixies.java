@@ -11,9 +11,8 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ServerLevelAccessor;
 
-import vazkii.botania.common.entity.PixieEntity;
-
 import vazkii.botania.common.entity.ExtraBotanyMemoryType;
+import vazkii.botania.common.entity.PixieEntity;
 import vazkii.botania.extrabotany.common.entity.gaia.Gaia;
 
 import java.util.ArrayList;

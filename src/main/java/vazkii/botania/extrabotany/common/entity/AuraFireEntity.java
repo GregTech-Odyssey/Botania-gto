@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.entity;
-import vazkii.botania.common.entity.*;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -21,8 +20,8 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import vazkii.botania.common.entity.*;
 import vazkii.botania.common.helper.PlayerHelper;
-
 import vazkii.botania.extrabotany.common.ExtraBotanyDamageTypes;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
 

@@ -10,6 +10,7 @@ package vazkii.botania.common.entity;
 
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableList;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -227,7 +228,7 @@ public class GaiaGuardianEntity extends Mob {
 		}
 
 		//check arena shape
-		List<BlockPos> invalidArenaBlocks = checkArena(world, pos);
+		List<BlockPos> invalidArenaBlocks = getInvalidArenaBlocks(world, pos, ARENA_RANGE, ARENA_HEIGHT, BLACKLIST);
 		if (!invalidArenaBlocks.isEmpty()) {
 			if (world.isClientSide) {
 				warnInvalidBlocks(world, invalidArenaBlocks);
@@ -296,27 +297,33 @@ public class GaiaGuardianEntity extends Mob {
 		return invalidPylonBlocks;
 	}
 
-	private static List<BlockPos> checkArena(Level world, BlockPos beaconPos) {
+	public static List<BlockPos> getInvalidArenaBlocks(Level world, BlockPos beaconPos, float arenaRange, float arenaHeight, TagKey<Block> blackList) {
 		List<BlockPos> trippedPositions = new ArrayList<>();
-		int range = (int) Math.ceil(ARENA_RANGE);
-		BlockPos pos;
+		int range = (int) Math.ceil(arenaRange);
+		LevelSectionScanner sections = new LevelSectionScanner(world);
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
 		for (int x = -range; x <= range; x++) {
 			for (int z = -range; z <= range; z++) {
-				if (Math.abs(x) == 4 && Math.abs(z) == 4 || MathHelper.pointDistancePlane(x, z, 0, 0) > ARENA_RANGE) {
+				if (Math.abs(x) == 4 && Math.abs(z) == 4 || MathHelper.pointDistancePlane(x, z, 0, 0) > arenaRange) {
 					continue; // Ignore pylons and out of circle
 				}
 
 				boolean hasFloor = false;
 
-				for (int y = -2; y <= ARENA_HEIGHT; y++) {
+				int sectionY = Integer.MIN_VALUE;
+				BlockState uniform = null;
+				for (int y = -2; y <= arenaHeight; y++) {
 					if (x == 0 && y == 0 && z == 0) {
 						continue; //the beacon
 					}
 
-					pos = beaconPos.offset(x, y, z);
-
-					BlockState state = world.getBlockState(pos);
+					pos.setWithOffset(beaconPos, x, y, z);
+					if (sectionY != pos.getY() >> 4) {
+						sectionY = pos.getY() >> 4;
+						uniform = sections.seek(pos.getX() >> 4, sectionY, pos.getZ() >> 4);
+					}
+					BlockState state = uniform != null ? uniform : sections.get(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15);
 
 					boolean allowBlockHere = y < 0;
 					boolean isBlockHere = !state.getCollisionShape(world, pos).isEmpty();
@@ -331,9 +338,9 @@ public class GaiaGuardianEntity extends Mob {
 						trippedPositions.add(pos.below());
 					}
 
-					if (!allowBlockHere && isBlockHere && !state.is(BLACKLIST)) //ceiling is obstructed in this column
+					if (!allowBlockHere && isBlockHere && !state.is(blackList)) //ceiling is obstructed in this column
 					{
-						trippedPositions.add(pos);
+						trippedPositions.add(pos.immutable());
 					}
 				}
 			}

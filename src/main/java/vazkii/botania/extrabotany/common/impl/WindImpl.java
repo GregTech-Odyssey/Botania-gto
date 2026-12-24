@@ -4,10 +4,10 @@ import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-
 import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
 import vazkii.botania.extrabotany.api.level.Wind;
 
 import java.util.Map;

@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.block.block_entity;
-import vazkii.botania.common.block.block_entity.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -7,6 +6,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import org.jetbrains.annotations.Nullable;
 
+import vazkii.botania.common.block.block_entity.*;
 import vazkii.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
 
 public class PowerFrameBlockEntity extends ChargerBlockEntity {

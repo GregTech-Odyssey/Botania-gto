@@ -5,7 +5,6 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import vazkii.botania.common.item.BotaniaItems;
-
 import vazkii.botania.common.item.ExtraBotanyItems;
 
 import java.util.function.Supplier;

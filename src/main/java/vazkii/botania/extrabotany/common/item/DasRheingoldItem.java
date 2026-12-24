@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.item;
-import vazkii.botania.common.item.*;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -16,6 +15,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.common.helper.ItemNBTHelper;
+import vazkii.botania.common.item.*;
 
 import java.util.List;
 import java.util.UUID;

@@ -14,8 +14,8 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 
 import org.jetbrains.annotations.NotNull;
 
-import vazkii.botania.extrabotany.common.brew.BrewUtil;
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.extrabotany.common.brew.BrewUtil;
 import vazkii.botania.extrabotany.common.item.brew.InfiniteWineItem;
 
 import java.util.ArrayList;

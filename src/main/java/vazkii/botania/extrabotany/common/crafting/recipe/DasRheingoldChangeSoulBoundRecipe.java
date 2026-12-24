@@ -13,7 +13,6 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.common.crafting.recipe.NoOpRecipeSerializer;
 import vazkii.botania.common.helper.ItemNBTHelper;
-
 import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.xplat.XplatAbstractions;
 

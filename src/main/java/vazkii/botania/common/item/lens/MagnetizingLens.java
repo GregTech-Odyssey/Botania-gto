@@ -8,14 +8,20 @@
  */
 package vazkii.botania.common.item.lens;
 
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
+import vazkii.botania.api.BotaniaForgeCapabilities;
 import vazkii.botania.api.internal.ManaBurst;
+import vazkii.botania.forge.CapabilityUtil;
 import vazkii.botania.xplat.XplatAbstractions;
 
+import java.util.ArrayList;
 import java.util.function.Predicate;
 
 public class MagnetizingLens extends Lens {
@@ -50,13 +56,12 @@ public class MagnetizingLens extends Lens {
 		}
 
 		if (!magnetized) {
-			for (BlockPos pos : BlockPos.betweenClosed(basePos.offset(-range, -range, -range),
-					basePos.offset(range, range, range))) {
-				target = pos;
-				if (predicate.test(target)) {
-					break;
-				}
-				target = null;
+			var receivers = new ArrayList<BlockPos>(1);
+			LevelSectionScanner.inRange(entity.level(), basePos, BlockRange.box(range),
+					state -> CapabilityUtil.mayProvide(BotaniaForgeCapabilities.MANA_RECEIVER, state),
+					(state, pos) -> predicate.test(pos), 1, receivers);
+			if (!receivers.isEmpty()) {
+				target = receivers.getFirst();
 			}
 		}
 

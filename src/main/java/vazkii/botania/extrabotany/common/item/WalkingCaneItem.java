@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.item;
-import vazkii.botania.common.item.*;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.common.item.*;
 import vazkii.botania.extrabotany.common.util.SoundEventUtil;
 
 import java.util.UUID;

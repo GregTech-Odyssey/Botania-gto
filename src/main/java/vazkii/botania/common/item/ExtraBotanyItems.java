@@ -1,5 +1,4 @@
 package vazkii.botania.common.item;
-import vazkii.botania.extrabotany.common.item.*;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -9,11 +8,11 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.item.lens.LensItem;
 import vazkii.botania.common.item.record.BotaniaRecordItem;
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.common.crafting.recipe.*;
+import vazkii.botania.extrabotany.common.item.*;
 import vazkii.botania.extrabotany.common.item.brew.HolyWaterGrenadeItem;
 import vazkii.botania.extrabotany.common.item.brew.InfiniteWineItem;
 import vazkii.botania.extrabotany.common.item.brew.ManaCocktailItem;
@@ -41,7 +40,7 @@ import vazkii.botania.extrabotany.common.item.relic.*;
 import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
 import vazkii.botania.extrabotany.common.item.relic.voidcore.CoreOfTheVoidItem;
 import vazkii.botania.extrabotany.common.lib.LibItemNames;
-import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import static vazkii.botania.common.registry.BotaniaRegistrars.EXTRABOTANY;
 import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;

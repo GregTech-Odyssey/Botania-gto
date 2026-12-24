@@ -8,6 +8,9 @@
  */
 package vazkii.botania.common.item.rod;
 
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -20,7 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 import org.jetbrains.annotations.NotNull;
@@ -34,6 +36,7 @@ import vazkii.botania.client.lib.ResourcesLib;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.xplat.XplatAbstractions;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class PlentifulMantleRodItem extends Item {
@@ -66,16 +69,14 @@ public class PlentifulMantleRodItem extends Item {
 	}
 
 	private static void doHighlight(Level world, BlockPos pos, int range, long seedxor) {
-		for (BlockPos pos_ : BlockPos.betweenClosed(pos.offset(-range, -range, -range),
-				pos.offset(range, range, range))) {
-			BlockState state = world.getBlockState(pos_);
-
-			Block block = state.getBlock();
-			if (state.is(XplatAbstractions.INSTANCE.getOreTag())) {
-				Random rand = new Random(BuiltInRegistries.BLOCK.getKey(block).hashCode() ^ seedxor);
-				WispParticleData data = WispParticleData.wisp(0.25F, rand.nextFloat(), rand.nextFloat(), rand.nextFloat(), 8, false);
-				world.addParticle(data, true, pos_.getX() + world.random.nextFloat(), pos_.getY() + world.random.nextFloat(), pos_.getZ() + world.random.nextFloat(), 0, 0, 0);
-			}
+		var ores = new ArrayList<BlockPos>();
+		var oreTag = XplatAbstractions.INSTANCE.getOreTag();
+		LevelSectionScanner.inRange(world, pos, BlockRange.box(range), state -> state.is(oreTag), Integer.MAX_VALUE, ores);
+		for (BlockPos ore : ores) {
+			Block block = world.getBlockState(ore).getBlock();
+			Random rand = new Random(BuiltInRegistries.BLOCK.getKey(block).hashCode() ^ seedxor);
+			WispParticleData data = WispParticleData.wisp(0.25F, rand.nextFloat(), rand.nextFloat(), rand.nextFloat(), 8, false);
+			world.addParticle(data, true, ore.getX() + world.random.nextFloat(), ore.getY() + world.random.nextFloat(), ore.getZ() + world.random.nextFloat(), 0, 0, 0);
 		}
 	}
 

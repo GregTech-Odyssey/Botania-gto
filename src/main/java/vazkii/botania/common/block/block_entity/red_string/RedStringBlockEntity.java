@@ -27,6 +27,8 @@ import java.util.Objects;
 
 public abstract class RedStringBlockEntity extends BotaniaBlockEntity implements Bound {
 
+	public static final int DEFAULT_RANGE = 8;
+
 	private BlockPos binding;
 
 	protected RedStringBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -64,7 +66,7 @@ public abstract class RedStringBlockEntity extends BotaniaBlockEntity implements
 	}
 
 	public int getRange() {
-		return 8;
+		return DEFAULT_RANGE;
 	}
 
 	public abstract boolean acceptBlock(BlockPos pos);

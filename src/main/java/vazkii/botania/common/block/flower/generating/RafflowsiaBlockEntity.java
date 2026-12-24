@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
+import vazkii.botania.common.helper.BlockScan;
 import vazkii.botania.common.lib.BotaniaTags;
 
 import java.util.LinkedList;
@@ -86,22 +87,15 @@ public class RafflowsiaBlockEntity extends GeneratingFlowerBlockEntity {
 		int mana = 2100;
 
 		if (getMaxMana() - this.getMana() >= mana && !getLevel().isClientSide && ticksExisted % 40 == 0) {
-			for (int i = 0; i < RANGE * 2 + 1; i++) {
-				for (int j = 0; j < RANGE * 2 + 1; j++) {
-					for (int k = 0; k < RANGE * 2 + 1; k++) {
-						BlockPos pos = getEffectivePos().offset(i - RANGE, j - RANGE, k - RANGE);
+			for (BlockPos pos : BlockScan.xyz(getLevel(), getEffectivePos(), RANGE, RANGE, RANGE,
+					state -> state.is(BotaniaTags.Blocks.SPECIAL_FLOWERS) && !state.is(BotaniaFlowerBlocks.rafflowsia))) {
+				BlockState state = getLevel().getBlockState(pos);
+				streakLength = Math.min(streakLength + 1, processFlower(state.getBlock()));
 
-						BlockState state = getLevel().getBlockState(pos);
-						if (state.is(BotaniaTags.Blocks.SPECIAL_FLOWERS) && !state.is(BotaniaFlowerBlocks.rafflowsia)) {
-							streakLength = Math.min(streakLength + 1, processFlower(state.getBlock()));
-
-							getLevel().destroyBlock(pos, false);
-							addMana(getValueForStreak(streakLength));
-							sync();
-							return;
-						}
-					}
-				}
+				getLevel().destroyBlock(pos, false);
+				addMana(getValueForStreak(streakLength));
+				sync();
+				return;
 			}
 		}
 	}

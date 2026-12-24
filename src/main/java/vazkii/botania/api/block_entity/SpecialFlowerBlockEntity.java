@@ -10,7 +10,7 @@ package vazkii.botania.api.block_entity;
 
 import com.gto.datasynclib.FieldDataManager;
 import com.suried.gtoutils.schedule.CoalescedTask;
-import com.suried.gtoutils.schedule.Schedulers;
+import com.suried.gtoutils.schedule.SchedulerRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -295,7 +295,7 @@ public abstract class SpecialFlowerBlockEntity extends BlockEntity implements Fl
 				if (trailingSync == null) {
 					trailingSync = new CoalescedTask(this, this::sync);
 				}
-				Schedulers.of(serverLevel).submit(trailingSync, wait);
+				SchedulerRegistry.of(serverLevel).submit(trailingSync, wait);
 			}
 		}
 	}

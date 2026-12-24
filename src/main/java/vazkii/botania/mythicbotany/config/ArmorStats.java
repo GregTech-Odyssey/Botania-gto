@@ -1,6 +1,6 @@
 package vazkii.botania.mythicbotany.config;
 
 public record ArmorStats(
-        int defense,
-        float toughness
-) {}
+		int defense,
+		float toughness) {
+}

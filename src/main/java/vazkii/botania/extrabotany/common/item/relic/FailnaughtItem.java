@@ -30,16 +30,15 @@ import vazkii.botania.api.mana.BurstProperties;
 import vazkii.botania.api.mana.LensEffectItem;
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.entity.ManaBurstEntity;
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.helper.PlayerHelper;
 import vazkii.botania.common.item.equipment.tool.bow.LivingwoodBowItem;
 import vazkii.botania.common.item.relic.RelicImpl;
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.api.entity.EntityNbtHelper;
 import vazkii.botania.extrabotany.common.entity.MagicArrowEntity;
 import vazkii.botania.extrabotany.common.item.enchantment.ICustomEnchantable;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
-import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.Arrays;
 import java.util.List;

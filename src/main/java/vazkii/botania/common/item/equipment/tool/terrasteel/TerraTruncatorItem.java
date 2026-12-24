@@ -9,7 +9,7 @@
 package vazkii.botania.common.item.equipment.tool.terrasteel;
 
 import com.suried.gtoutils.schedule.Cadence;
-import com.suried.gtoutils.schedule.Schedulers;
+import com.suried.gtoutils.schedule.SchedulerRegistry;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -113,7 +113,7 @@ public class TerraTruncatorItem extends ManasteelAxeItem implements SequentialBr
 		}
 
 		BlockSwapper swapper = new BlockSwapper(world, player, stack, origCoords, TerraTruncatorItem.BLOCK_RANGE);
-		Schedulers.of(world).repeat(Cadence.EVERY_TICK, swapper, BlockSwapper::tick, BlockSwapper::isDone);
+		SchedulerRegistry.of(world).repeat(Cadence.EVERY_TICK, swapper, BlockSwapper::tick, BlockSwapper::isDone);
 	}
 
 	/**

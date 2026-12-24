@@ -27,10 +27,9 @@ import vazkii.botania.common.handler.PixieHandler;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.item.BotaniaItems;
 import vazkii.botania.common.item.relic.RelicImpl;
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.common.item.equipment.shield.ManasteelShieldItem;
 import vazkii.botania.extrabotany.common.item.material.ItemTiers;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 import java.util.UUID;

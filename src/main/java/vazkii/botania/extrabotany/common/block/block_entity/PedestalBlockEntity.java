@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.block.block_entity;
-import vazkii.botania.common.block.block_entity.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,6 +29,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.client.fx.WispParticleData;
+import vazkii.botania.common.block.block_entity.*;
 import vazkii.botania.common.block.block_entity.ExposedSimpleInventoryBlockEntity;
 import vazkii.botania.common.crafting.ExtraBotanyRecipeTypes;
 import vazkii.botania.common.helper.PlayerHelper;

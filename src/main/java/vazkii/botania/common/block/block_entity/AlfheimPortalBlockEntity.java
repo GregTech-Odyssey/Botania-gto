@@ -9,6 +9,8 @@
 package vazkii.botania.common.block.block_entity;
 
 import com.google.common.base.Suppliers;
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -393,12 +395,9 @@ public class AlfheimPortalBlockEntity extends BotaniaBlockEntity implements Wand
 		int range = 5;
 		List<BlockPos> result = new ArrayList<>();
 
-		for (BlockPos pos : BlockPos.betweenClosed(getBlockPos().offset(-range, -range, -range),
-				getBlockPos().offset(range, range, range))) {
-			if (isValidPylonPosition(pos)) {
-				result.add(pos.immutable());
-			}
-		}
+		LevelSectionScanner.inRange(level, LevelSectionScanner.Unloaded.SKIP, getBlockPos(), BlockRange.box(range),
+				state -> state.is(BotaniaBlocks.naturaPylon), (state, pos) -> isValidPylonPosition(pos),
+				Integer.MAX_VALUE, result);
 
 		cachedPylonPositions.clear();
 		cachedPylonPositions.addAll(result);

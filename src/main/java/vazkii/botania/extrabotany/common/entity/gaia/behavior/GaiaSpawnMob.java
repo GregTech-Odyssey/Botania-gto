@@ -18,10 +18,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 
+import vazkii.botania.common.entity.ExtraBotanyMemoryType;
 import vazkii.botania.common.entity.PixieEntity;
 import vazkii.botania.common.item.BotaniaItems;
-
-import vazkii.botania.common.entity.ExtraBotanyMemoryType;
 import vazkii.botania.extrabotany.common.entity.gaia.Gaia;
 import vazkii.botania.extrabotany.common.entity.gaia.GaiaAI;
 

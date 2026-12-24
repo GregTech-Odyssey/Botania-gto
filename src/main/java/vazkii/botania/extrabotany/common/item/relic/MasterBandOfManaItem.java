@@ -21,10 +21,9 @@ import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.item.CustomCreativeTabContents;
 import vazkii.botania.common.item.relic.RelicBaubleItem;
 import vazkii.botania.common.item.relic.RelicImpl;
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.common.advancements.ManaChargeTrigger;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 import java.util.Optional;

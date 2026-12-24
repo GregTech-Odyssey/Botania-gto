@@ -33,7 +33,6 @@ import vazkii.botania.api.brew.BrewItem;
 import vazkii.botania.common.brew.BotaniaBrews;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.item.CustomCreativeTabContents;
-
 import vazkii.botania.extrabotany.common.entity.HolyWaterGrenadeEntity;
 
 import java.util.ArrayList;

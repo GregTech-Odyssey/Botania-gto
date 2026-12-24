@@ -11,10 +11,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 import vazkii.botania.api.mana.ManaItemHandler;
+import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
 import vazkii.botania.mixin.LivingEntityAccessor;
 import vazkii.botania.xplat.XplatAbstractions;
-
-import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
 
 public class FruitOfGrisaia implements VoidArchivesVariant {
 

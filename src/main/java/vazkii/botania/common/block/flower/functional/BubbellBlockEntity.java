@@ -9,7 +9,7 @@
 package vazkii.botania.common.block.flower.functional;
 
 import com.suried.gtoutils.spatial.BlockRange;
-import com.suried.gtoutils.spatial.LevelSections;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -64,7 +64,7 @@ public class BubbellBlockEntity extends FunctionalFlowerBlockEntity {
 			}
 
 			List<BlockPos> water = new ArrayList<>();
-			LevelSections.inRange(getLevel(), getEffectivePos(), BlockRange.sphereSq((long) range * range - 1),
+			LevelSectionScanner.inRange(getLevel(), getEffectivePos(), BlockRange.sphereSq((long) range * range - 1),
 					state -> state.is(Blocks.WATER), Integer.MAX_VALUE, water);
 			for (BlockPos pos : water) {
 				getLevel().setBlock(pos, BotaniaBlocks.fakeAir.defaultBlockState(), Block.UPDATE_CLIENTS);

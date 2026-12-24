@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.brew;
-import vazkii.botania.common.brew.*;
 
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
@@ -19,6 +18,7 @@ import net.minecraft.world.item.Items;
 
 import vazkii.botania.api.BotaniaAPI;
 import vazkii.botania.api.brew.Brew;
+import vazkii.botania.common.brew.*;
 import vazkii.botania.common.brew.BotaniaBrews;
 import vazkii.botania.common.helper.ItemNBTHelper;
 

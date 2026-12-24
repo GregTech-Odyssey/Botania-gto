@@ -1,5 +1,7 @@
 package vazkii.botania.common.block.flower.generating;
 
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,17 +21,18 @@ import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
+import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.common.block.flower.functional.DaffomillBlockEntity;
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.helper.PlayerHelper;
-
 import vazkii.botania.extrabotany.api.block.PassiveFlower;
 import vazkii.botania.extrabotany.api.level.Wind;
-import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.extrabotany.common.lib.ExtraBotanyTags;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
-import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.extrabotany.common.util.SoundEventUtil;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
+
+import java.util.ArrayList;
 
 import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;
 
@@ -133,12 +136,11 @@ public class BellflowerBlockEntity extends GeneratingFlowerBlockEntity implement
 		int negative = 0;
 
 		BlockPos pos = getEffectivePos();
-		for (BlockPos pos_ : BlockPos.betweenClosed(
-				pos.offset(-getSpaceRequire(), 0, -getSpaceRequire()),
-				pos.offset(getSpaceRequire(), getSpaceRequire(), getSpaceRequire()))) {
-			if (pos_.equals(pos)) {
-				continue;
-			}
+		int range = getSpaceRequire();
+		var candidates = new ArrayList<BlockPos>();
+		LevelSectionScanner.betweenClosed(getLevel(), pos.offset(-range, 0, -range), pos.offset(range, range, range),
+				state -> !state.isAir(), (state, candidate) -> !candidate.equals(pos), Integer.MAX_VALUE, candidates);
+		for (BlockPos pos_ : candidates) {
 			BlockState state = getLevel().getBlockState(pos_);
 			if (state.is(ExtrabotanyFlowerBlocks.bellflower) || state.is(ExtrabotanyFlowerBlocks.bellflowerFloating)) {
 				negative++;

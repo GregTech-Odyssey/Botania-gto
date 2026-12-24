@@ -30,13 +30,12 @@ import vazkii.botania.api.block.Wandable;
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.api.mana.ManaPool;
-import vazkii.botania.xplat.XplatAbstractions;
-
+import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.extrabotany.api.gaia.BlockPatternExtend;
 import vazkii.botania.extrabotany.api.gaia.BlockPatternExtendBuilder;
 import vazkii.botania.extrabotany.api.gaia.BlockTagPredicate;
-import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.Optional;
 

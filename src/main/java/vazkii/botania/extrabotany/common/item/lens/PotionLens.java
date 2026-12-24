@@ -13,7 +13,6 @@ import vazkii.botania.api.internal.ManaBurst;
 import vazkii.botania.api.mana.BurstProperties;
 import vazkii.botania.common.brew.BotaniaBrews;
 import vazkii.botania.common.item.lens.Lens;
-
 import vazkii.botania.extrabotany.common.brew.BrewUtil;
 
 public class PotionLens extends Lens {

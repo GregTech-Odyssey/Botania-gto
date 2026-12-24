@@ -8,10 +8,9 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import vazkii.botania.common.item.BotaniaItems;
-
-import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.common.item.BotaniaItems;
+import vazkii.botania.common.item.ExtraBotanyItems;
 
 import java.util.EnumMap;
 import java.util.function.Supplier;

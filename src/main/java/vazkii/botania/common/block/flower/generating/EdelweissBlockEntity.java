@@ -20,11 +20,10 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
-import vazkii.botania.common.helper.PlayerHelper;
-
-import vazkii.botania.extrabotany.api.recipe.EdelweissRecipe;
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.common.crafting.ExtraBotanyRecipeTypes;
+import vazkii.botania.common.helper.PlayerHelper;
+import vazkii.botania.extrabotany.api.recipe.EdelweissRecipe;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 

@@ -2,14 +2,16 @@ package vazkii.botania.mythicbotany.patchouli;
 
 import com.google.gson.annotations.SerializedName;
 import com.mojang.blaze3d.systems.RenderSystem;
-import vazkii.botania.mythicbotany.MythicBotany;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+
 import vazkii.botania.client.patchouli.component.ManaComponent;
+import vazkii.botania.mythicbotany.MythicBotany;
 import vazkii.patchouli.api.IVariable;
 import vazkii.patchouli.client.book.BookContentsBuilder;
 import vazkii.patchouli.client.book.BookEntry;
@@ -21,89 +23,89 @@ import java.util.ArrayList;
 
 public class PageRitualInfo extends PageRuneRitualBase {
 
-    public static final ResourceLocation OVERLAY_TEXTURE = MythicBotany.resource("textures/gui/patchouli_ritual_info.png");
+	public static final ResourceLocation OVERLAY_TEXTURE = MythicBotany.resource("textures/gui/patchouli_ritual_info.png");
 
-    @SerializedName("text")
-    public String text;
+	@SerializedName("text")
+	public String text;
 
-    private transient ManaComponent manaComponent;
-    private transient BookTextRenderer desc;
+	private transient ManaComponent manaComponent;
+	private transient BookTextRenderer desc;
 
-    @Override
-    public void build(Level level, BookEntry entry, BookContentsBuilder builder, int pageNum) {
-        super.build(level, entry, builder, pageNum);
-        this.manaComponent = new ManaComponent();
-        this.manaComponent.build((GuiBook.PAGE_WIDTH / 2) - 51, 115, pageNum);
-        if (this.recipe != null) {
-            ArrayList<ItemStack> outputs = new ArrayList<>();
-            //noinspection CollectionAddAllCanBeReplacedWithConstructor
-            outputs.addAll(this.recipe.getOutputs());
-            if (this.recipe.getSpecialOutput() != null) {
-                outputs.addAll(this.recipe.getSpecialOutput().getJeiOutputItems());
-            }
-            for (ItemStack stack : outputs) {
-                entry.addRelevantStack(builder, stack, pageNum);
-            }
-        }
-    }
+	@Override
+	public void build(Level level, BookEntry entry, BookContentsBuilder builder, int pageNum) {
+		super.build(level, entry, builder, pageNum);
+		this.manaComponent = new ManaComponent();
+		this.manaComponent.build((GuiBook.PAGE_WIDTH / 2) - 51, 115, pageNum);
+		if (this.recipe != null) {
+			ArrayList<ItemStack> outputs = new ArrayList<>();
+			//noinspection CollectionAddAllCanBeReplacedWithConstructor
+			outputs.addAll(this.recipe.getOutputs());
+			if (this.recipe.getSpecialOutput() != null) {
+				outputs.addAll(this.recipe.getSpecialOutput().getJeiOutputItems());
+			}
+			for (ItemStack stack : outputs) {
+				entry.addRelevantStack(builder, stack, pageNum);
+			}
+		}
+	}
 
-    @Override
-    public void onDisplayed(GuiBookEntry parent, int left, int top) {
-        super.onDisplayed(parent, left, top);
-        if (this.text != null) {
-            Component tc = this.text.isEmpty() ? Component.empty() : (parent.book.i18n ? Component.translatable(this.text) : Component.literal(this.text));
-            this.desc = new BookTextRenderer(parent, tc, 1, 64);
-        }
-    }
+	@Override
+	public void onDisplayed(GuiBookEntry parent, int left, int top) {
+		super.onDisplayed(parent, left, top);
+		if (this.text != null) {
+			Component tc = this.text.isEmpty() ? Component.empty() : (parent.book.i18n ? Component.translatable(this.text) : Component.literal(this.text));
+			this.desc = new BookTextRenderer(parent, tc, 1, 64);
+		}
+	}
 
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
-        RenderSystem.enableBlend();
-        graphics.blit(OVERLAY_TEXTURE, 0, 0, 0, 0, GuiBook.PAGE_WIDTH, GuiBook.PAGE_HEIGHT, 256, 256);
-        this.renderInputs(graphics, mouseX, mouseY, partialTicks);
-        this.renderOutputs(graphics, mouseX, mouseY, partialTicks);
-        this.renderManaBar(graphics, mouseX, mouseY, partialTicks);
-        if (this.desc != null) {
-            this.desc.render(graphics, mouseX, mouseY);
-        }
-    }
+	@Override
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+		super.render(graphics, mouseX, mouseY, partialTicks);
+		RenderSystem.enableBlend();
+		graphics.blit(OVERLAY_TEXTURE, 0, 0, 0, 0, GuiBook.PAGE_WIDTH, GuiBook.PAGE_HEIGHT, 256, 256);
+		this.renderInputs(graphics, mouseX, mouseY, partialTicks);
+		this.renderOutputs(graphics, mouseX, mouseY, partialTicks);
+		this.renderManaBar(graphics, mouseX, mouseY, partialTicks);
+		if (this.desc != null) {
+			this.desc.render(graphics, mouseX, mouseY);
+		}
+	}
 
-    private void renderInputs(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        if (this.recipe != null) {
-            ArrayList<Ingredient> inputs = new ArrayList<>();
-            //noinspection CollectionAddAllCanBeReplacedWithConstructor
-            inputs.addAll(this.recipe.getInputs());
-            if (this.recipe.getSpecialInput() != null) {
-                inputs.addAll(this.recipe.getSpecialInput().getJeiInputItems());
-            }
-            int startX = (GuiBook.PAGE_WIDTH / 2) - (8 * inputs.size());
-            for (int i = 0; i < inputs.size(); i++) {
-                this.parent.renderIngredient(graphics, startX + (16 * i), 12, mouseX, mouseY, inputs.get(i));
-            }
-        }
-    }
+	private void renderInputs(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		if (this.recipe != null) {
+			ArrayList<Ingredient> inputs = new ArrayList<>();
+			//noinspection CollectionAddAllCanBeReplacedWithConstructor
+			inputs.addAll(this.recipe.getInputs());
+			if (this.recipe.getSpecialInput() != null) {
+				inputs.addAll(this.recipe.getSpecialInput().getJeiInputItems());
+			}
+			int startX = (GuiBook.PAGE_WIDTH / 2) - (8 * inputs.size());
+			for (int i = 0; i < inputs.size(); i++) {
+				this.parent.renderIngredient(graphics, startX + (16 * i), 12, mouseX, mouseY, inputs.get(i));
+			}
+		}
+	}
 
-    private void renderOutputs(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        if (this.recipe != null) {
-            ArrayList<ItemStack> outputs = new ArrayList<>();
-            //noinspection CollectionAddAllCanBeReplacedWithConstructor
-            outputs.addAll(this.recipe.getOutputs());
-            if (this.recipe.getSpecialOutput() != null) {
-                outputs.addAll(this.recipe.getSpecialOutput().getJeiOutputItems());
-            }
-            int startX = (GuiBook.PAGE_WIDTH / 2) - (8 * outputs.size());
-            for (int i = 0; i < outputs.size(); i++) {
-                this.parent.renderItemStack(graphics, startX + (16 * i), 41, mouseX, mouseY, outputs.get(i));
-            }
-        }
-    }
+	private void renderOutputs(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		if (this.recipe != null) {
+			ArrayList<ItemStack> outputs = new ArrayList<>();
+			//noinspection CollectionAddAllCanBeReplacedWithConstructor
+			outputs.addAll(this.recipe.getOutputs());
+			if (this.recipe.getSpecialOutput() != null) {
+				outputs.addAll(this.recipe.getSpecialOutput().getJeiOutputItems());
+			}
+			int startX = (GuiBook.PAGE_WIDTH / 2) - (8 * outputs.size());
+			for (int i = 0; i < outputs.size(); i++) {
+				this.parent.renderItemStack(graphics, startX + (16 * i), 41, mouseX, mouseY, outputs.get(i));
+			}
+		}
+	}
 
-    private void renderManaBar(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        if (this.recipe != null && this.recipe.getMana() > 0) {
-            this.manaComponent.mana = IVariable.wrap(this.recipe.getMana());
-            this.manaComponent.onVariablesAvailable(v -> v);
-            this.manaComponent.render(graphics, this.parent, partialTicks, mouseX, mouseY);
-        }
-    }
+	private void renderManaBar(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+		if (this.recipe != null && this.recipe.getMana() > 0) {
+			this.manaComponent.mana = IVariable.wrap(this.recipe.getMana());
+			this.manaComponent.onVariablesAvailable(v -> v);
+			this.manaComponent.render(graphics, this.parent, partialTicks, mouseX, mouseY);
+		}
+	}
 }

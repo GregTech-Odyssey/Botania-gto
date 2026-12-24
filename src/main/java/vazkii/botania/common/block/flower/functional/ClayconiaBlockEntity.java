@@ -22,6 +22,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
+import vazkii.botania.common.helper.BlockScan;
 import vazkii.botania.xplat.BotaniaConfig;
 
 import java.util.ArrayList;
@@ -72,16 +73,8 @@ public class ClayconiaBlockEntity extends FunctionalFlowerBlockEntity {
 		int range = getRange();
 		int rangeY = getRangeY();
 
-		for (int i = -range; i < range + 1; i++) {
-			for (int j = -rangeY; j < rangeY + 1; j++) {
-				for (int k = -range; k < range + 1; k++) {
-					BlockPos pos = getEffectivePos().offset(i, j, k);
-					BlockState state = getLevel().getBlockState(pos);
-					if (state.is(BlockTags.SAND)) {
-						possibleCoords.add(pos);
-					}
-				}
-			}
+		for (BlockPos pos : BlockScan.xyz(getLevel(), getEffectivePos(), range, rangeY, range, state -> state.is(BlockTags.SAND))) {
+			possibleCoords.add(pos);
 		}
 
 		if (possibleCoords.isEmpty()) {

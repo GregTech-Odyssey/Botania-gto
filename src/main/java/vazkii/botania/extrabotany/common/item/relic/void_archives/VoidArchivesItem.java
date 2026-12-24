@@ -23,14 +23,13 @@ import vazkii.botania.api.item.Relic;
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.item.CustomCreativeTabContents;
+import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.relic.RelicImpl;
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.api.ExtraBotanyAPI;
 import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
-import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.extrabotany.common.item.relic.void_archives.variants.*;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.ArrayList;
 import java.util.List;

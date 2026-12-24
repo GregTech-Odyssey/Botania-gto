@@ -8,6 +8,9 @@
  */
 package vazkii.botania.common.item;
 
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -28,11 +31,13 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import vazkii.botania.api.BotaniaForgeCapabilities;
 import vazkii.botania.api.block.HornHarvestable;
 import vazkii.botania.api.block.HornHarvestable.EnumHornType;
 import vazkii.botania.common.block.flower.functional.BergamuteBlockEntity;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.lib.BotaniaTags;
+import vazkii.botania.forge.CapabilityUtil;
 import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.ArrayList;
@@ -72,15 +77,18 @@ public class HornItem extends Item {
 		}
 	}
 
-	private static boolean canHarvest(Level level, ItemStack stack, BlockPos pos,
+	private static boolean canHarvest(Level level, ItemStack stack, BlockPos pos, BlockState state,
 			@Nullable LivingEntity user, EnumHornType type) {
-		BlockState state = level.getBlockState(pos);
-		BlockEntity be = level.getBlockEntity(pos);
+		BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
 
 		HornHarvestable harvestable = XplatAbstractions.INSTANCE.findHornHarvestable(level, pos, state, be);
 		if (harvestable != null) {
 			return harvestable.canHornHarvest(level, pos, stack, type, user);
 		}
+		return matchesHorn(state, type);
+	}
+
+	private static boolean matchesHorn(BlockState state, EnumHornType type) {
 		return switch (type) {
 			default -> state.getBlock() instanceof BushBlock && !state.is(BotaniaTags.Blocks.SPECIAL_FLOWERS)
 					|| state.is(BotaniaTags.Blocks.HORN_OF_THE_WILD_BREAKABLE);
@@ -91,29 +99,26 @@ public class HornItem extends Item {
 	}
 
 	public static void breakGrass(Level world, ItemStack stack, BlockPos srcPos, @Nullable LivingEntity user) {
-		EnumHornType type = null;
+		EnumHornType type;
 		if (stack.is(BotaniaItems.grassHorn)) {
 			type = EnumHornType.WILD;
 		} else if (stack.is(BotaniaItems.leavesHorn)) {
 			type = EnumHornType.CANOPY;
 		} else if (stack.is(BotaniaItems.snowHorn)) {
 			type = EnumHornType.COVERING;
+		} else {
+			return;
 		}
 
 		int range = 12 - type.ordinal() * 3;
 		int rangeY = 3 + type.ordinal() * 4;
 		List<BlockPos> coords = new ArrayList<>();
 
-		for (BlockPos pos : BlockPos.betweenClosed(srcPos.offset(-range, -rangeY, -range),
-				srcPos.offset(range, rangeY, range))) {
-			if (BergamuteBlockEntity.isBergamuteNearby(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)) {
-				continue;
-			}
-
-			if (HornItem.canHarvest(world, stack, pos, user, type)) {
-				coords.add(pos.immutable());
-			}
-		}
+		LevelSectionScanner.inRange(world, srcPos, BlockRange.box(range, rangeY, range),
+				state -> matchesHorn(state, type) || CapabilityUtil.mayProvide(BotaniaForgeCapabilities.HORN_HARVEST, state),
+				(state, pos) -> !BergamuteBlockEntity.isBergamuteNearby(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)
+						&& canHarvest(world, stack, pos, state, user, type),
+				Integer.MAX_VALUE, coords);
 
 		Collections.shuffle(coords);
 

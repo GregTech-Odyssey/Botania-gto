@@ -1,5 +1,7 @@
 package vazkii.botania.extrabotany.common.item.equipment.bauble;
 
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -16,6 +18,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 
 import vazkii.botania.common.item.equipment.bauble.BaubleItem;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class FrostRingItem extends BaubleItem {
@@ -62,19 +65,15 @@ public class FrostRingItem extends BaubleItem {
 		if (living.onGround()) {
 			BlockState blockstate = Blocks.OBSIDIAN.defaultBlockState();
 			int i = Math.min(16, 2 + levelConflicting);
-			BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
-
-			for (BlockPos blockpos : BlockPos.betweenClosed(pos.offset(-i, -1, -i), pos.offset(i, -1, i))) {
-				if (blockpos.closerToCenterThan(living.position(), i)) {
-					blockpos$mutableblockpos.set(blockpos.getX(), blockpos.getY() + 1, blockpos.getZ());
-					BlockState blockstate1 = level.getBlockState(blockpos$mutableblockpos);
-					if (blockstate1.isAir()) {
-						BlockState blockstate2 = level.getBlockState(blockpos);
-						if (blockstate2 == Blocks.LAVA.defaultBlockState() && blockstate.canSurvive(level, blockpos) && level.isUnobstructed(blockstate, blockpos, CollisionContext.empty())) {
-							level.setBlockAndUpdate(blockpos, blockstate);
-							level.scheduleTick(blockpos, Blocks.OBSIDIAN, Mth.nextInt(living.getRandom(), 60, 120));
-						}
-					}
+			var lava = new ArrayList<BlockPos>();
+			LevelSectionScanner.betweenClosed(level, pos.offset(-i, -1, -i), pos.offset(i, -1, i),
+					state -> state == Blocks.LAVA.defaultBlockState(),
+					(state, candidate) -> candidate.closerToCenterThan(living.position(), i), Integer.MAX_VALUE, lava);
+			for (BlockPos blockpos : lava) {
+				if (level.getBlockState(blockpos) == Blocks.LAVA.defaultBlockState() && level.getBlockState(blockpos.above()).isAir()
+						&& blockstate.canSurvive(level, blockpos) && level.isUnobstructed(blockstate, blockpos, CollisionContext.empty())) {
+					level.setBlockAndUpdate(blockpos, blockstate);
+					level.scheduleTick(blockpos, Blocks.OBSIDIAN, Mth.nextInt(living.getRandom(), 60, 120));
 				}
 			}
 		}

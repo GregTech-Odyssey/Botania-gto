@@ -14,10 +14,9 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
-
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
-import vazkii.botania.mixin.extrabotany.accessor.LightningBoltAccessor;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
+import vazkii.botania.mixin.extrabotany.accessor.LightningBoltAccessor;
 
 import java.util.List;
 

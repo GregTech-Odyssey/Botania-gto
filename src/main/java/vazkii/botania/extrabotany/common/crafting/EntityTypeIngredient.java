@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.crafting;
-import vazkii.botania.common.crafting.*;
 
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.JsonArray;
@@ -10,6 +9,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 
+import vazkii.botania.common.crafting.*;
 import vazkii.botania.extrabotany.api.recipe.EntityIngredient;
 
 import java.util.Collection;

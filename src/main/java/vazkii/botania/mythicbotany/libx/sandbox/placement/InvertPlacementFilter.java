@@ -3,6 +3,7 @@ package vazkii.botania.mythicbotany.libx.sandbox.placement;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
@@ -17,32 +18,32 @@ import javax.annotation.Nonnull;
  */
 public class InvertPlacementFilter extends PlacementFilter {
 
-    public static final Codec<InvertPlacementFilter> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            PlacementModifier.CODEC.fieldOf("filter").flatXmap(
-                    modifier -> modifier instanceof PlacementFilter filter ? DataResult.success(filter) : DataResult.error(() -> "Can only invert placement filters, not modifiers. Invalid filter: " + modifier),
-                    DataResult::success
-            ).forGetter(filter -> filter.filter)
-    ).apply(instance, InvertPlacementFilter::new));
-    
-    public static final PlacementModifierType<InvertPlacementFilter> TYPE = () -> CODEC;
+	public static final Codec<InvertPlacementFilter> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			PlacementModifier.CODEC.fieldOf("filter").flatXmap(
+					modifier -> modifier instanceof PlacementFilter filter ? DataResult.success(filter) : DataResult.error(() -> "Can only invert placement filters, not modifiers. Invalid filter: " + modifier),
+					DataResult::success
+			).forGetter(filter -> filter.filter)
+	).apply(instance, InvertPlacementFilter::new));
 
-    private final PlacementFilter filter;
+	public static final PlacementModifierType<InvertPlacementFilter> TYPE = () -> CODEC;
 
-    /**
-     * Creates a new {@link InvertPlacementFilter}.
-     */
-    public InvertPlacementFilter(PlacementFilter filter) {
-        this.filter = filter;
-    }
-    
-    @Nonnull
-    @Override
-    public PlacementModifierType<?> type() {
-        return TYPE;
-    }
+	private final PlacementFilter filter;
 
-    @Override
-    protected boolean shouldPlace(@Nonnull PlacementContext context, @Nonnull RandomSource random, @Nonnull BlockPos pos) {
-        return this.filter.getPositions(context, random, pos).findAny().isEmpty();
-    }
+	/**
+	 * Creates a new {@link InvertPlacementFilter}.
+	 */
+	public InvertPlacementFilter(PlacementFilter filter) {
+		this.filter = filter;
+	}
+
+	@Nonnull
+	@Override
+	public PlacementModifierType<?> type() {
+		return TYPE;
+	}
+
+	@Override
+	protected boolean shouldPlace(@Nonnull PlacementContext context, @Nonnull RandomSource random, @Nonnull BlockPos pos) {
+		return this.filter.getPositions(context, random, pos).findAny().isEmpty();
+	}
 }

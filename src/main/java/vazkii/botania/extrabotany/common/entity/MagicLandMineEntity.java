@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.entity;
-import vazkii.botania.common.entity.*;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -20,6 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.client.fx.WispParticleData;
+import vazkii.botania.common.entity.*;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.proxy.Proxy;
 

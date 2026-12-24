@@ -1,24 +1,22 @@
 package vazkii.botania.extrabotany.common.item.equipment.bauble;
 
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.handler.EquipmentHandler;
-import vazkii.botania.common.item.equipment.bauble.BaubleItem;
-
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import vazkii.botania.extrabotany.common.entity.AuraFireEntity;
-import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.common.item.equipment.bauble.BaubleItem;
+import vazkii.botania.extrabotany.common.entity.AuraFireEntity;
 import vazkii.botania.extrabotany.common.util.SoundEventUtil;
-import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketJingwei;
 import vazkii.botania.extrabotany.forge.network.ForgePacketHandler;
+import vazkii.botania.extrabotany.network.serverbound.LeftClickPacketJingwei;
 
 @Mod.EventBusSubscriber(modid = "extrabotany")
 public class FeatherOfJingweiItem extends BaubleItem {

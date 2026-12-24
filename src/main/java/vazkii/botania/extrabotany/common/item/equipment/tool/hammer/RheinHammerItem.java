@@ -12,24 +12,23 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.item.Relic;
 import vazkii.botania.common.helper.PlayerHelper;
+import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.relic.RelicImpl;
-import vazkii.botania.xplat.XplatAbstractions;
-
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import vazkii.botania.extrabotany.api.item.IAerialite;
 import vazkii.botania.extrabotany.api.item.IOrichalcos;
 import vazkii.botania.extrabotany.api.item.IPhotonium;
 import vazkii.botania.extrabotany.api.item.IShadowium;
-import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.extrabotany.common.item.material.HammerTiers;
 import vazkii.botania.extrabotany.common.lib.LibAdvancementNames;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 import java.util.Locale;

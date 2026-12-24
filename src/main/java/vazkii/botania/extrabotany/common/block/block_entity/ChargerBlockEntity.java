@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.block.block_entity;
-import vazkii.botania.common.block.block_entity.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,13 +20,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.mana.ManaItem;
+import vazkii.botania.common.block.block_entity.*;
 import vazkii.botania.common.block.block_entity.ExposedSimpleInventoryBlockEntity;
 import vazkii.botania.common.block.block_entity.mana.BellowsBlockEntity;
 import vazkii.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
+import vazkii.botania.extrabotany.api.block.Charger;
 import vazkii.botania.xplat.BotaniaConfig;
 import vazkii.botania.xplat.XplatAbstractions;
-
-import vazkii.botania.extrabotany.api.block.Charger;
 
 import java.util.ArrayList;
 import java.util.List;

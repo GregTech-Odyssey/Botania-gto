@@ -8,6 +8,9 @@
  */
 package vazkii.botania.common.item.rod;
 
+import com.suried.gtoutils.spatial.BlockRange;
+import com.suried.gtoutils.spatial.LevelSectionScanner;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
@@ -80,35 +83,26 @@ public class TerraFirmaRodItem extends Item {
 
 		List<CoordsWithBlock> blocks = new ArrayList<>();
 
-		for (BlockPos pos : BlockPos.betweenClosed(startCenter.offset(-range, -range, -range), startCenter.offset(range, range, range))) {
-			BlockState state = world.getBlockState(pos);
-			if (state.isAir()) {
-				continue;
-			}
-
-			if (state.is(BotaniaTags.Blocks.TERRAFORMABLE)) {
-				List<BlockPos> airBlocks = new ArrayList<>();
-
-				for (Direction dir : Direction.Plane.HORIZONTAL) {
-					BlockPos pos_ = pos.relative(dir);
-					BlockState state_ = world.getBlockState(pos_);
-					Block block_ = state_.getBlock();
-					if (state_.isAir() || state_.canBeReplaced()
-							|| block_ instanceof FlowerBlock && !state_.is(BotaniaTags.Blocks.SPECIAL_FLOWERS)
-							|| block_ instanceof DoublePlantBlock) {
-						airBlocks.add(pos_);
-					}
-				}
-
-				if (!airBlocks.isEmpty()) {
-					if (pos.getY() > startCenter.getY()) {
-						blocks.add(new CoordsWithBlock(pos, Blocks.AIR));
-					} else {
-						for (BlockPos coords : airBlocks) {
-							if (!world.isEmptyBlock(coords.below())) {
-								blocks.add(new CoordsWithBlock(coords, Blocks.DIRT));
-							}
+		var exposed = new ArrayList<BlockPos>();
+		var neighbor = new BlockPos.MutableBlockPos();
+		LevelSectionScanner.inRange(world, startCenter, BlockRange.box(range),
+				state -> !state.isAir() && state.is(BotaniaTags.Blocks.TERRAFORMABLE),
+				(state, pos) -> {
+					for (Direction dir : Direction.Plane.HORIZONTAL) {
+						if (canTerraformInto(world.getBlockState(neighbor.setWithOffset(pos, dir)))) {
+							return true;
 						}
+					}
+					return false;
+				}, Integer.MAX_VALUE, exposed);
+		for (BlockPos pos : exposed) {
+			if (pos.getY() > startCenter.getY()) {
+				blocks.add(new CoordsWithBlock(pos, Blocks.AIR));
+			} else {
+				for (Direction dir : Direction.Plane.HORIZONTAL) {
+					neighbor.setWithOffset(pos, dir);
+					if (canTerraformInto(world.getBlockState(neighbor)) && !world.isEmptyBlock(neighbor.below())) {
+						blocks.add(new CoordsWithBlock(neighbor, Blocks.DIRT));
 					}
 				}
 			}
@@ -131,6 +125,12 @@ public class TerraFirmaRodItem extends Item {
 				}
 			}
 		}
+	}
+
+	private static boolean canTerraformInto(BlockState state) {
+		return state.isAir() || state.canBeReplaced()
+				|| state.getBlock() instanceof FlowerBlock && !state.is(BotaniaTags.Blocks.SPECIAL_FLOWERS)
+				|| state.getBlock() instanceof DoublePlantBlock;
 	}
 
 	private static class CoordsWithBlock extends BlockPos {

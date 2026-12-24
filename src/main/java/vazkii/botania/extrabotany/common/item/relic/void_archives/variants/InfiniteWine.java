@@ -22,10 +22,9 @@ import vazkii.botania.api.brew.Brew;
 import vazkii.botania.api.brew.BrewItem;
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.helper.ItemNBTHelper;
-import vazkii.botania.xplat.XplatAbstractions;
-
 import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
 import vazkii.botania.extrabotany.common.lib.LibBrewNames;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 

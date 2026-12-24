@@ -40,6 +40,7 @@ import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.client.gui.ItemsRemainingRenderHandler;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.helper.BlockProviderHelper;
+import vazkii.botania.common.helper.BlockScan;
 import vazkii.botania.common.helper.ItemNBTHelper;
 import vazkii.botania.common.helper.PlayerHelper;
 import vazkii.botania.common.item.equipment.tool.ToolCommons;
@@ -243,20 +244,11 @@ public class AstrolabeItem extends Item {
 		int yOff = pitchedVertically ? 0 : range;
 		int zOff = axisX || pitchedVertically ? range : 0;
 
-		for (int x = -xOff; x < xOff + 1; x++) {
-			for (int y = 0; y < yOff * 2 + 1; y++) {
-				for (int z = -zOff; z < zOff + 1; z++) {
-					int xp = pos.getX() + x + dir.getStepX();
-					int yp = pos.getY() + y + dir.getStepY();
-					int zp = pos.getZ() + z + dir.getStepZ();
-
-					BlockPos newPos = new BlockPos(xp, yp, zp);
-					BlockState state = ctx.getLevel().getBlockState(newPos);
-					if (ctx.getLevel().getWorldBorder().isWithinBounds(newPos)
-							&& (state.isAir() || state.canBeReplaced() || state.canBeReplaced(ctx))) {
-						coords.add(newPos);
-					}
-				}
+		BlockPos center = pos.relative(dir).above(yOff);
+		for (BlockPos candidate : BlockScan.xyz(ctx.getLevel(), center, xOff, yOff, zOff,
+				state -> state.isAir() || state.canBeReplaced() || state.canBeReplaced(ctx))) {
+			if (ctx.getLevel().getWorldBorder().isWithinBounds(candidate)) {
+				coords.add(candidate);
 			}
 		}
 

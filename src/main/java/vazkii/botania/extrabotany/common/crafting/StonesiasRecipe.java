@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.crafting;
-import vazkii.botania.common.crafting.*;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
@@ -13,8 +12,8 @@ import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
 
 import vazkii.botania.api.recipe.StateIngredient;
+import vazkii.botania.common.crafting.*;
 import vazkii.botania.common.crafting.StateIngredientHelper;
-
 import vazkii.botania.extrabotany.api.recipe.StonesiaRecipe;
 
 public class StonesiasRecipe implements StonesiaRecipe {

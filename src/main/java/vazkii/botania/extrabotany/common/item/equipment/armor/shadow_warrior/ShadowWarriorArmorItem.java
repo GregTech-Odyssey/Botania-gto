@@ -26,7 +26,6 @@ import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.handler.PixieHandler;
 import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.equipment.armor.manasteel.ManasteelArmorItem;
-
 import vazkii.botania.extrabotany.api.ExtraBotanyAPI;
 import vazkii.botania.extrabotany.api.item.IShadowium;
 import vazkii.botania.extrabotany.client.lib.ResourcesLib;

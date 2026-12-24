@@ -17,11 +17,10 @@ import org.jetbrains.annotations.NotNull;
 
 import vazkii.botania.api.item.Relic;
 import vazkii.botania.common.advancements.UseItemSuccessTrigger;
-import vazkii.botania.common.item.relic.RelicImpl;
-import vazkii.botania.xplat.XplatAbstractions;
-
-import vazkii.botania.extrabotany.common.item.RewardBagItem;
 import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.common.item.relic.RelicImpl;
+import vazkii.botania.extrabotany.common.item.RewardBagItem;
+import vazkii.botania.xplat.XplatAbstractions;
 
 import java.util.List;
 

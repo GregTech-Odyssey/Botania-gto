@@ -11,8 +11,6 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import vazkii.botania.api.ServiceUtil;
-
 import vazkii.botania.extrabotany.api.item.CoreOfTheVoidVariant;
 import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
 

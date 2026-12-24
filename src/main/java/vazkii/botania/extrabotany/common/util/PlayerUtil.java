@@ -13,8 +13,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
-
 import net.minecraftforge.common.util.FakePlayerFactory;
+
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
 import java.util.UUID;

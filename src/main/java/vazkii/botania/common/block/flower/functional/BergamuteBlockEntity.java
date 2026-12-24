@@ -9,6 +9,7 @@
 package vazkii.botania.common.block.flower.functional;
 
 import com.mojang.datafixers.util.Pair;
+import com.suried.gtoutils.spatial.BlockRange;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -21,15 +22,15 @@ import vazkii.botania.api.block_entity.SpecialFlowerBlockEntity;
 import vazkii.botania.client.fx.SparkleParticleData;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
 import vazkii.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
+import vazkii.botania.common.handler.BotaniaBlockEntityIndexes;
 
-import java.util.*;
+import java.util.function.Predicate;
 
 public class BergamuteBlockEntity extends SpecialFlowerBlockEntity {
 	private static final int RANGE = 4;
 	private static final int UPDATE_INTERVAL = 40;
-	private static final Set<BergamuteBlockEntity> clientFlowers = Collections.newSetFromMap(new WeakHashMap<>());
-	private static final Set<BergamuteBlockEntity> serverFlowers = Collections.newSetFromMap(new WeakHashMap<>());
-	private boolean disabled = false;
+	private static final int SEARCH_RADIUS = RANGE + BotaniaBlockEntityIndexes.FLOWER_OFFSET;
+	private boolean disabled = true;
 	private long lastUpdate = -UPDATE_INTERVAL;
 
 	public BergamuteBlockEntity(BlockPos pos, BlockState state) {
@@ -46,45 +47,43 @@ public class BergamuteBlockEntity extends SpecialFlowerBlockEntity {
 		lastUpdate = getLevel().getGameTime();
 
 		disabled = getLevel().hasNeighborSignal(getBlockPos());
-		if (getLevel().isClientSide) {
-			clientFlowers.add(this);
-		} else {
-			serverFlowers.add(this);
-		}
 	}
 
 	@Override
 	public void setRemoved() {
+		disabled = true;
+		lastUpdate = -UPDATE_INTERVAL;
 		super.setRemoved();
-		if (getLevel().isClientSide) {
-			clientFlowers.remove(this);
-		} else {
-			serverFlowers.remove(this);
-		}
 	}
 
 	public static Pair<Integer, BergamuteBlockEntity> getBergamutesNearby(Level level, double x, double y, double z, int maxCount) {
-		int count = 0;
-		BergamuteBlockEntity tile = null;
+		class Counter implements Predicate<BergamuteBlockEntity> {
+			int count;
+			BergamuteBlockEntity first;
 
-		for (BergamuteBlockEntity f : level.isClientSide ? clientFlowers : serverFlowers) {
-			if (!f.disabled
-					&& level == f.level
-					&& f.getEffectivePos().distToCenterSqr(x, y, z) <= RANGE * RANGE) {
-				count++;
-				if (count == 1) {
-					tile = f;
+			@Override
+			public boolean test(BergamuteBlockEntity flower) {
+				if (flower.inRange(x, y, z)) {
+					if (count++ == 0) {
+						first = flower;
+					}
+					return count >= maxCount;
 				}
-				if (count >= maxCount) {
-					break;
-				}
+				return false;
 			}
 		}
-		return Pair.of(count, tile);
+		Counter counter = new Counter();
+		BotaniaBlockEntityIndexes.BERGAMUTES.findAny(level, Mth.floor(x), Mth.floor(y), Mth.floor(z), BlockRange.box(SEARCH_RADIUS), counter);
+		return Pair.of(counter.count, counter.first);
+	}
+
+	private boolean inRange(double x, double y, double z) {
+		return !disabled && getEffectivePos().distToCenterSqr(x, y, z) <= RANGE * RANGE;
 	}
 
 	public static boolean isBergamuteNearby(Level level, double x, double y, double z) {
-		return getBergamutesNearby(level, x, y, z, 1).getFirst() > 0;
+		return BotaniaBlockEntityIndexes.BERGAMUTES.findAny(level, Mth.floor(x), Mth.floor(y), Mth.floor(z),
+				BlockRange.box(SEARCH_RADIUS), flower -> flower.inRange(x, y, z)) != null;
 	}
 
 	public static boolean isBergamuteOccludingVibration(Level level, Vec3 sourcePos, Vec3 destPos) {
@@ -106,21 +105,20 @@ public class BergamuteBlockEntity extends SpecialFlowerBlockEntity {
 		double vibrationTravelDist = vibrationTravelVector.length();
 		Vec3 vibrationTravelDir = vibrationTravelVector.normalize();
 
-		for (BergamuteBlockEntity f : level.isClientSide ? clientFlowers : serverFlowers) {
-			if (f.disabled || f.level != level) {
-				continue;
+		BlockPos center = BlockPos.containing(sourceCenterPos.lerp(destCenterPos, 0.5));
+		BlockRange bounds = BlockRange.box(SEARCH_RADIUS + Mth.ceil(Math.abs(vibrationTravelVector.x) * 0.5),
+				SEARCH_RADIUS + Mth.ceil(Math.abs(vibrationTravelVector.y) * 0.5),
+				SEARCH_RADIUS + Mth.ceil(Math.abs(vibrationTravelVector.z) * 0.5));
+		return BotaniaBlockEntityIndexes.BERGAMUTES.findAny(level, center, bounds, flower -> {
+			if (flower.disabled) {
+				return false;
 			}
-
-			Vec3 flowerPos = f.getEffectivePos().getCenter();
+			Vec3 flowerPos = flower.getEffectivePos().getCenter();
 			Vec3 vecSourceToFlower = sourceCenterPos.vectorTo(flowerPos);
 			double travelPosition = Mth.clamp(vibrationTravelDir.dot(vecSourceToFlower), 0, vibrationTravelDist);
 			Vec3 closestPos = sourceCenterPos.add(vibrationTravelDir.scale(travelPosition));
-			if (flowerPos.distanceToSqr(closestPos) <= RANGE * RANGE) {
-				return true;
-			}
-		}
-
-		return false;
+			return flowerPos.distanceToSqr(closestPos) <= RANGE * RANGE;
+		}) != null;
 	}
 
 	public static void particle(BergamuteBlockEntity berg) {

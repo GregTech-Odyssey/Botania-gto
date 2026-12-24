@@ -1,5 +1,4 @@
 package vazkii.botania.extrabotany.common.entity;
-import vazkii.botania.common.entity.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffect;
@@ -18,9 +17,9 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import vazkii.botania.api.brew.Brew;
-
-import vazkii.botania.extrabotany.common.brew.BrewUtil;
+import vazkii.botania.common.entity.*;
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.extrabotany.common.brew.BrewUtil;
 
 import javax.annotation.Nullable;
 

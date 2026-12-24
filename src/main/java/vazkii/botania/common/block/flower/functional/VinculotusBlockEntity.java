@@ -8,6 +8,8 @@
  */
 package vazkii.botania.common.block.flower.functional;
 
+import com.suried.gtoutils.spatial.BlockRange;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,6 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import vazkii.botania.api.block_entity.FunctionalFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.common.block.BotaniaFlowerBlocks;
+import vazkii.botania.common.handler.BotaniaBlockEntityIndexes;
 import vazkii.botania.common.helper.MathHelper;
 
 import java.util.*;
@@ -25,6 +28,7 @@ import java.util.*;
 public class VinculotusBlockEntity extends FunctionalFlowerBlockEntity {
 	public static final Set<VinculotusBlockEntity> existingFlowers = Collections.newSetFromMap(new WeakHashMap<>());
 	private static final int RANGE = 64;
+	private static final BlockRange SEARCH = BlockRange.box(RANGE + BotaniaBlockEntityIndexes.FLOWER_OFFSET);
 	private static final int TARGET_RANGE = 1;
 
 	public VinculotusBlockEntity(BlockPos pos, BlockState state) {
@@ -70,23 +74,14 @@ public class VinculotusBlockEntity extends FunctionalFlowerBlockEntity {
 		int cost = 50;
 
 		List<VinculotusBlockEntity> possibleFlowers = new ArrayList<>();
-		for (VinculotusBlockEntity flower : existingFlowers) {
-			BlockPos activePos = flower.getEffectivePos();
-
-			if (flower.redstoneSignal > 0 || flower.getMana() <= cost
-					|| flower.getLevel() != entity.level()
-					|| flower.getLevel().getBlockEntity(flower.getBlockPos()) != flower) {
-				continue;
+		BotaniaBlockEntityIndexes.VINCULOTUS.query(entity.level(), BlockPos.containing(targetX, targetY - 1, targetZ), SEARCH, flower -> {
+			if (flower.redstoneSignal > 0 || flower.getMana() <= cost || !existingFlowers.contains(flower)) {
+				return false;
 			}
-
-			double x = activePos.getX() + 0.5;
-			double y = activePos.getY() + 1.5;
-			double z = activePos.getZ() + 0.5;
-
-			if (MathHelper.pointDistanceSpace(x, y, z, targetX, targetY, targetZ) < RANGE) {
-				possibleFlowers.add(flower);
-			}
-		}
+			BlockPos pos = flower.getEffectivePos();
+			return MathHelper.pointDistanceSpace(pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5,
+					targetX, targetY, targetZ) < RANGE;
+		}, possibleFlowers);
 
 		if (!possibleFlowers.isEmpty()) {
 			VinculotusBlockEntity flower = possibleFlowers.get(entity.level().random.nextInt(possibleFlowers.size()));

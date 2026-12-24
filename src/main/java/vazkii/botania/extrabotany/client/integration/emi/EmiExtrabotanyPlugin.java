@@ -13,13 +13,13 @@ import net.minecraft.world.item.crafting.Ingredient;
 
 import org.apache.commons.lang3.StringUtils;
 
-import vazkii.botania.extrabotany.api.recipe.ManaOutputRecipe;
-import vazkii.botania.extrabotany.api.recipe.PedestalRecipe;
-import vazkii.botania.extrabotany.client.integration.emi.recipe.PedestalEmiRecipe;
 import vazkii.botania.common.block.ExtraBotanyBlocks;
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
 import vazkii.botania.common.crafting.ExtraBotanyRecipeTypes;
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.extrabotany.api.recipe.ManaOutputRecipe;
+import vazkii.botania.extrabotany.api.recipe.PedestalRecipe;
+import vazkii.botania.extrabotany.client.integration.emi.recipe.PedestalEmiRecipe;
 
 import java.util.Comparator;
 

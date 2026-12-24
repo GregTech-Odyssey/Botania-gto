@@ -24,7 +24,6 @@ import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.common.item.equipment.armor.manasteel.ManasteelArmorItem;
-
 import vazkii.botania.extrabotany.api.ExtraBotanyAPI;
 import vazkii.botania.extrabotany.client.lib.ResourcesLib;
 import vazkii.botania.extrabotany.common.advancements.HasArmorSetTrigger;

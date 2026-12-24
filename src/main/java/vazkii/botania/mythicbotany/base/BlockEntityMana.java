@@ -24,6 +24,7 @@ import vazkii.botania.api.mana.spark.SparkAttachable;
 import vazkii.botania.common.block.block_entity.BotaniaBlockEntity;
 
 import javax.annotation.Nullable;
+
 import java.util.List;
 
 public abstract class BlockEntityMana extends BotaniaBlockEntity implements SparkAttachable, ManaReceiver, Wandable {

@@ -9,7 +9,6 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.client.model.armor.ArmorModel;
-
 import vazkii.botania.extrabotany.common.item.equipment.armor.goblin_slayer.GoblinSlayerArmorItem;
 import vazkii.botania.extrabotany.common.item.equipment.armor.pleiades_combat_maid.PleiadesCombatMaidArmorItem;
 import vazkii.botania.extrabotany.common.item.equipment.armor.shadow_warrior.ShadowWarriorArmorItem;

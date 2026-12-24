@@ -1,10 +1,12 @@
 package vazkii.botania.mythicbotany.libx.sandbox.surface;
 
 import com.mojang.serialization.Codec;
+
 import net.minecraft.core.Holder;
 import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.SurfaceRules;
+
 import vazkii.botania.mythicbotany.libx.sandbox.SandBox;
 import vazkii.botania.mythicbotany.libx.sandbox.generator.ExtendedNoiseChunkGenerator;
 
@@ -13,18 +15,18 @@ import vazkii.botania.mythicbotany.libx.sandbox.generator.ExtendedNoiseChunkGene
  * the biome. These are used by {@link ExtendedNoiseChunkGenerator} when the surface rules are overridden.
  */
 public record BiomeSurface(SurfaceRules.RuleSource rule) {
-    
-    public static final Codec<BiomeSurface> DIRECT_CODEC = SurfaceRules.RuleSource.CODEC.xmap(BiomeSurface::new, BiomeSurface::rule);
 
-    public static final Codec<Holder<BiomeSurface>> CODEC = RegistryFileCodec.create(SandBox.BIOME_SURFACE, DIRECT_CODEC);
+	public static final Codec<BiomeSurface> DIRECT_CODEC = SurfaceRules.RuleSource.CODEC.xmap(BiomeSurface::new, BiomeSurface::rule);
 
-    @Override
-    public boolean equals(Object obj) {
-        return this == obj;
-    }
+	public static final Codec<Holder<BiomeSurface>> CODEC = RegistryFileCodec.create(SandBox.BIOME_SURFACE, DIRECT_CODEC);
 
-    @Override
-    public int hashCode() {
-        return System.identityHashCode(this);
-    }
+	@Override
+	public boolean equals(Object obj) {
+		return this == obj;
+	}
+
+	@Override
+	public int hashCode() {
+		return System.identityHashCode(this);
+	}
 }

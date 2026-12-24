@@ -4,11 +4,9 @@ import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 
-import vazkii.botania.common.item.brew.BaseBrewItem;
-import vazkii.botania.network.TriConsumer;
-
 import vazkii.botania.common.brew.ExtraBotanyBrews;
 import vazkii.botania.common.item.ExtraBotanyItems;
+import vazkii.botania.common.item.brew.BaseBrewItem;
 import vazkii.botania.extrabotany.common.item.equipment.armor.pleiades_combat_maid.SanguinePleiadesCombatMaidSuitItem;
 import vazkii.botania.extrabotany.common.item.equipment.tool.hammer.OrichalcosHammer;
 import vazkii.botania.extrabotany.common.item.equipment.tool.hammer.RheinHammerItem;
@@ -18,6 +16,7 @@ import vazkii.botania.extrabotany.common.item.relic.ExcaliburItem;
 import vazkii.botania.extrabotany.common.item.relic.FailnaughtItem;
 import vazkii.botania.extrabotany.common.item.relic.void_archives.VoidArchivesItem;
 import vazkii.botania.extrabotany.common.item.relic.void_archives.variants.Failnaught;
+import vazkii.botania.network.TriConsumer;
 
 import static vazkii.botania.extrabotany.common.lib.ResourceLocationHelper.prefix;
 

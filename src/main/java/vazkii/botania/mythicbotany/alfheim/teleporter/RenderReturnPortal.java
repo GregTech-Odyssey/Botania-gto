@@ -17,6 +17,7 @@ import vazkii.botania.client.core.handler.ClientTickHandler;
 import vazkii.botania.client.core.helper.RenderHelper;
 
 import javax.annotation.Nonnull;
+
 import java.util.Objects;
 
 public class RenderReturnPortal implements BlockEntityRenderer<TileReturnPortal> {

@@ -15,13 +15,12 @@ import net.minecraft.world.level.Level;
 
 import vazkii.botania.api.mana.ManaItemHandler;
 import vazkii.botania.common.entity.ManaBurstEntity;
+import vazkii.botania.common.handler.ExtraBotanySounds;
 import vazkii.botania.common.helper.ItemNBTHelper;
-import vazkii.botania.xplat.XplatAbstractions;
-
+import vazkii.botania.common.item.ExtraBotanyItems;
 import vazkii.botania.extrabotany.api.item.VoidArchivesVariant;
 import vazkii.botania.extrabotany.common.entity.MagicArrowEntity;
-import vazkii.botania.common.item.ExtraBotanyItems;
-import vazkii.botania.common.handler.ExtraBotanySounds;
+import vazkii.botania.xplat.XplatAbstractions;
 
 public class Failnaught implements VoidArchivesVariant {
 

@@ -49,16 +49,15 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import vazkii.botania.api.internal.ManaBurst;
+import vazkii.botania.common.entity.ExtraBotanyEntityType;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.helper.PlayerHelper;
 import vazkii.botania.common.helper.VecHelper;
-
 import vazkii.botania.extrabotany.api.gaia.GaiaArena;
 import vazkii.botania.extrabotany.common.bossevents.ServerGaiaBossEvent;
-import vazkii.botania.common.entity.ExtraBotanyEntityType;
 import vazkii.botania.extrabotany.common.proxy.Proxy;
-import vazkii.botania.extrabotany.network.clientbound.SpawnGaiaPacket;
 import vazkii.botania.extrabotany.forge.network.ForgePacketHandler;
+import vazkii.botania.extrabotany.network.clientbound.SpawnGaiaPacket;
 
 import java.util.*;
 

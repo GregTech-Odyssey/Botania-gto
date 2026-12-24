@@ -5,9 +5,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import vazkii.patchouli.common.book.BookRegistry;
-
 import vazkii.botania.extrabotany.common.util.PatchouliUtil;
+import vazkii.patchouli.common.book.BookRegistry;
 
 @Mixin(BookRegistry.class)
 public class PatchouliTemplateXModMixin {
