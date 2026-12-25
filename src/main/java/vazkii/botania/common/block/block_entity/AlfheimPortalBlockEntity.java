@@ -9,6 +9,7 @@
 package vazkii.botania.common.block.block_entity;
 
 import com.google.common.base.Suppliers;
+import com.suried.gtoutils.level.LevelStore;
 import com.suried.gtoutils.spatial.BlockRange;
 import com.suried.gtoutils.spatial.LevelSectionScanner;
 
@@ -63,7 +64,11 @@ import java.util.function.Supplier;
 import java.util.stream.StreamSupport;
 
 public class AlfheimPortalBlockEntity extends BotaniaBlockEntity implements Wandable {
-	public static final Supplier<IMultiblock> MULTIBLOCK = Suppliers.memoize(() -> {
+	public static final Supplier<IMultiblock> MULTIBLOCK = Suppliers.memoize(AlfheimPortalBlockEntity::createMultiblock);
+	// Patchouli retains the last level passed to validate. Keep the registered preview separate.
+	private static final LevelStore<IMultiblock> VALIDATOR = LevelStore.create(AlfheimPortalBlockEntity::createMultiblock);
+
+	private static IMultiblock createMultiblock() {
 		record Matcher(TagKey<Block> tag, Direction.Axis displayedRotation, Block defaultBlock) implements IStateMatcher {
 			@Override
 			public BlockState getDisplayedState(long ticks) {
@@ -107,7 +112,7 @@ public class AlfheimPortalBlockEntity extends BotaniaBlockEntity implements Wand
 				'g', horizontalGlimmer,
 				'0', BotaniaBlocks.alfPortal
 		);
-	});
+	}
 
 	public static final int MANA_COST = 500;
 	public static final int MANA_COST_OPENING = 200000;
@@ -359,12 +364,12 @@ public class AlfheimPortalBlockEntity extends BotaniaBlockEntity implements Wand
 		Rotation rot;
 		if (oldState != AlfheimPortalState.OFF) {
 			Rotation oldRot = getStateRotation(oldState);
-			if (!MULTIBLOCK.get().validate(level, getBlockPos(), oldRot)) {
+			if (!VALIDATOR.get(level).validate(level, getBlockPos(), oldRot)) {
 				return AlfheimPortalState.OFF;
 			}
 			rot = oldRot;
 		} else {
-			rot = MULTIBLOCK.get().validate(level, getBlockPos());
+			rot = VALIDATOR.get(level).validate(level, getBlockPos());
 		}
 		if (rot == null) {
 			return AlfheimPortalState.OFF;

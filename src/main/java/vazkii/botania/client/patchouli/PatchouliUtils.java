@@ -18,9 +18,16 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
 import vazkii.botania.api.BotaniaAPI;
+import vazkii.botania.common.block.block_entity.AlfheimPortalBlockEntity;
+import vazkii.botania.common.block.block_entity.ManaEnchanterBlockEntity;
+import vazkii.botania.common.block.block_entity.TerrestrialAgglomerationPlateBlockEntity;
 import vazkii.botania.common.crafting.BotaniaRecipeTypes;
+import vazkii.botania.common.entity.GaiaGuardianEntity;
+import vazkii.botania.mixin.client.PatchouliMultiblockAccessor;
 import vazkii.botania.xplat.XplatAbstractions;
+import vazkii.patchouli.api.IMultiblock;
 import vazkii.patchouli.api.IVariable;
+import vazkii.patchouli.common.multiblock.AbstractMultiblock;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,6 +38,22 @@ import java.util.stream.Collectors;
 public class PatchouliUtils {
 	private static boolean crafttweakerInfoNote = false;
 	private static boolean inVisualizer;
+
+	public static void releasePreviews(Level level) {
+		releasePreview(AlfheimPortalBlockEntity.MULTIBLOCK.get(), level);
+		releasePreview(TerrestrialAgglomerationPlateBlockEntity.MULTIBLOCK.get(), level);
+		releasePreview(ManaEnchanterBlockEntity.MULTIBLOCK.get(), level);
+		releasePreview(GaiaGuardianEntity.ARENA_MULTIBLOCK.get(), level);
+	}
+
+	static void releasePreview(IMultiblock preview, Level level) {
+		var access = (PatchouliMultiblockAccessor) preview;
+		if (access.botania$getWorld() == level) {
+			((AbstractMultiblock) preview).setWorld(null);
+		}
+		// PageMultiblock assigns levels to cached block entities independently of the preview.
+		access.botania$getTeCache().values().removeIf(tile -> tile.getLevel() == level);
+	}
 
 	/**
 	 * Gets a recipe of a specified type and ID, and replaces the namespace
