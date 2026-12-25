@@ -10,6 +10,7 @@ package vazkii.botania.common.block.block_entity;
 
 import com.google.common.base.Suppliers;
 import com.gto.datasynclib.annotations.SyncToClient;
+import com.suried.gtoutils.level.LevelStore;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -50,25 +51,31 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public class TerrestrialAgglomerationPlateBlockEntity extends BotaniaBlockEntity implements SparkAttachable, ManaReceiver {
-	public static final Supplier<IMultiblock> MULTIBLOCK = Suppliers.memoize(() -> PatchouliAPI.get().makeMultiblock(
-			new String[][] {
-					{
-							"___",
-							"_P_",
-							"___"
-					},
-					{
-							"RLR",
-							"L0L",
-							"RLR"
-					}
-			},
-			'P', BotaniaBlocks.terraPlate,
-			'R', PatchouliAPI.get().tagMatcher(BotaniaTags.Blocks.TERRA_PLATE_BASE),
-			'0', PatchouliAPI.get().tagMatcher(BotaniaTags.Blocks.TERRA_PLATE_BASE),
-			'L', PatchouliAPI.get().tagMatcher(
-					TagKey.create(Registries.BLOCK, new ResourceLocation("forge", "storage_blocks/lapis")))
-	));
+	public static final Supplier<IMultiblock> MULTIBLOCK = Suppliers.memoize(TerrestrialAgglomerationPlateBlockEntity::createMultiblock);
+	// Patchouli retains the last level passed to validate. Keep the registered preview separate.
+	private static final LevelStore<IMultiblock> VALIDATOR = LevelStore.create(TerrestrialAgglomerationPlateBlockEntity::createMultiblock);
+
+	private static IMultiblock createMultiblock() {
+		return PatchouliAPI.get().makeMultiblock(
+				new String[][] {
+						{
+								"___",
+								"_P_",
+								"___"
+						},
+						{
+								"RLR",
+								"L0L",
+								"RLR"
+						}
+				},
+				'P', BotaniaBlocks.terraPlate,
+				'R', PatchouliAPI.get().tagMatcher(BotaniaTags.Blocks.TERRA_PLATE_BASE),
+				'0', PatchouliAPI.get().tagMatcher(BotaniaTags.Blocks.TERRA_PLATE_BASE),
+				'L', PatchouliAPI.get().tagMatcher(
+						TagKey.create(Registries.BLOCK, new ResourceLocation("forge", "storage_blocks/lapis")))
+		);
+	}
 
 	private static final String TAG_MANA = "mana";
 
@@ -253,7 +260,7 @@ public class TerrestrialAgglomerationPlateBlockEntity extends BotaniaBlockEntity
 	}
 
 	private boolean hasValidPlatform() {
-		return MULTIBLOCK.get().validate(level, getBlockPos().below()) != null;
+		return VALIDATOR.get(level).validate(level, getBlockPos().below()) != null;
 	}
 
 	@Override
