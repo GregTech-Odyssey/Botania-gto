@@ -87,6 +87,7 @@
     "client.LevelRendererMixin",
     "client.MinecraftAccessor",
     "client.ModelManagerAccessor",
+    "client.PatchouliMultiblockAccessor",
     "client.RecipeBookComponentAccessor",
     "client.RecipeBookComponentMixin",
     "client.RecipeBookPageAccessor",

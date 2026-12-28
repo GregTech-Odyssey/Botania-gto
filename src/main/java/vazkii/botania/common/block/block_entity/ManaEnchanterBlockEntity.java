@@ -9,6 +9,7 @@
 package vazkii.botania.common.block.block_entity;
 
 import com.google.common.base.Suppliers;
+import com.suried.gtoutils.level.LevelStore;
 
 import net.minecraft.ResourceLocationException;
 import net.minecraft.client.Minecraft;
@@ -112,16 +113,22 @@ public class ManaEnchanterBlockEntity extends BotaniaBlockEntity implements Mana
 			state -> state.is(Blocks.OBSIDIAN) || state.is(Blocks.CRYING_OBSIDIAN)
 	));
 
-	public static final Supplier<IMultiblock> MULTIBLOCK = Suppliers.memoize(() -> PatchouliAPI.get().makeMultiblock(
-			PATTERN,
-			'P', BotaniaBlocks.manaPylon,
-			'L', Blocks.LAPIS_BLOCK,
-			'B', OBSIDIAN_MATCHER.get(),
-			'0', OBSIDIAN_MATCHER.get(),
-			'F', PatchouliAPI.get().tagMatcher(BotaniaTags.Blocks.ENCHANTER_FLOWERS)
-	));
+	public static final Supplier<IMultiblock> MULTIBLOCK = Suppliers.memoize(ManaEnchanterBlockEntity::createMultiblock);
+	// Patchouli retains the last level passed to validate. Keep the registered preview separate.
+	private static final LevelStore<IMultiblock> VALIDATOR = LevelStore.create(ManaEnchanterBlockEntity::createMultiblock);
 
-	private static final Supplier<IMultiblock> FORMED_MULTIBLOCK = Suppliers.memoize(() -> PatchouliAPI.get().makeMultiblock(
+	private static IMultiblock createMultiblock() {
+		return PatchouliAPI.get().makeMultiblock(
+				PATTERN,
+				'P', BotaniaBlocks.manaPylon,
+				'L', Blocks.LAPIS_BLOCK,
+				'B', OBSIDIAN_MATCHER.get(),
+				'0', OBSIDIAN_MATCHER.get(),
+				'F', PatchouliAPI.get().tagMatcher(BotaniaTags.Blocks.ENCHANTER_FLOWERS)
+		);
+	}
+
+	private static final LevelStore<IMultiblock> FORMED_MULTIBLOCK = LevelStore.create(() -> PatchouliAPI.get().makeMultiblock(
 			PATTERN,
 			'P', BotaniaBlocks.manaPylon,
 			'L', BotaniaBlocks.enchanter,
@@ -276,7 +283,7 @@ public class ManaEnchanterBlockEntity extends BotaniaBlockEntity implements Mana
 		}
 
 		Rotation rot = getAxisRotation(axis);
-		if (!FORMED_MULTIBLOCK.get().validate(level, worldPosition.below(), rot)) {
+		if (!FORMED_MULTIBLOCK.get(level).validate(level, worldPosition.below(), rot)) {
 			level.setBlockAndUpdate(worldPosition, Blocks.LAPIS_BLOCK.defaultBlockState());
 			XplatAbstractions.INSTANCE.sendToNear(level, worldPosition, new BotaniaEffectPacket(EffectType.ENCHANTER_DESTROY,
 					worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5));
@@ -461,7 +468,7 @@ public class ManaEnchanterBlockEntity extends BotaniaBlockEntity implements Mana
 
 	@Nullable
 	public static Direction.Axis canEnchanterExist(Level world, BlockPos pos) {
-		Rotation rot = MULTIBLOCK.get().validate(world, pos.below());
+		Rotation rot = VALIDATOR.get(world).validate(world, pos.below());
 		if (rot == null) {
 			return null;
 		}
