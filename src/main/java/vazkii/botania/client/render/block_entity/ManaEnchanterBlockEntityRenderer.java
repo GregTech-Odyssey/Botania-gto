@@ -11,11 +11,14 @@ package vazkii.botania.client.render.block_entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import com.suried.gtoutils.level.LevelStore;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.InventoryMenu;
 
@@ -34,7 +37,7 @@ import static vazkii.botania.common.lib.ResourceLocationHelper.prefix;
 public class ManaEnchanterBlockEntityRenderer implements BlockEntityRenderer<ManaEnchanterBlockEntity> {
 
 	private final TextureAtlasSprite overlaySprite;
-	private ItemEntity item;
+	private static final LevelStore<ItemEntity> DISPLAY = LevelStore.createWithLevel(level -> new ItemEntity(EntityType.ITEM, level));
 
 	public ManaEnchanterBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
 		this.overlaySprite = Objects.requireNonNull(
@@ -57,9 +60,8 @@ public class ManaEnchanterBlockEntityRenderer implements BlockEntityRenderer<Man
 
 		ms.pushPose();
 		if (!enchanter.itemToEnchant.isEmpty()) {
-			if (item == null) {
-				item = new ItemEntity(enchanter.getLevel(), enchanter.getBlockPos().getX(), enchanter.getBlockPos().getY() + 1, enchanter.getBlockPos().getZ(), enchanter.itemToEnchant);
-			}
+			ItemEntity item = DISPLAY.get(enchanter.getLevel());
+			item.setPos(enchanter.getBlockPos().getX(), enchanter.getBlockPos().getY() + 1, enchanter.getBlockPos().getZ());
 
 			((ItemEntityAccessor) item).setAge(ClientTickHandler.ticksInGame);
 			item.setItem(enchanter.itemToEnchant);

@@ -51,6 +51,11 @@ public class BoltRenderer {
 
 	private final List<BoltEmitter> boltEmitters = new LinkedList<>();
 
+	public void clear() {
+		boltEmitters.clear();
+		refreshTimestamp = Timestamp.ZERO;
+	}
+
 	public static void onWorldRenderLast(Camera camera, float partialTicks, PoseStack ps, RenderBuffers buffers) {
 		ps.pushPose();
 		// here we translate based on the inverse position of the client viewing camera to get back to 0, 0, 0

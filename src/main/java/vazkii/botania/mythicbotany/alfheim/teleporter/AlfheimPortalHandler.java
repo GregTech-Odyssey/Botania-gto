@@ -35,9 +35,19 @@ public class AlfheimPortalHandler {
 	private static final Map<ServerPlayer, Integer> timesInPortal = new HashMap<>();
 
 	public static void serverStarted(ServerStartedEvent event) {
+		clear();
+	}
+
+	public static void clear() {
 		inPortal.clear();
 		portalBlocked.clear();
 		timesInPortal.clear();
+	}
+
+	public static void removePlayer(Player player) {
+		inPortal.remove(player);
+		portalBlocked.remove(player);
+		timesInPortal.remove(player);
 	}
 
 	public static void endTick(TickEvent.ServerTickEvent event) {
@@ -60,16 +70,14 @@ public class AlfheimPortalHandler {
 				}
 			}
 
-			portalBlocked.removeIf(AlfheimPortalHandler::canRemovePortalBlocked);
 			inPortal.clear();
 		}
 	}
 
 	private static boolean canRemovePortalBlocked(ServerPlayer player) {
-		if (player.isOnPortalCooldown())
+		if (player.isOnPortalCooldown() || inPortal.contains(player)) {
 			return false;
-		if (inPortal.contains(player))
-			return false;
+		}
 		// Only remove portal blocked state when the chunk of the player is loaded
 		// so the block entities can update the inPortal state through setInPortal
 		BlockPos pos = player.blockPosition();

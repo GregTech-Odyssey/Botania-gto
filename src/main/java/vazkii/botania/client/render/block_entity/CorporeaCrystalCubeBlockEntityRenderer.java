@@ -11,6 +11,8 @@ package vazkii.botania.client.render.block_entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import com.suried.gtoutils.level.LevelStore;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -34,7 +36,7 @@ import vazkii.botania.mixin.ItemEntityAccessor;
 public class CorporeaCrystalCubeBlockEntityRenderer implements BlockEntityRenderer<CorporeaCrystalCubeBlockEntity> {
 	// Ugly but there's no other way to get the model besides grabbing it from the event
 	public static BakedModel cubeModel = null;
-	private ItemEntity entity = null;
+	private static final LevelStore<ItemEntity> DISPLAY = LevelStore.createWithLevel(level -> new ItemEntity(level, 0, 0, 0, new ItemStack(Blocks.STONE)));
 	private final BlockRenderDispatcher blockRenderDispatcher;
 
 	public CorporeaCrystalCubeBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
@@ -43,11 +45,10 @@ public class CorporeaCrystalCubeBlockEntityRenderer implements BlockEntityRender
 
 	@Override
 	public void render(@Nullable CorporeaCrystalCubeBlockEntity cube, float f, PoseStack ms, MultiBufferSource buffers, int light, int overlay) {
+		ItemEntity entity = cube == null ? null : DISPLAY.get(cube.getLevel());
 		ItemStack stack = ItemStack.EMPTY;
 		if (cube != null) {
-			if (entity == null) {
-				entity = new ItemEntity(cube.getLevel(), cube.getBlockPos().getX(), cube.getBlockPos().getY(), cube.getBlockPos().getZ(), new ItemStack(Blocks.STONE));
-			}
+			entity.setPos(cube.getBlockPos().getX(), cube.getBlockPos().getY(), cube.getBlockPos().getZ());
 
 			((ItemEntityAccessor) entity).setAge(ClientTickHandler.ticksInGame);
 			stack = cube.getRequestTarget();
@@ -65,7 +66,9 @@ public class CorporeaCrystalCubeBlockEntityRenderer implements BlockEntityRender
 			This still keeps the item and the cube in sync, the cube just doesn't move as much as the item,
 			but the item never goes outside the cube (based on the tests I made; some edge cases could exist).
 		*/
-		ms.translate(0F, (Mth.sin(((float) entity.getAge() + f) / 10.0F + entity.bobOffs) * 0.1F + 0.1F) / -7F, 0F);
+		if (entity != null) {
+			ms.translate(0F, (Mth.sin(((float) entity.getAge() + f) / 10.0F + entity.bobOffs) * 0.1F + 0.1F) / -7F, 0F);
+		}
 
 		if (!stack.isEmpty()) {
 			ms.pushPose();

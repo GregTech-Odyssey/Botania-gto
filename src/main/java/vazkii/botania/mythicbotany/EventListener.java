@@ -25,6 +25,7 @@ import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.SleepFinishedTimeEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -127,7 +128,18 @@ public class EventListener {
 
 	@SubscribeEvent
 	public void playerClone(PlayerEvent.Clone event) {
+		AlfheimPortalHandler.removePlayer(event.getOriginal());
 		MythicPlayerData.copy(event.getOriginal(), event.getEntity());
+	}
+
+	@SubscribeEvent
+	public void playerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
+		AlfheimPortalHandler.removePlayer(event.getEntity());
+	}
+
+	@SubscribeEvent
+	public void serverStopped(ServerStoppedEvent event) {
+		AlfheimPortalHandler.clear();
 	}
 
 	@SubscribeEvent
