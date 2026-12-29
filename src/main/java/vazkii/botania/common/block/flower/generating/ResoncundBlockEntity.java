@@ -3,6 +3,7 @@ package vazkii.botania.common.block.flower.generating;
 import com.google.common.cache.CacheBuilder;
 import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
+import com.suried.gtoutils.spatial.BlockRange;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -11,15 +12,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.PlayLevelSoundEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import org.jetbrains.annotations.Nullable;
 
 import vazkii.botania.api.block_entity.GeneratingFlowerBlockEntity;
 import vazkii.botania.api.block_entity.RadiusDescriptor;
 import vazkii.botania.common.block.ExtrabotanyFlowerBlocks;
+import vazkii.botania.common.handler.BotaniaBlockEntityIndexes;
 import vazkii.botania.extrabotany.xplat.ExtraBotanyConfig;
 
 import java.util.Map;
@@ -31,6 +32,7 @@ public class ResoncundBlockEntity extends GeneratingFlowerBlockEntity {
 	public static final String TAG_SOUND_HEARD = "soundHeard";
 
 	private static final int RANGE = 4;
+	private static final BlockRange SEARCH = BlockRange.box(RANGE + BotaniaBlockEntityIndexes.FLOWER_OFFSET);
 	private static final int CACHE_SIZE = 32;
 	private static final int MAX_PRODUCE = 500;
 	private static final int MIN_PRODUCE = 0;
@@ -45,7 +47,6 @@ public class ResoncundBlockEntity extends GeneratingFlowerBlockEntity {
 
 	public ResoncundBlockEntity(BlockPos pos, BlockState blockState) {
 		super(ExtrabotanyFlowerBlocks.RESONCUND, pos, blockState);
-		MinecraftForge.EVENT_BUS.register(this);
 	}
 
 	@Override
@@ -147,47 +148,29 @@ public class ResoncundBlockEntity extends GeneratingFlowerBlockEntity {
 		SOUND_HEARD.putAll(soundHeard);
 	}
 
-	@SubscribeEvent
-	public void onPlayLevelSound(PlayLevelSoundEvent.AtPosition event) {
-		if (getLevel() == null) {
+	public static void onLevelSound(PlayLevelSoundEvent event) {
+		var level = event.getLevel();
+		if (level.isClientSide() || event.getSound() == null) {
 			return;
 		}
-		if (getLevel().isClientSide()) {
-			MinecraftForge.EVENT_BUS.unregister(this);
-			return;
-		}
-		if (this.isRemoved()) {
-			MinecraftForge.EVENT_BUS.unregister(this);
-			return;
-		}
-		if (event.getSound() == null) {
-			return;
-		}
-
-		var aabb = new AABB(getEffectivePos()).inflate(RANGE);
-		if (aabb.contains(event.getPosition())) {
-			onSoundHeard(event.getSound().value());
+		if (event instanceof PlayLevelSoundEvent.AtPosition at) {
+			BotaniaBlockEntityIndexes.RESONCUNDS.forEach(level, BlockPos.containing(at.getPosition()), SEARCH, null, flower -> flower.onPlayLevelSound(at));
+		} else if (event instanceof PlayLevelSoundEvent.AtEntity at) {
+			BotaniaBlockEntityIndexes.RESONCUNDS.forEach(level, at.getEntity().blockPosition(), SEARCH, null, flower -> flower.onPlayLevelSound(at));
 		}
 	}
 
-	@SubscribeEvent
+	public void onPlayLevelSound(PlayLevelSoundEvent.AtPosition event) {
+		hearSound(event, event.getPosition());
+	}
+
 	public void onPlayLevelSound(PlayLevelSoundEvent.AtEntity event) {
-		if (getLevel() == null) {
-			return;
-		}
-		if (getLevel().isClientSide()) {
-			MinecraftForge.EVENT_BUS.unregister(this);
-			return;
-		}
-		if (this.isRemoved()) {
-			MinecraftForge.EVENT_BUS.unregister(this);
-			return;
-		}
-		if (event.getSound() == null) {
-			return;
-		}
-		var aabb = new AABB(getEffectivePos()).inflate(RANGE);
-		if (aabb.contains(event.getEntity().position())) {
+		hearSound(event, event.getEntity().position());
+	}
+
+	private void hearSound(PlayLevelSoundEvent event, Vec3 pos) {
+		if (event.getLevel() == getLevel() && !event.getLevel().isClientSide() && !isRemoved() && event.getSound() != null
+				&& new AABB(getEffectivePos()).inflate(RANGE).contains(pos)) {
 			onSoundHeard(event.getSound().value());
 		}
 	}

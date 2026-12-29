@@ -4,6 +4,7 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -51,6 +52,8 @@ public final class MythicBotanyClient {
 	@SubscribeEvent
 	public static void clientSetup(FMLClientSetupEvent event) {
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, AlfheimPortalHandler::renderGameOverlay);
+		MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> AlfheimPortalHandler.clientInPortalTime = 0);
+		MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.Clone e) -> AlfheimPortalHandler.clientInPortalTime = 0);
 		event.enqueueWork(() -> {
 			ItemProperties.register(MythicBotanyItems.alfsteelAxe, MythicBotany.resource("active"),
 					(stack, world, entity, seed) -> entity instanceof Player p && !TerraTruncatorItem.shouldBreak(p) ? 0 : 1);

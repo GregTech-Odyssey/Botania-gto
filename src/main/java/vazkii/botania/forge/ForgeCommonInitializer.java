@@ -45,6 +45,7 @@ import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.level.ExplosionEvent;
 import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -82,6 +83,7 @@ import vazkii.botania.common.block.flower.functional.DaffomillBlockEntity;
 import vazkii.botania.common.block.flower.functional.LooniumBlockEntity;
 import vazkii.botania.common.block.flower.functional.TigerseyeBlockEntity;
 import vazkii.botania.common.block.flower.functional.VinculotusBlockEntity;
+import vazkii.botania.common.block.flower.generating.ResoncundBlockEntity;
 import vazkii.botania.common.block.mana.DrumBlock;
 import vazkii.botania.common.block.mana.ManaDetectorBlock;
 import vazkii.botania.common.block.mana.ManaVoidBlock;
@@ -270,7 +272,12 @@ public class ForgeCommonInitializer {
 
 		bus.addListener((ServerAboutToStartEvent e) -> this.serverAboutToStart(e.getServer()));
 		bus.addListener((ServerStoppingEvent e) -> this.serverStopping(e.getServer()));
-		bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> FlugelTiaraItem.playerLoggedOut((ServerPlayer) e.getEntity()));
+		bus.addListener((ServerStoppedEvent e) -> ((ForceRelayBlock) BotaniaBlocks.pistonRelay).activeBindingAttempts.clear());
+		bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
+			((ForceRelayBlock) BotaniaBlocks.pistonRelay).activeBindingAttempts.remove(e.getEntity().getUUID());
+			FlugelTiaraItem.playerLoggedOut((ServerPlayer) e.getEntity());
+		});
+		bus.addListener(ResoncundBlockEntity::onLevelSound);
 		bus.addListener((PlayerEvent.Clone e) -> ResoluteIvyItem.onPlayerRespawn(e.getOriginal(), e.getEntity(), !e.isWasDeath()));
 		bus.addListener((TickEvent.LevelTickEvent e) -> {
 			if (e.phase == TickEvent.Phase.END && e.level instanceof ServerLevel level) {

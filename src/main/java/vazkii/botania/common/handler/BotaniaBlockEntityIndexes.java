@@ -24,6 +24,7 @@ import vazkii.botania.common.block.block_entity.red_string.RedStringInterceptorB
 import vazkii.botania.common.block.flower.functional.BergamuteBlockEntity;
 import vazkii.botania.common.block.flower.functional.SolegnoliaBlockEntity;
 import vazkii.botania.common.block.flower.functional.VinculotusBlockEntity;
+import vazkii.botania.common.block.flower.generating.ResoncundBlockEntity;
 import vazkii.botania.common.entity.ManaSparkIndex;
 import vazkii.botania.xplat.XplatAbstractions;
 
@@ -38,6 +39,8 @@ public final class BotaniaBlockEntityIndexes {
 	public static final BlockEntityIndex<BergamuteBlockEntity> BERGAMUTES = BlockEntityIndex.create(BergamuteBlockEntity.class);
 	public static final BlockEntityIndex<SolegnoliaBlockEntity> SOLEGNOLIAS = BlockEntityIndex.create(SolegnoliaBlockEntity.class);
 	public static final BlockEntityIndex<VinculotusBlockEntity> VINCULOTUS = BlockEntityIndex.create(VinculotusBlockEntity.class,
+			flower -> !flower.getLevel().isClientSide());
+	public static final BlockEntityIndex<ResoncundBlockEntity> RESONCUNDS = BlockEntityIndex.create(ResoncundBlockEntity.class,
 			flower -> !flower.getLevel().isClientSide());
 	public static final ProbedBlockEntityIndex EXOFLAME_HEATABLES = ProbedBlockEntityIndex.create(
 			type -> AbstractFurnaceBlockEntity.class.isAssignableFrom(type) ? ProbedBlockEntityIndex.Kind.CANDIDATE : ProbedBlockEntityIndex.Kind.PROBE,

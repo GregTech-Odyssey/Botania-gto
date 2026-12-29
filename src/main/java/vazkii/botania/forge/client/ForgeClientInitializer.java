@@ -43,6 +43,7 @@ import vazkii.botania.client.BotaniaItemProperties;
 import vazkii.botania.client.core.handler.*;
 import vazkii.botania.client.core.helper.CoreShaders;
 import vazkii.botania.client.core.proxy.ClientProxy;
+import vazkii.botania.client.fx.BoltRenderer;
 import vazkii.botania.client.fx.BotaniaParticles;
 import vazkii.botania.client.gui.HUDHandler;
 import vazkii.botania.client.gui.ManaBarTooltipComponent;
@@ -109,6 +110,7 @@ public class ForgeClientInitializer {
 		bus.addListener((LevelEvent.Unload e) -> {
 			if (e.getLevel() instanceof ClientLevel level) {
 				PatchouliUtils.releasePreviews(level);
+				BoltRenderer.INSTANCE.clear();
 			}
 		});
 		bus.addListener((BookDrawScreenEvent e) -> KonamiHandler.renderBook(e.getBook(), e.getScreen(), e.getMouseX(), e.getMouseY(), e.getPartialTicks(), e.getGraphics()));
